@@ -13,8 +13,7 @@
       "*"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -30,8 +29,7 @@
       "*"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -46,8 +44,7 @@
       "*"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -62,8 +59,7 @@
       "*"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -78,8 +74,7 @@
       "*"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -94,8 +89,7 @@
       "*"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -112,8 +106,7 @@
       "deb"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -129,8 +122,7 @@
       "deb"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -147,8 +139,7 @@
       "rpm"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -164,8 +155,7 @@
       "rpm"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -182,8 +172,7 @@
       "appimage"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -199,8 +188,7 @@
       "appimage"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -217,8 +205,7 @@
       "*"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -234,8 +221,7 @@
       "*"
     ],
     "version_channel": [
-      "stable",
-      "beta"
+      "stable"
     ]
   },
   {
@@ -253,7 +239,249 @@
       "*"
     ],
     "version_channel": [
-      "stable",
+      "stable"
+    ]
+  },
+  {
+    "platform": "windows",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Windows-x64-Setup-v1.4.3.1529.exe",
+    "sha256": "62cf172ec827ae989ecf825e21263324d0e78b1a1968a7103f745f89f0a4d333",
+    "abis": [
+      "x86_64",
+      "x64",
+      "*"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "windows",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Windows-arm64-Setup-v1.4.3.1529.exe",
+    "sha256": "006c950526a7cee2d9ea873387da70156e7f9489bd5cd7875fe6231064a787d5",
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "android",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Android-arm64-v8a-v1.4.3.1529.apk",
+    "sha256": "4eba011ed2389bf5e15cbe51012002a89d78db15d233d23661f10aa08828f940",
+    "abis": [
+      "arm64-v8a"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "android",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Android-armeabi-v7a-v1.4.3.1529.apk",
+    "sha256": "e7b65a76854bf95e479f1857976e17fa9a68e6b5026efe6701340f313cfa7d4e",
+    "abis": [
+      "armeabi-v7a"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "android",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Android-x86_64-v1.4.3.1529.apk",
+    "sha256": "060d37c6599ed354afd6ae4cf582a2ca3f97cbe9470fd45be9d60c5539877f6c",
+    "abis": [
+      "x86_64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "android",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Android-universal-v1.4.3.1529.apk",
+    "sha256": "32c7cf00aece560acf0c7bbf3436308acc1ddf8e4a1c124c880b92d283e5258c",
+    "abis": [
+      "*"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "linux",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Linux-x64-v1.4.3.1529.deb",
+    "sha256": "970799750b053fac09bb69541b3bb4a79706a0a0fff4889965f32f24e96b368a",
+    "abis": [
+      "x86_64",
+      "x64",
+      "*"
+    ],
+    "channels": [
+      "deb"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "linux",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Linux-arm64-v1.4.3.1529.deb",
+    "sha256": "6bf8a15033701832c344fc03bea222a697744a86a6ca280e0e50f903b5249347",
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "deb"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "linux",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Linux-x64-v1.4.3.1529.rpm",
+    "sha256": "6db6eda2cdba4554596c23457ca07064e8216d97b2e8120c10e8c8ca399a744b",
+    "abis": [
+      "x86_64",
+      "x64",
+      "*"
+    ],
+    "channels": [
+      "rpm"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "linux",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Linux-arm64-v1.4.3.1529.rpm",
+    "sha256": "0fc39196910d4dfbfc9e2e2887aaf41286f353ca427bff884a58c7da79ce977e",
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "rpm"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "linux",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Linux-x64-v1.4.3.1529.AppImage",
+    "sha256": "7d4f937bb64b4d00f36cafa9b4289afe280022b09dce16d2d87f10e4ca3ba54c",
+    "abis": [
+      "x86_64",
+      "x64",
+      "*"
+    ],
+    "channels": [
+      "appimage"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "linux",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Linux-arm64-v1.4.3.1529.AppImage",
+    "sha256": "c61b948e26f6ed6105a145c36e5fadb84856be89025688a1ad73d72215214f24",
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "appimage"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "linux",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Linux-x64-v1.4.3.1529.deb",
+    "sha256": "970799750b053fac09bb69541b3bb4a79706a0a0fff4889965f32f24e96b368a",
+    "abis": [
+      "x86_64",
+      "x64",
+      "*"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "linux",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-Linux-arm64-v1.4.3.1529.deb",
+    "sha256": "6bf8a15033701832c344fc03bea222a697744a86a6ca280e0e50f903b5249347",
+    "abis": [
+      "arm64",
+      "aarch64"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
+      "beta"
+    ]
+  },
+  {
+    "platform": "macos",
+    "version": "1.4.3.1529",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.3.1529/Wmimo-macOS-universal-v1.4.3.1529.dmg",
+    "sha256": "fc28f14e23350668d0a2933f2782f1136a5261671535d406ddd1b7056f5ffdc4",
+    "abis": [
+      "arm64",
+      "x86_64",
+      "universal",
+      "*"
+    ],
+    "channels": [
+      "*"
+    ],
+    "version_channel": [
       "beta"
     ]
   }
