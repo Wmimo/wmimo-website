@@ -230,52 +230,44 @@
           <!-- Article Header -->
           <header class="manifesto-header">
             <span class="manifesto-eyebrow" data-i18n="home.manifesto_eyebrow">OUR MISSION · 初心与使命</span>
-            <h2 class="manifesto-title" data-i18n="home.manifesto_title">为什么我们做 Wmimo</h2>
+            <h2 class="manifesto-title" data-i18n="home.manifesto_title">Wmimo 的项目初衷</h2>
             <p class="manifesto-subtitle" data-i18n="home.manifesto_subtitle">
-              围绕 Mihomo 内核重构桌面与移动端的日常交互，在保留完整能力的同时去掉多余负担。
+              Wmimo 的诞生，源于我对现有网络代理客户端的长期使用和思考。
             </p>
           </header>
 
           <!-- Article Content -->
           <div class="manifesto-content">
-            <h3 class="manifesto-lead-title" data-i18n="home.manifesto_lead_title">
-              做一款每天打开都顺手的代理客户端。
-            </h3>
-
             <p class="manifesto-lead-desc" data-i18n="home.manifesto_lead_desc">
-              开源社区并不缺少功能强大的代理工具，但配置繁琐、信息过载与跨端割裂依然常见。我们做 Wmimo，就是希望把切换节点、排查分流和调整规则这些高频操作做得清晰、直接。
+              在使用过 Clash、Clash Verge、ClashMi、Karing、Clash Nyanpasu 等多款代理客户端后，我发现它们各自都有值得借鉴的优点。尤其是 Clash Verge 在桌面端的使用体验，以及 ClashMi 和 Karing 在 Flutter 跨平台架构上的实现，都给了我很多启发。
             </p>
 
             <p class="manifesto-p" data-i18n="home.manifesto_p1">
-              Wmimo 基于 Flutter 与 Mihomo 内核构建，以 GPL-3.0 协议完全免费开源。无论在 Windows、macOS、Linux，还是 Android 与 iOS 上，您都可以使用一致的订阅配置、规则逻辑与界面交互，切换设备时无需重新适应。
+              但在实际使用和研究过程中，我也发现了一些不足。
             </p>
 
             <p class="manifesto-p" data-i18n="home.manifesto_p2">
-              好用的标准不是堆砌参数，而是在日常高频使用中稳定、省心。我们把大量精力投入到开机静默启动、模式状态同步、延迟排序、超时节点过滤，以及导入订阅和切换代理时的即时反馈上，确保工具安静可靠地完成工作。
+              首先，部分客户端虽然公开了客户端层面的代码和技术实现，但仍有部分组件或核心集成代码没有完整开放。这使得开发者很难仅凭公开仓库完整复现项目，更难以在此基础上进行二次开发和深度定制。对我而言，开源不应该只是能够阅读部分代码，还应该尽可能让开发者能够理解项目、复现项目，并真正基于源码进行修改和扩展。
             </p>
 
             <p class="manifesto-p" data-i18n="home.manifesto_p3">
-              真正的跨平台远不止共享一套界面代码。Windows 下的 Wintun 驱动与服务提权、macOS 与 iOS 的 Network Extension 沙盒及扩展内存限制、Linux 的策略路由与权限管理、Android 的 VpnService 与分应用代理，每一项都必须贴合系统底层独立适配。
+              其次，优秀的桌面代理客户端往往更注重 PC 端体验，而移动端支持相对有限。例如 Clash Verge 在桌面端提供了非常成熟的使用体验，但并没有覆盖移动平台。我希望能够将 PC 级代理工具的功能与使用体验延伸到移动端，同时兼顾不同平台之间的一致性。
             </p>
 
-            <blockquote class="manifesto-quote" data-i18n="home.manifesto_p4">
-              把平台复杂度留在工程层，把清晰与克制留给界面。
-            </blockquote>
-
             <p class="manifesto-p" data-i18n="home.manifesto_p5">
-              网络代理工具直接触及系统流量与隐私边界，代码透明本身就是最基本的安全前提。Wmimo 从第一行代码起即公开实现与构建流程，不设功能付费墙，不嵌入遥测与广告，让每位用户都能安心审阅与自由分发。
+              因此，我决定基于 Mihomo 内核与 Flutter 跨平台架构，开发 Wmimo。
             </p>
 
             <p class="manifesto-p" data-i18n="home.manifesto_p6">
-              我们也清楚软件没有终点。从弱网断连恢复、多端配置联动到高帧率渲染与内存控制，每个版本都在依据真实使用场景和用户反馈持续修正，而不盲目堆砌低频选项。
+              Wmimo 并不是单纯地重新实现一个代理客户端，而是希望将不同成熟产品中优秀的设计和功能整合起来：借鉴 ClashMi 的技术架构与跨平台实现，吸收 Karing 在功能和体验上的优点，同时参考 Clash Verge 等桌面客户端成熟的交互与使用方式，并进一步完善移动端体验。
             </p>
+
+            <blockquote class="manifesto-quote" data-i18n="home.manifesto_p4">
+              Wmimo 最核心的初衷，是让代理客户端变得更加开放。
+            </blockquote>
 
             <p class="manifesto-p" data-i18n="home.manifesto_p7">
-              归根结底，Wmimo 并不想做最复杂的客户端，而是想在您需要连接世界时，安静、稳定地把每一条链路接通。
-            </p>
-
-            <p class="manifesto-p" data-i18n="home.manifesto_p8">
-              欢迎下载试用五个平台的正式版本，也期待您在 GitHub 提交 Issue、改进文档或参与代码共建。
+              我希望项目不仅开放客户端界面和部分业务逻辑，也尽可能开放完整的核心集成与实现，让开发者能够真正复现、二次开发和参与项目。与此同时，通过持续迭代，将桌面端与移动端的优秀体验结合起来，让 Wmimo 成为一个真正跨平台、可扩展、易于参与的开源代理客户端。
             </p>
           </div>
 
@@ -286,7 +278,7 @@
               <span data-i18n="home.manifesto_badge">OPEN SOURCE · CONTINUOUS EVOLUTION</span>
             </div>
             <p class="manifesto-closing-statement" data-i18n="home.manifesto_closing">
-              Wmimo 源自开源社区，也将持续回馈开源社区。感谢每一位测试、反馈并陪伴它演进的贡献者。
+              这就是 Wmimo 最初诞生的原因，也是我希望它长期坚持的方向。
             </p>
             <div class="manifesto-actions">
               <a href="https://github.com/aimy1/Wmimo" target="_blank" rel="noopener" class="btn btn-secondary">
