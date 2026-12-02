@@ -51,9 +51,64 @@
     observer.observe(document.documentElement, { attributes: true });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initClientShowcase);
-  } else {
+  function initShowcaseMicroParallax() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const frame = document.querySelector('.home-showcase-frame');
+    if (!frame) return;
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const rect = frame.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const progress = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height * 0.5)));
+      const scale = (0.975 + progress * 0.025).toFixed(4);
+      const translateY = (12 - progress * 18).toFixed(2);
+      frame.style.transform = `translate3d(0, ${translateY}px, 0) scale(${scale})`;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    update();
+  }
+
+  function initHomepageScrollReveal() {
+    const targets = document.querySelectorAll('.manifesto-header, .manifesto-body p, .dev-footer-bar');
+    if (!targets.length) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    targets.forEach((el, idx) => {
+      el.classList.add('motion-reveal');
+      el.style.setProperty('--motion-delay', `${Math.min((idx % 4) * 55, 165)}ms`);
+    });
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -48px 0px', threshold: 0.05 });
+
+    targets.forEach((el) => io.observe(el));
+  }
+
+  function boot() {
     initClientShowcase();
+    initShowcaseMicroParallax();
+    initHomepageScrollReveal();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot);
+  } else {
+    boot();
   }
 })();

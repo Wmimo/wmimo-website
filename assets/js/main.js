@@ -539,6 +539,34 @@ function initAssetsFilter() {
 
 
 
+function initCommunityScrollReveal() {
+  const cards = document.querySelectorAll('.about-pillar-card, .about-tech-card, .about-way-card, .about-sponsor-card, .about-faq-card');
+  if (!cards.length) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  cards.forEach((card, idx) => {
+    card.classList.add('motion-reveal');
+    card.style.setProperty('--motion-delay', `${(idx % 3) * 65}ms`);
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
+
+  cards.forEach((card) => io.observe(card));
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCommunityScrollReveal);
+} else {
+  initCommunityScrollReveal();
+}
+
 /* ==========================================================================
    Documentation Table of Contents (TOC) & Scrollspy Engine
    Builds sticky desktop TOC and collapsible mobile TOC with active scrollspy

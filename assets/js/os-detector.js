@@ -233,7 +233,7 @@
           if (matchesArch && matchesPlat) {
             visibleCards++;
             card.classList.remove('is-filtering-in');
-            card.style.setProperty('--filter-delay', `${Math.min(globalVisibleIdx * 20, 140)}ms`);
+            card.style.setProperty('--filter-delay', `${Math.min(globalVisibleIdx * 35, 240)}ms`);
             void card.offsetWidth;
             card.classList.add('is-filtering-in');
             globalVisibleIdx++;
@@ -318,6 +318,10 @@
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(sha).catch(() => {});
         }
+        btn.classList.remove('is-copied');
+        void btn.offsetWidth;
+        btn.classList.add('is-copied');
+        setTimeout(() => btn.classList.remove('is-copied'), 1200);
         const isEn = getLang() === 'en';
         const msg = isEn
           ? `Copied SHA-256: ${sha.slice(0, 12)}...`

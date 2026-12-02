@@ -69,12 +69,20 @@
   color: var(--text-secondary);
 }
 
+.dl-hero-top > * {
+  animation: wmimoFadeUp 0.56s var(--ease-smooth) both;
+}
+.dl-hero-top > *:nth-child(1) { animation-delay: 40ms; }
+.dl-hero-top > *:nth-child(2) { animation-delay: 110ms; }
+.dl-hero-top > *:nth-child(3) { animation-delay: 180ms; }
+
 .dl-status-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--status-green);
   flex-shrink: 0;
+  animation: wmimoPulseRing 2.6s ease-out infinite;
 }
 
 .dl-status-ver {
@@ -125,6 +133,7 @@
   border: 1px solid var(--border-color);
   border-left: 3px solid var(--brand-primary);
   border-radius: var(--radius-md);
+  animation: wmimoFadeUp 0.6s var(--ease-smooth) 220ms both;
 }
 
 .dl-smart-left {
@@ -548,12 +557,14 @@
 }
 
 .dl-pkg-card.is-filtering-in {
-  animation: dlFadeIn 0.16s ease;
+  animation: wmimoRowEnter 0.42s var(--ease-smooth) var(--filter-delay, 0ms) both;
 }
 
-@keyframes dlFadeIn {
-  from { opacity: 0.5; }
-  to { opacity: 1; }
+.dl-pkg-sha.is-copied,
+.dl-sha-copy-inline.is-copied {
+  border-color: var(--status-green) !important;
+  color: var(--status-green) !important;
+  animation: wmimoCopyPop 0.28s var(--ease-spring);
 }
 
 /* Flatten wrapper boxes into crisp manifest columns */
@@ -803,6 +814,7 @@
 
 .about-pillar-card:hover {
   border-color: var(--border-color-hover);
+  transform: translateY(-2.5px);
 }
 
 .about-pillar-icon {
@@ -856,6 +868,7 @@
 
 .about-tech-card:hover {
   border-color: var(--border-color-hover);
+  transform: translateY(-2.5px);
 }
 
 .about-tech-badge {
@@ -909,6 +922,7 @@
 
 .about-way-card:hover {
   border-color: var(--border-color-hover);
+  transform: translateY(-2.5px);
 }
 
 .about-way-icon {
@@ -1094,6 +1108,7 @@
 
 .about-faq-card:hover {
   border-color: var(--border-color-hover);
+  transform: translateY(-2px);
 }
 
 .about-faq-q {

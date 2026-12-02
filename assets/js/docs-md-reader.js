@@ -950,7 +950,10 @@
       }
     }
 
+    bodyEl.classList.remove('is-entering');
     bodyEl.innerHTML = parseMarkdown(mdText, { track: resolvedTrack, id: resolvedId });
+    void bodyEl.offsetWidth;
+    bodyEl.classList.add('is-entering');
     wireCodeCopyButtons(bodyEl);
     renderPagination(resolvedTrack, resolvedId);
 
@@ -1127,11 +1130,36 @@
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   }
 
+  function initReadingProgressBar() {
+    let bar = document.getElementById('docsReadingProgress');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'docsReadingProgress';
+      bar.className = 'docs-reading-progress';
+      document.body.appendChild(bar);
+    }
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
+      bar.style.width = `${pct.toFixed(1)}%`;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }, { passive: true });
+    update();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     renderDevSidebar();
     initSidebarControls();
     initDelegatedDocLinks();
     observeThemeForMermaid();
+    initReadingProgressBar();
 
     const initial = getRouteFromUrl();
     loadEntry(initial.track, initial.id, { pushState: false });

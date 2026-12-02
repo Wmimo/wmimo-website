@@ -120,6 +120,15 @@
 .theme-toggle-btn svg {
   width: 16px;
   height: 16px;
+  transition: transform 0.32s var(--ease-smooth);
+}
+
+.theme-toggle-btn:hover svg {
+  transform: rotate(22deg);
+}
+
+.theme-toggle-btn:active {
+  transform: scale(0.93);
 }
 
 /* Language Switcher [ 中 | EN ] */
@@ -265,10 +274,18 @@ body.mobile-drawer-open {
   cursor: pointer;
   text-decoration: none;
   line-height: 1.4;
-  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform 0.22s var(--ease-smooth);
   white-space: nowrap;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  transform: translateY(-1.5px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.975);
 }
 
 .btn-lg {

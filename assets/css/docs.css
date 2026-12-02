@@ -3,6 +3,19 @@
    (Vercel / Ghostty Docs Style · 3-Column Layout · 1px Hairline Structure)
    ========================================================================== */
 
+/* Top 2px Reading Progress Bar (Docs Pages) */
+.docs-reading-progress {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  height: 2px;
+  width: 0%;
+  background: var(--brand-primary);
+  z-index: 99;
+  pointer-events: none;
+  transition: width 0.08s linear;
+}
+
 main:has(.docs-layout) {
   max-width: 1360px;
 }
@@ -239,6 +252,10 @@ main:has(.docs-layout) {
   gap: 18px;
 }
 
+.docs-article.is-entering {
+  animation: wmimoFadeUp 0.42s var(--ease-smooth) both;
+}
+
 .docs-article-header {
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border-color);
@@ -465,10 +482,14 @@ main:has(.docs-layout) {
 .obsidian-mermaid-stage {
   width: 100%;
   transform-origin: center center;
-  transition: transform 0.12s ease-out;
+  transition: transform 0.22s var(--ease-smooth);
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.obsidian-mermaid-wrap.is-rendered .obsidian-mermaid-stage {
+  animation: wmimoFadeIn 0.4s var(--ease-smooth) both;
 }
 
 .obsidian-mermaid-viewport.is-dragging .obsidian-mermaid-stage {
@@ -533,6 +554,7 @@ main:has(.docs-layout) {
   align-items: center;
   justify-content: center;
   padding: 28px;
+  animation: wmimoFadeIn 0.24s var(--ease-smooth) both;
 }
 
 .obsidian-mermaid-lightbox-inner {
@@ -1138,12 +1160,13 @@ pre.code-content {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   text-decoration: none;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform 0.26s var(--ease-smooth);
 }
 
 .docs-catalog-card:hover {
   border-color: var(--brand-primary);
   background: var(--bg-card-elevated);
+  transform: translateY(-2px);
 }
 
 .docs-catalog-card.active {
