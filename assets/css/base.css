@@ -221,7 +221,50 @@ code, pre {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Smooth Theme Switch Melting */
+/* Circular Theme View Transition (Expand on Light / Contract on Dark) */
+html.theme-transitioning,
+html.theme-transitioning * {
+  transition: none !important;
+}
+
+html.theme-transitioning::view-transition-old(root),
+html.theme-transitioning::view-transition-new(root) {
+  animation: none !important;
+  mix-blend-mode: normal;
+}
+
+html.theme-to-light::view-transition-old(root) {
+  z-index: 1;
+}
+
+html.theme-to-light::view-transition-new(root) {
+  z-index: 9999;
+}
+
+html.theme-to-dark::view-transition-old(root) {
+  z-index: 9999;
+}
+
+html.theme-to-dark::view-transition-new(root) {
+  z-index: 1;
+}
+
+@keyframes wmimoThemeIconIn {
+  from {
+    opacity: 0;
+    transform: rotate(-75deg) scale(0.55);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg) scale(1);
+  }
+}
+
+.theme-icon-slot.is-flipping svg {
+  animation: wmimoThemeIconIn 0.42s var(--ease-spring) both;
+}
+
+/* Smooth Theme Switch Fallback (for browsers without View Transitions API) */
 body,
 .site-header,
 .site-footer,

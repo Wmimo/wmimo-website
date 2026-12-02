@@ -222,10 +222,10 @@ function initTheme() {
 
   const themeToggleBtns = document.querySelectorAll('.theme-toggle-btn');
   themeToggleBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (event) => {
       const activeTheme = document.documentElement.getAttribute('data-theme') || 'dark';
       const newTheme = activeTheme === 'dark' ? 'light' : 'dark';
-      applyTheme(newTheme);
+      toggleThemeWithTransition(newTheme, btn, event);
       const darkMsg = window.WmimoI18n ? window.WmimoI18n.t('toast.theme_dark') : '已切换至深色主题';
       const lightMsg = window.WmimoI18n ? window.WmimoI18n.t('toast.theme_light') : '已切换至浅色主题';
       showToast(newTheme === 'dark' ? darkMsg : lightMsg);
@@ -242,15 +242,66 @@ function initTheme() {
   }
 }
 
-function applyTheme(theme) {
+function toggleThemeWithTransition(newTheme, triggerBtn, event) {
+  const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!document.startViewTransition || prefersReduced) {
+    applyTheme(newTheme, true);
+    return;
+  }
+
+  let x = window.innerWidth - 48;
+  let y = 30;
+  if (triggerBtn) {
+    const rect = triggerBtn.getBoundingClientRect();
+    x = rect.left + rect.width / 2;
+    y = rect.top + rect.height / 2;
+  } else if (event && typeof event.clientX === 'number') {
+    x = event.clientX;
+    y = event.clientY;
+  }
+
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  const root = document.documentElement;
+  const isToDark = newTheme === 'dark';
+  root.classList.add('theme-transitioning', isToDark ? 'theme-to-dark' : 'theme-to-light');
+
+  const transition = document.startViewTransition(() => {
+    applyTheme(newTheme, true);
+  });
+
+  transition.ready.then(() => {
+    const clipPath = isToDark
+      ? [`circle(${endRadius}px at ${x}px ${y}px)`, `circle(0px at ${x}px ${y}px)`]
+      : [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`];
+
+    document.documentElement.animate(
+      { clipPath },
+      {
+        duration: isToDark ? 520 : 560,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        pseudoElement: isToDark ? '::view-transition-old(root)' : '::view-transition-new(root)'
+      }
+    );
+  }).catch(() => {});
+
+  transition.finished.finally(() => {
+    root.classList.remove('theme-transitioning', 'theme-to-dark', 'theme-to-light');
+  });
+}
+
+function applyTheme(theme, animateIcon) {
   document.documentElement.setAttribute('data-theme', theme);
   try {
     localStorage.setItem('wmimo_theme', theme);
   } catch (e) {}
-  syncThemeUI(theme);
+  syncThemeUI(theme, animateIcon);
 }
 
-function syncThemeUI(theme) {
+function syncThemeUI(theme, animateIcon) {
   // Update theme icons and tooltips
   const themeIcons = document.querySelectorAll('.theme-icon-slot');
   themeIcons.forEach(slot => {
@@ -262,6 +313,11 @@ function syncThemeUI(theme) {
       slot.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>`;
       const btn = slot.closest('button');
       if (btn) btn.setAttribute('title', '切换为深色模式');
+    }
+    if (animateIcon) {
+      slot.classList.remove('is-flipping');
+      void slot.offsetWidth;
+      slot.classList.add('is-flipping');
     }
   });
 
