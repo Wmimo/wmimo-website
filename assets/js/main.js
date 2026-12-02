@@ -694,6 +694,17 @@ function initGlobalFloatingLogos() {
   if (!cats.length) return;
 
   const depthFactors = [0.25, 0.45, 0.65, 0.32, 0.55, 0.38, 0.22, 0.72, 0.48, 0.52, 0.60, 0.76];
+  const HEART_UNIFORM_SIZE = 44;
+  const DWELL_DELAY_MS = 3200;
+
+  // Precompute 12 evenly spaced parametric heart offsets
+  const heartOffsets = cats.map((_, idx) => {
+    const t = (idx / cats.length) * Math.PI * 2;
+    const hx = 16 * Math.pow(Math.sin(t), 3);
+    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+    return { x: hx * 6.4, y: hy * 6.4 };
+  });
+
   const state = cats.map((el, idx) => ({
     el,
     depth: depthFactors[idx % depthFactors.length],
@@ -704,10 +715,30 @@ function initGlobalFloatingLogos() {
 
   let mouseX = -9999;
   let mouseY = -9999;
+  let anchorX = -9999;
+  let anchorY = -9999;
   let normX = 0;
   let normY = 0;
   let pointerActive = false;
+  let heartMode = false;
+  let dwellTimer = null;
   let rafId = null;
+
+  function setHeartMode(active) {
+    if (heartMode === active) return;
+    heartMode = active;
+    container.classList.toggle('is-heart-mode', active);
+    wakeLoop();
+  }
+
+  function scheduleDwellTimer() {
+    if (dwellTimer) clearTimeout(dwellTimer);
+    dwellTimer = setTimeout(() => {
+      if (pointerActive && !document.hidden) {
+        setHeartMode(true);
+      }
+    }, DWELL_DELAY_MS);
+  }
 
   function wakeLoop() {
     if (!rafId && !document.hidden) {
@@ -715,46 +746,66 @@ function initGlobalFloatingLogos() {
     }
   }
 
-  function tick() {
+  function tick(now) {
     if (document.hidden) {
       rafId = null;
       return;
     }
 
     let stillMoving = false;
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
+    const heartCenterX = Math.max(130, Math.min(vw - 130, mouseX));
+    const heartCenterY = Math.max(130, Math.min(vh - 130, mouseY));
+    const beat = heartMode ? 1 + Math.sin((now || performance.now()) * 0.0032) * 0.045 : 1;
 
     for (let i = 0; i < state.length; i++) {
       const s = state[i];
-      // Calm global depth parallax
-      let tx = pointerActive ? normX * s.depth * 18 : 0;
-      let ty = pointerActive ? normY * s.depth * 14 : 0;
+      let tx = 0;
+      let ty = 0;
       let targetScale = 1;
       let isNear = false;
 
-      if (pointerActive) {
-        const rect = s.el.getBoundingClientRect();
-        const cx = rect.left + rect.width * 0.5 - s.x;
-        const cy = rect.top + rect.height * 0.5 - s.y;
-        const dx = mouseX - cx;
-        const dy = mouseY - cy;
-        const dist = Math.hypot(dx, dy);
-        const radius = Math.min(260, Math.max(180, rect.width * 1.3 + 120));
+      if (heartMode && pointerActive) {
+        const baseW = s.el.offsetWidth || HEART_UNIFORM_SIZE;
+        const baseH = s.el.offsetHeight || HEART_UNIFORM_SIZE;
+        const baseCX = s.el.offsetLeft + baseW * 0.5;
+        const baseCY = s.el.offsetTop + baseH * 0.5;
+        const pt = heartOffsets[i];
+        tx = heartCenterX + pt.x * beat - baseCX;
+        ty = heartCenterY + pt.y * beat - baseCY;
+        targetScale = (HEART_UNIFORM_SIZE / baseW) * beat;
+        stillMoving = true;
+      } else {
+        // Calm global depth parallax + gentle magnetic attraction
+        tx = pointerActive ? normX * s.depth * 18 : 0;
+        ty = pointerActive ? normY * s.depth * 14 : 0;
 
-        if (dist < radius && dist > 1) {
-          const strength = Math.pow(1 - dist / radius, 1.4);
-          // Gentle magnetic attraction toward pointer (10px - 18px max)
-          const pull = (10 + s.depth * 8) * strength;
-          tx += (dx / dist) * pull;
-          ty += (dy / dist) * pull;
-          targetScale = 1 + strength * 0.045;
-          isNear = strength > 0.14;
+        if (pointerActive) {
+          const rect = s.el.getBoundingClientRect();
+          const cx = rect.left + rect.width * 0.5 - s.x;
+          const cy = rect.top + rect.height * 0.5 - s.y;
+          const dx = mouseX - cx;
+          const dy = mouseY - cy;
+          const dist = Math.hypot(dx, dy);
+          const radius = Math.min(260, Math.max(180, rect.width * 1.3 + 120));
+
+          if (dist < radius && dist > 1) {
+            const strength = Math.pow(1 - dist / radius, 1.4);
+            const pull = (10 + s.depth * 8) * strength;
+            tx += (dx / dist) * pull;
+            ty += (dy / dist) * pull;
+            targetScale = 1 + strength * 0.045;
+            isNear = strength > 0.14;
+          }
         }
       }
 
-      // Smooth overdamped easing — zero bounce, zero jitter
-      s.x += (tx - s.x) * 0.07;
-      s.y += (ty - s.y) * 0.07;
-      s.scale += (targetScale - s.scale) * 0.08;
+      const easePos = heartMode ? 0.055 : 0.07;
+      const easeScale = heartMode ? 0.065 : 0.08;
+      s.x += (tx - s.x) * easePos;
+      s.y += (ty - s.y) * easePos;
+      s.scale += (targetScale - s.scale) * easeScale;
 
       s.el.style.setProperty('--mx', `${s.x.toFixed(2)}px`);
       s.el.style.setProperty('--my', `${s.y.toFixed(2)}px`);
@@ -779,9 +830,13 @@ function initGlobalFloatingLogos() {
 
   document.addEventListener('visibilitychange', () => {
     document.body.classList.toggle('is-page-hidden', document.hidden);
-    if (document.hidden && rafId) {
-      cancelAnimationFrame(rafId);
-      rafId = null;
+    if (document.hidden) {
+      if (dwellTimer) clearTimeout(dwellTimer);
+      setHeartMode(false);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
     }
   });
 
@@ -794,6 +849,23 @@ function initGlobalFloatingLogos() {
     const cy = window.innerHeight / 2 || 1;
     normX = (mouseX - cx) / cx;
     normY = (mouseY - cy) / cy;
+
+    const moved = Math.hypot(mouseX - anchorX, mouseY - anchorY);
+    if (heartMode) {
+      if (moved > 24) {
+        anchorX = mouseX;
+        anchorY = mouseY;
+        setHeartMode(false);
+        scheduleDwellTimer();
+      }
+    } else if (moved > 8) {
+      anchorX = mouseX;
+      anchorY = mouseY;
+      scheduleDwellTimer();
+    } else if (!dwellTimer) {
+      scheduleDwellTimer();
+    }
+
     wakeLoop();
   }, { passive: true });
 
@@ -801,8 +873,15 @@ function initGlobalFloatingLogos() {
     pointerActive = false;
     mouseX = -9999;
     mouseY = -9999;
+    anchorX = -9999;
+    anchorY = -9999;
     normX = 0;
     normY = 0;
+    if (dwellTimer) {
+      clearTimeout(dwellTimer);
+      dwellTimer = null;
+    }
+    setHeartMode(false);
     wakeLoop();
   });
 }

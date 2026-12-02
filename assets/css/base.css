@@ -79,6 +79,30 @@ body {
   filter: invert(1) brightness(0.2) drop-shadow(0 0 8px rgba(var(--brand-primary-rgb), 0.18));
 }
 
+/* Idle Pointer Heart Formation Mode */
+.home-floating-cats.is-heart-mode .cat-float-inner {
+  animation: none !important;
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  transition: transform 0.85s var(--ease-smooth);
+}
+
+.home-floating-cats.is-heart-mode .cat-float-item {
+  opacity: 0.26 !important;
+  transition: opacity 0.7s var(--ease-smooth);
+}
+
+[data-theme="light"] .home-floating-cats.is-heart-mode .cat-float-item {
+  opacity: 0.20 !important;
+}
+
+.home-floating-cats.is-heart-mode .cat-float-inner img {
+  filter: drop-shadow(0 0 10px rgba(var(--brand-primary-rgb), 0.32));
+}
+
+[data-theme="light"] .home-floating-cats.is-heart-mode .cat-float-inner img {
+  filter: invert(1) brightness(0.2) drop-shadow(0 0 8px rgba(var(--brand-primary-rgb), 0.24));
+}
+
 body.is-page-hidden .cat-float-inner {
   animation-play-state: paused !important;
 }
