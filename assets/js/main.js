@@ -709,10 +709,35 @@ function initGlobalFloatingLogos() {
   const state = cats.map((el, idx) => ({
     el,
     depth: depthFactors[idx % depthFactors.length],
+    baseW: HEART_UNIFORM_SIZE,
+    baseCX: 0,
+    baseCY: 0,
+    radius: 200,
     x: 0,
     y: 0,
-    scale: 1
+    scale: 1,
+    wasNear: false
   }));
+
+  let vw = window.innerWidth || 1280;
+  let vh = window.innerHeight || 800;
+
+  // Cache resting geometry once (and on resize) -> ZERO layout reads inside rAF tick!
+  function cacheLayout() {
+    vw = window.innerWidth || 1280;
+    vh = window.innerHeight || 800;
+    for (let i = 0; i < state.length; i++) {
+      const s = state[i];
+      const w = s.el.offsetWidth || HEART_UNIFORM_SIZE;
+      const h = s.el.offsetHeight || HEART_UNIFORM_SIZE;
+      s.baseW = w;
+      s.baseCX = s.el.offsetLeft + w * 0.5;
+      s.baseCY = s.el.offsetTop + h * 0.5;
+      s.radius = Math.min(260, Math.max(180, w * 1.3 + 120));
+    }
+  }
+  cacheLayout();
+  window.addEventListener('resize', cacheLayout, { passive: true });
 
   let mouseX = -9999;
   let mouseY = -9999;
@@ -728,6 +753,7 @@ function initGlobalFloatingLogos() {
   let heartMode = false;
   let dwellTimer = null;
   let rafId = null;
+  let lastFrameTime = 0;
 
   function setHeartMode(active) {
     if (heartMode === active) return;
@@ -753,6 +779,7 @@ function initGlobalFloatingLogos() {
 
   function wakeLoop() {
     if (!rafId && !document.hidden) {
+      lastFrameTime = performance.now();
       rafId = requestAnimationFrame(tick);
     }
   }
@@ -763,19 +790,23 @@ function initGlobalFloatingLogos() {
       return;
     }
 
+    // Frame-rate independent delta time (clamped to 50ms for tab-switch safety)
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
+    lastFrameTime = now;
+
     let stillMoving = false;
-    const vw = window.innerWidth || 1280;
-    const vh = window.innerHeight || 800;
 
     if (heartMode && pointerActive) {
-      // Smoothly glide heart center after the pointer
       const targetHX = Math.max(140, Math.min(vw - 140, mouseX));
       const targetHY = Math.max(140, Math.min(vh - 140, mouseY));
-      heartFollowX += (targetHX - heartFollowX) * 0.085;
-      heartFollowY += (targetHY - heartFollowY) * 0.085;
+      const followAlpha = 1 - Math.exp(-5.8 * dt);
+      heartFollowX += (targetHX - heartFollowX) * followAlpha;
+      heartFollowY += (targetHY - heartFollowY) * followAlpha;
     }
 
-    const beat = heartMode ? 1 + Math.sin((now || performance.now()) * 0.0032) * 0.04 : 1;
+    const beat = heartMode ? 1 + Math.sin(now * 0.0032) * 0.04 : 1;
+    const baseAlphaPos = 1 - Math.exp(-4.6 * dt);
+    const baseAlphaScale = 1 - Math.exp(-5.2 * dt);
 
     for (let i = 0; i < state.length; i++) {
       const s = state[i];
@@ -785,31 +816,21 @@ function initGlobalFloatingLogos() {
       let isNear = false;
 
       if (heartMode && pointerActive) {
-        const baseW = s.el.offsetWidth || HEART_UNIFORM_SIZE;
-        const baseH = s.el.offsetHeight || HEART_UNIFORM_SIZE;
-        const baseCX = s.el.offsetLeft + baseW * 0.5;
-        const baseCY = s.el.offsetTop + baseH * 0.5;
         const pt = heartOffsets[i];
-        tx = heartFollowX + pt.x * beat - baseCX;
-        ty = heartFollowY + pt.y * beat - baseCY;
-        targetScale = (HEART_UNIFORM_SIZE / baseW) * beat;
+        tx = heartFollowX + pt.x * beat - s.baseCX;
+        ty = heartFollowY + pt.y * beat - s.baseCY;
+        targetScale = (HEART_UNIFORM_SIZE / s.baseW) * beat;
         stillMoving = true;
       } else {
-        // Calm global depth parallax + gentle magnetic attraction
         tx = pointerActive ? normX * s.depth * 18 : 0;
         ty = pointerActive ? normY * s.depth * 14 : 0;
 
         if (pointerActive) {
-          const rect = s.el.getBoundingClientRect();
-          const cx = rect.left + rect.width * 0.5 - s.x;
-          const cy = rect.top + rect.height * 0.5 - s.y;
-          const dx = mouseX - cx;
-          const dy = mouseY - cy;
+          const dx = mouseX - s.baseCX;
+          const dy = mouseY - s.baseCY;
           const dist = Math.hypot(dx, dy);
-          const radius = Math.min(260, Math.max(180, rect.width * 1.3 + 120));
-
-          if (dist < radius && dist > 1) {
-            const strength = Math.pow(1 - dist / radius, 1.4);
+          if (dist < s.radius && dist > 1) {
+            const strength = Math.pow(1 - dist / s.radius, 1.4);
             const pull = (10 + s.depth * 8) * strength;
             tx += (dx / dist) * pull;
             ty += (dy / dist) * pull;
@@ -819,17 +840,18 @@ function initGlobalFloatingLogos() {
         }
       }
 
-      // Slight per-logo inertia in heart mode so the constellation flows organically
-      const easePos = heartMode ? (0.06 + (i % 5) * 0.006) : 0.07;
-      const easeScale = heartMode ? 0.07 : 0.08;
-      s.x += (tx - s.x) * easePos;
-      s.y += (ty - s.y) * easePos;
-      s.scale += (targetScale - s.scale) * easeScale;
+      const alphaPos = heartMode ? (1 - Math.exp(-(3.8 + (i % 5) * 0.42) * dt)) : baseAlphaPos;
+      s.x += (tx - s.x) * alphaPos;
+      s.y += (ty - s.y) * alphaPos;
+      s.scale += (targetScale - s.scale) * baseAlphaScale;
 
-      s.el.style.setProperty('--mx', `${s.x.toFixed(2)}px`);
-      s.el.style.setProperty('--my', `${s.y.toFixed(2)}px`);
-      s.el.style.setProperty('--ms', s.scale.toFixed(3));
-      s.el.classList.toggle('is-near', isNear);
+      // Direct compositor fast-path transform (no CSS var cascade)
+      s.el.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0) scale(${s.scale.toFixed(3)})`;
+
+      if (isNear !== s.wasNear) {
+        s.wasNear = isNear;
+        s.el.classList.toggle('is-near', isNear);
+      }
 
       if (
         Math.abs(tx - s.x) > 0.08 ||

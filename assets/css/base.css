@@ -50,17 +50,15 @@ body {
   pointer-events: none;
   user-select: none;
   will-change: transform;
-  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) scale(var(--ms, 1));
+  transform: translate3d(0, 0, 0) scale(1);
   backface-visibility: hidden;
-  transition: opacity 0.45s var(--ease-smooth);
+  transition: opacity 0.4s var(--ease-smooth);
 }
 
 .cat-float-inner {
   width: 100%;
   height: 100%;
   transform-origin: center center;
-  will-change: transform;
-  backface-visibility: hidden;
 }
 
 .cat-float-item.is-near {
@@ -71,36 +69,20 @@ body {
   opacity: 0.12 !important;
 }
 
-.cat-float-item.is-near .cat-float-inner img {
-  filter: drop-shadow(0 0 10px rgba(var(--brand-primary-rgb), 0.24));
-}
-
-[data-theme="light"] .cat-float-item.is-near .cat-float-inner img {
-  filter: invert(1) brightness(0.2) drop-shadow(0 0 8px rgba(var(--brand-primary-rgb), 0.18));
-}
-
-/* Idle Pointer Heart Formation Mode */
+/* Idle Pointer Heart Formation Mode (Pure Compositor — Zero Drop-Shadow Repaint) */
 .home-floating-cats.is-heart-mode .cat-float-inner {
   animation: none !important;
   transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-  transition: transform 0.85s var(--ease-smooth);
+  transition: transform 0.7s var(--ease-smooth);
 }
 
 .home-floating-cats.is-heart-mode .cat-float-item {
-  opacity: 0.26 !important;
-  transition: opacity 0.7s var(--ease-smooth);
+  opacity: 0.25 !important;
+  transition: opacity 0.6s var(--ease-smooth);
 }
 
 [data-theme="light"] .home-floating-cats.is-heart-mode .cat-float-item {
-  opacity: 0.20 !important;
-}
-
-.home-floating-cats.is-heart-mode .cat-float-inner img {
-  filter: drop-shadow(0 0 10px rgba(var(--brand-primary-rgb), 0.32));
-}
-
-[data-theme="light"] .home-floating-cats.is-heart-mode .cat-float-inner img {
-  filter: invert(1) brightness(0.2) drop-shadow(0 0 8px rgba(var(--brand-primary-rgb), 0.24));
+  opacity: 0.19 !important;
 }
 
 body.is-page-hidden .cat-float-inner {
