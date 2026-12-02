@@ -192,9 +192,30 @@
     const archBtns = document.querySelectorAll('.dl-arch-btn[data-arch-filter]');
     const linuxArchBtns = document.querySelectorAll('.dl-linux-arch-btn[data-linux-arch]');
     const linuxGrid = document.getElementById('linuxPkgGrid');
+    const browseAllLink = document.querySelector('.dl-smart-browse-link');
 
-    let activePlat = 'all';
+    function getDetectedPlatformKey() {
+      const osName = (detectOS().os || '').toLowerCase();
+      if (osName.includes('windows')) return 'windows';
+      if (osName.includes('mac')) return 'macos';
+      if (osName.includes('linux')) return 'linux';
+      if (osName.includes('android')) return 'android';
+      if (osName.includes('ios')) return 'ios';
+      return 'all';
+    }
+
+    let activePlat = getDetectedPlatformKey();
     let activeArch = 'all';
+
+    function setActivePlatform(platKey) {
+      activePlat = platKey || 'all';
+      platTabs.forEach(t => t.classList.toggle('is-active', t.getAttribute('data-plat-target') === activePlat));
+      // Reset arch filter when switching platform so no section looks empty
+      activeArch = 'all';
+      archBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-arch-filter') === 'all'));
+      linuxArchBtns.forEach(lb => lb.classList.toggle('is-active', lb.getAttribute('data-linux-arch') === 'all'));
+      applyFilters();
+    }
 
     function applyFilters() {
       let globalVisibleIdx = 0;
@@ -202,7 +223,7 @@
         const platName = sec.getAttribute('data-plat');
         const matchesPlat = activePlat === 'all' || platName === activePlat;
 
-        // Filter cards inside section by architecture
+        // Filter rows inside section by architecture
         const cards = sec.querySelectorAll('.dl-pkg-card');
         let visibleCards = 0;
         cards.forEach(card => {
@@ -212,7 +233,7 @@
           if (matchesArch && matchesPlat) {
             visibleCards++;
             card.classList.remove('is-filtering-in');
-            card.style.setProperty('--filter-delay', `${Math.min(globalVisibleIdx * 28, 220)}ms`);
+            card.style.setProperty('--filter-delay', `${Math.min(globalVisibleIdx * 20, 140)}ms`);
             void card.offsetWidth;
             card.classList.add('is-filtering-in');
             globalVisibleIdx++;
@@ -225,11 +246,17 @@
 
     platTabs.forEach(tab => {
       tab.addEventListener('click', () => {
-        activePlat = tab.getAttribute('data-plat-target') || 'all';
-        platTabs.forEach(t => t.classList.toggle('is-active', t === tab));
-        applyFilters();
+        setActivePlatform(tab.getAttribute('data-plat-target') || 'all');
       });
     });
+
+    if (browseAllLink) {
+      browseAllLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        setActivePlatform('all');
+        stack.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
 
     archBtns.forEach(btn => {
       btn.addEventListener('click', () => {
@@ -257,10 +284,16 @@
       });
     }
 
-    // Check URL hash on load (e.g., #platform-windows, #platform-macos, etc.)
+    // Check URL hash on load (e.g., #platform-windows, #platform-macos, #all)
     function checkUrlHash() {
       const hash = window.location.hash;
+      if (hash === '#all') {
+        setActivePlatform('all');
+        return;
+      }
       if (hash && hash.startsWith('#platform-')) {
+        const platKey = hash.replace('#platform-', '');
+        setActivePlatform(platKey);
         const targetEl = document.querySelector(hash);
         if (targetEl) {
           setTimeout(() => {
@@ -269,7 +302,10 @@
             setTimeout(() => targetEl.classList.remove('is-highlighted'), 2200);
           }, 120);
         }
+        return;
       }
+      // Default: auto-select detected OS tab
+      setActivePlatform(activePlat);
     }
     checkUrlHash();
     window.addEventListener('hashchange', checkUrlHash);

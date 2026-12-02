@@ -292,6 +292,8 @@
       // Docs Center (Common)
       'docs.search_placeholder': '搜索文档章节...',
       'docs.search_empty': '无匹配文档章节',
+      'docs.track_user': '使用文档',
+      'docs.track_dev': '开发文档',
       'docs.group_quickstart': '快速起步',
       'docs.item_quickstart': '快速上手指南',
       'docs.group_core': '核心功能与配置',
@@ -1441,6 +1443,8 @@
       // Docs Center (Common)
       'docs.search_placeholder': 'Search documentation sections...',
       'docs.search_empty': 'No matching documentation sections',
+      'docs.track_user': 'User Docs',
+      'docs.track_dev': 'Dev Docs',
       'docs.group_quickstart': 'Getting Started',
       'docs.item_quickstart': 'Quick Start Guide',
       'docs.group_core': 'Core Features & Config',

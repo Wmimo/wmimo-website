@@ -544,6 +544,8 @@ function initAssetsFilter() {
    Builds sticky desktop TOC and collapsible mobile TOC with active scrollspy
    ========================================================================== */
 function initDocsTableOfContents() {
+  // Markdown Docs Reader manages TOC dynamically on its own
+  if (document.getElementById('docsArticleBody')) return;
   const docsLayout = document.querySelector('.docs-layout');
   const article = document.querySelector('.docs-article');
   if (!docsLayout || !article) return;

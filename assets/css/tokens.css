@@ -1,5 +1,6 @@
 /**
- * Wmimo Official Website - Minimalist Design System Tokens
+ * Wmimo Official Website - Unified Engineering Design System Tokens
+ * Aligned with Homepage (Zed / Vercel / Ghostty Minimalist Developer Portal)
  */
 
 :root {
@@ -19,96 +20,99 @@
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', Consolas, Monaco, monospace;
 
-  /* Geometry */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-card: 18px;
-  --radius-lg: 20px;
+  /* Geometry — Sharp Engineering Radii (6px - 10px) */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-card: 10px;
+  --radius-lg: 10px;
   --radius-full: 9999px;
 
   /* Transitions */
   --transition-fast: 0.15s ease;
-  --transition-normal: 0.25s ease;
+  --transition-normal: 0.2s ease;
 }
 
-/* Deep Neutral Dark Theme (Directly aligned with Wmimo Client Software) */
+/* Deep Neutral Dark Theme (100% Aligned with Homepage) */
 :root,
 [data-theme="dark"] {
-  --bg-app: #121212;
-  --bg-card: #1C1C1E;
-  --bg-card-elevated: #242426;
+  --bg-app: #0C0D10;
+  --bg-card: #13151A;
+  --bg-card-elevated: #181B22;
   --bg-subtle: rgba(255, 255, 255, 0.04);
-  --bg-input: #1C1C1E;
-  --header-bg: rgba(18, 18, 18, 0.88);
+  --bg-input: #13151A;
+  --header-bg: rgba(12, 13, 16, 0.96);
 
-  --border-color: rgba(255, 255, 255, 0.08);
-  --border-subtle: rgba(255, 255, 255, 0.04);
+  --border-color: rgba(255, 255, 255, 0.10);
+  --border-color-hover: rgba(255, 255, 255, 0.18);
+  --border-subtle: rgba(255, 255, 255, 0.07);
 
-  --text-primary: #F2F2F7;
-  --text-secondary: #8E8E93;
-  --text-muted: #636366;
+  --text-primary: #F4F5F7;
+  --text-secondary: #A1A7B3;
+  --text-muted: #707784;
 
-  --code-bg: #18181A;
-  --code-border: rgba(255, 255, 255, 0.08);
-  --code-text: #F2F2F7;
-  
+  --code-bg: #111318;
+  --code-border: rgba(255, 255, 255, 0.10);
+  --code-text: #E5E7EB;
+
   --badge-bg: rgba(0, 188, 223, 0.12);
   --badge-text: #00BCDF;
 
-  --callout-tip-bg: rgba(16, 185, 129, 0.08);
-  --callout-tip-border: rgba(16, 185, 129, 0.2);
-  --callout-info-bg: rgba(0, 188, 223, 0.08);
-  --callout-info-border: rgba(0, 188, 223, 0.2);
+  --callout-tip-bg: rgba(16, 185, 129, 0.07);
+  --callout-tip-border: rgba(16, 185, 129, 0.24);
+  --callout-info-bg: rgba(0, 188, 223, 0.07);
+  --callout-info-border: rgba(0, 188, 223, 0.24);
 
-  --table-head-bg: #18181A;
-  --table-hover-bg: rgba(255, 255, 255, 0.02);
+  --table-head-bg: #13151A;
+  --table-hover-bg: rgba(255, 255, 255, 0.025);
 
-  --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
-  --shadow-hover: 0 8px 28px rgba(0, 0, 0, 0.45);
-  --shadow-modal: 0 20px 60px rgba(0, 0, 0, 0.7);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.55);
   --ambient-glow: transparent;
   --hero-glow-1: transparent;
   --grid-line: transparent;
 }
 
-/* Light Theme */
+/* Crisp Pure Light Theme (100% Aligned with Homepage) */
 [data-theme="light"] {
-  --bg-app: #F8FAFC;
-  --bg-card: #FFFFFF;
-  --bg-card-elevated: #FFFFFF;
+  --brand-primary: #0284C7;
+  --brand-primary-rgb: 2, 132, 199;
+  --brand-primary-light: #0369A1;
+
+  --bg-app: #FFFFFF;
+  --bg-card: #F8FAFC;
+  --bg-card-elevated: #F1F5F9;
   --bg-subtle: #F1F5F9;
   --bg-input: #FFFFFF;
-  --header-bg: rgba(248, 250, 252, 0.85);
+  --header-bg: rgba(255, 255, 255, 0.96);
 
   --border-color: #E2E8F0;
-  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-color-hover: #CBD5E1;
+  --border-subtle: #E2E8F0;
 
   --text-primary: #0F172A;
   --text-secondary: #475569;
   --text-muted: #64748B;
 
-  --code-bg: #0F172A;
-  --code-border: #1E293B;
-  --code-text: #F1F5F9;
+  --code-bg: #F8FAFC;
+  --code-border: #E2E8F0;
+  --code-text: #0F172A;
 
-  --badge-bg: rgba(0, 188, 223, 0.12);
+  --badge-bg: rgba(2, 132, 199, 0.08);
   --badge-text: #0284C7;
 
   --callout-tip-bg: rgba(16, 185, 129, 0.06);
-  --callout-tip-border: rgba(16, 185, 129, 0.35);
-  --callout-info-bg: rgba(0, 188, 223, 0.06);
-  --callout-info-border: rgba(0, 188, 223, 0.35);
+  --callout-tip-border: rgba(16, 185, 129, 0.30);
+  --callout-info-bg: rgba(2, 132, 199, 0.06);
+  --callout-info-border: rgba(2, 132, 199, 0.28);
 
-  --table-head-bg: #F1F5F9;
-  --table-hover-bg: #F8FAFC;
+  --table-head-bg: #F8FAFC;
+  --table-hover-bg: #F1F5F9;
 
-  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-hover: 0 12px 30px -4px rgba(15, 23, 42, 0.12);
-  --shadow-modal: 0 20px 60px -10px rgba(15, 23, 42, 0.25), 0 0 1px 1px rgba(15, 23, 42, 0.08);
-  --ambient-glow: rgba(0, 188, 223, 0.06);
-  --hero-glow-1: rgba(0, 188, 223, 0.08);
-  --grid-line: rgba(15, 23, 42, 0.035);
+  --shadow-card: none;
+  --shadow-hover: none;
+  --shadow-modal: 0 12px 32px rgba(15, 23, 42, 0.14);
+  --ambient-glow: transparent;
+  --hero-glow-1: transparent;
+  --grid-line: transparent;
 }
-
-
-

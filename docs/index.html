@@ -24,17 +24,16 @@
   </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>快速上手 - Wmimo 使用文档</title>
-  <meta name="description" content="Wmimo 快速上手指引：安装客户端、导入订阅链接与开启网络代理。">
+  <title>快速上手指南 - Wmimo 使用文档</title>
+  <meta name="description" content="Wmimo 完整技术文档知识库（Markdown 驱动）：快速上手、TUN 虚拟网卡、Fake-IP DNS、高级规则分流与跨平台编译开发实战。">
   <link rel="icon" type="image/png" href="../assets/images/app_icon_128.png">
 
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/docs.css">
+  <link rel="stylesheet" href="../assets/css/docs.css?v=2">
 </head>
-<body class="ambient-bg">
-  <div class="ambient-glow-top"></div>
+<body>
 
   <!-- Header -->
   <header class="site-header">
@@ -54,7 +53,6 @@
       </nav>
 
       <div class="nav-actions">
-        <!-- Capsule Language Switcher: 中 | EN -->
         <div class="lang-capsule" title="切换语言 / Switch Language">
           <button type="button" class="lang-capsule-btn active" data-lang="zh">中</button>
           <button type="button" class="lang-capsule-btn" data-lang="en">EN</button>
@@ -81,7 +79,7 @@
     <a href="../download.html" class="nav-link" data-i18n="nav.download_center">下载中心</a>
     <a href="index.html" class="nav-link active" data-i18n="nav.docs">使用文档</a>
     <a href="../community.html" class="nav-link" data-i18n="nav.about">关于与赞助</a>
-      <div class="mobile-drawer-footer">
+    <div class="mobile-drawer-footer">
       <button class="btn btn-secondary mobile-lang-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
           <circle cx="12" cy="12" r="10"/>
@@ -97,6 +95,17 @@
     <div class="docs-layout">
       <!-- Left Sidebar Navigation -->
       <aside class="docs-sidebar">
+        <div class="docs-track-switcher" role="tablist" aria-label="Documentation Track">
+          <button type="button" class="docs-track-btn is-active" data-docs-track="user">
+            <span data-i18n="docs.track_user">使用文档</span>
+            <span class="docs-track-count">15</span>
+          </button>
+          <button type="button" class="docs-track-btn" data-docs-track="dev">
+            <span data-i18n="docs.track_dev">开发文档</span>
+            <span class="docs-track-count">42</span>
+          </button>
+        </div>
+
         <div class="docs-sidebar-search">
           <div class="sidebar-search-box">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -108,103 +117,67 @@
           <div class="sidebar-search-empty" id="sidebarSearchEmpty" style="display: none;" data-i18n="docs.search_empty">无匹配文档章节</div>
         </div>
 
+        <div id="docsNavUser">
         <div class="docs-nav-group">
           <div class="docs-nav-title" data-i18n="docs.group_quickstart">快速起步</div>
           <ul class="docs-nav-list">
-            <li class="docs-nav-item active"><a href="index.html" data-i18n="docs.item_quickstart">快速上手指南</a></li>
+            <li class="docs-nav-item active"><a href="index.html" data-doc-link="quickstart" data-i18n="docs.item_quickstart">快速上手指南</a></li>
           </ul>
         </div>
 
         <div class="docs-nav-group">
           <div class="docs-nav-title" data-i18n="docs.group_core">核心功能与配置</div>
           <ul class="docs-nav-list">
-            <li class="docs-nav-item"><a href="modes.html" data-i18n="docs.item_modes">出站与分流模式</a></li>
-            <li class="docs-nav-item"><a href="tun.html" data-i18n="docs.item_tun">TUN 虚拟网卡</a></li>
-            <li class="docs-nav-item"><a href="dns.html" data-i18n="docs.item_dns">DNS 与 Fake-IP 防污染</a></li>
-            <li class="docs-nav-item"><a href="rules.html" data-i18n="docs.item_rules">高级规则与进程分流</a></li>
-            <li class="docs-nav-item"><a href="protocols.html" data-i18n="docs.item_protocols">新一代协议与 NAT</a></li>
-            <li class="docs-nav-item"><a href="sniffer.html" data-i18n="docs.item_sniffer">域名与协议嗅探器 (Sniffer)</a></li>
-            <li class="docs-nav-item"><a href="groups.html" data-i18n="docs.item_groups">策略组调度与自动容灾</a></li>
-            <li class="docs-nav-item"><a href="lan.html" data-i18n="docs.item_lan">局域网共享与游戏主机代理</a></li>
-            <li class="docs-nav-item"><a href="dashboard.html" data-i18n="docs.item_dashboard">外部控制器与 Web 仪表盘</a></li>
-            <li class="docs-nav-item"><a href="subscriptions.html" data-i18n="docs.item_subscriptions">订阅管理与远程规则集</a></li>
+            <li class="docs-nav-item"><a href="?doc=modes" data-doc-link="modes" data-i18n="docs.item_modes">出站与分流模式</a></li>
+            <li class="docs-nav-item"><a href="?doc=tun" data-doc-link="tun" data-i18n="docs.item_tun">TUN 虚拟网卡</a></li>
+            <li class="docs-nav-item"><a href="?doc=dns" data-doc-link="dns" data-i18n="docs.item_dns">DNS 与 Fake-IP 防污染</a></li>
+            <li class="docs-nav-item"><a href="?doc=rules" data-doc-link="rules" data-i18n="docs.item_rules">高级规则与进程分流</a></li>
+            <li class="docs-nav-item"><a href="?doc=protocols" data-doc-link="protocols" data-i18n="docs.item_protocols">新一代协议与 NAT</a></li>
+            <li class="docs-nav-item"><a href="?doc=sniffer" data-doc-link="sniffer" data-i18n="docs.item_sniffer">域名与协议嗅探器 (Sniffer)</a></li>
+            <li class="docs-nav-item"><a href="?doc=groups" data-doc-link="groups" data-i18n="docs.item_groups">策略组调度与自动容灾</a></li>
+            <li class="docs-nav-item"><a href="?doc=lan" data-doc-link="lan" data-i18n="docs.item_lan">局域网共享与游戏主机代理</a></li>
+            <li class="docs-nav-item"><a href="?doc=dashboard" data-doc-link="dashboard" data-i18n="docs.item_dashboard">外部控制器与 Web 仪表盘</a></li>
+            <li class="docs-nav-item"><a href="?doc=subscriptions" data-doc-link="subscriptions" data-i18n="docs.item_subscriptions">订阅管理与远程规则集</a></li>
           </ul>
         </div>
 
         <div class="docs-nav-group">
           <div class="docs-nav-title" data-i18n="docs.group_ecosystem">生态与常见问题</div>
           <ul class="docs-nav-list">
-            <li class="docs-nav-item"><a href="clients.html" data-i18n="docs.item_clients">客户端生态导航</a></li>
-            <li class="docs-nav-item"><a href="faq.html" data-i18n="docs.item_faq">常见问题排查 (FAQ)</a></li>
-            <li class="docs-nav-item"><a href="build.html" data-i18n="docs.item_build">从源码本地编译</a></li>
-            <li class="docs-nav-item"><a href="dev-guide.html" data-i18n="docs.item_dev_guide">跨平台开发实战指南</a></li>
+            <li class="docs-nav-item"><a href="?doc=clients" data-doc-link="clients" data-i18n="docs.item_clients">客户端生态导航</a></li>
+            <li class="docs-nav-item"><a href="?doc=faq" data-doc-link="faq" data-i18n="docs.item_faq">常见问题排查 (FAQ)</a></li>
+            <li class="docs-nav-item"><a href="?doc=build" data-doc-link="build" data-i18n="docs.item_build">从源码本地编译</a></li>
+            <li class="docs-nav-item"><a href="?doc=dev-guide" data-doc-link="dev-guide" data-i18n="docs.item_dev_guide">跨平台开发实战指南</a></li>
           </ul>
         </div>
+        </div>
 
+        <div id="docsNavDev" style="display: none;"></div>
       </aside>
 
-
-
-      <!-- Center Content -->
+      <!-- Center Markdown Rendered Content -->
       <section class="docs-content">
-        <article class="docs-article">
-          <div class="docs-article-header">
-            <h1 data-i18n="doc_qs.title">快速上手指南</h1>
-            <p data-i18n="doc_qs.subtitle">只需 3 步完成客户端安装、订阅导入与代理开启，快速让 Wmimo 投入日常使用。</p>
-          </div>
-
-
-          <h2 data-i18n="doc_qs.steps_title">🚀 3 步快速配置流程</h2>
-
-          <div class="steps-container">
-            <div class="step-card">
-              <div class="step-number">1</div>
-              <div class="step-body">
-                <h4 data-i18n="doc_qs.step1_title">下载并安装客户端</h4>
-                <p data-i18n-html="doc_qs.step1_desc">前往 <a href="../download.html">下载中心</a> 获取适配您操作系统的最新安装包（Windows <code>.exe</code> / macOS <code>.dmg</code> / Linux <code>.deb</code> &amp; <code>.AppImage</code> / Android <code>.apk</code> / iOS <code>.ipa</code>）。</p>
-              </div>
-            </div>
-
-            <div class="step-card">
-              <div class="step-number">2</div>
-              <div class="step-body">
-                <h4 data-i18n="doc_qs.step2_title">导入订阅配置</h4>
-                <p data-i18n-html="doc_qs.step2_desc">打开 Wmimo 侧边栏进入 <strong>「订阅」</strong> 页面，点击右上角加号 <code>+</code>，选择 <strong>「从 URL 导入」</strong> 并粘贴您的订阅链接。</p>
-              </div>
-            </div>
-
-            <div class="step-card">
-              <div class="step-number">3</div>
-              <div class="step-body">
-                <h4 data-i18n="doc_qs.step3_title">选择节点并开启代理</h4>
-                <p data-i18n-html="doc_qs.step3_desc">在侧边栏 <strong>「代理」</strong> 页面选择所需节点，回到 <strong>「概览」</strong> 页开启 <strong>「系统代理」</strong> 或 <strong>「TUN 模式」</strong> 即可。</p>
-              </div>
+        <article class="docs-article" id="docsArticleRoot">
+          <div id="docsArticleBody" class="docs-article">
+            <div class="docs-article-header">
+              <h1 data-i18n="doc_qs.title">快速上手指南</h1>
+              <p data-i18n="doc_qs.subtitle">正在加载 Markdown 文档...</p>
             </div>
           </div>
 
-          <h2 data-i18n="doc_qs.import_methods_title">📥 支持的配置导入方式</h2>
-          <ul>
-            <li data-i18n-html="doc_qs.import_url"><strong>URL 订阅导入</strong>：支持标准的 Clash / Mihomo 订阅链接，支持设置后台定时自动刷新；</li>
-            <li data-i18n-html="doc_qs.import_qr"><strong>二维码扫描</strong>：支持摄像头扫描二维码或从剪贴板图片识别；</li>
-            <li data-i18n-html="doc_qs.import_local"><strong>本地文件导入</strong>：直接导入本地已有的 <code>.yaml</code> 配置文件；</li>
-            <li data-i18n-html="doc_qs.import_patch"><strong>配置补丁 (Profile Patch)</strong>：在不改动原订阅的前提下，追加自定义的分流规则与 DNS 策略。</li>
-          </ul>
-
-          
-          <!-- Full Documentation Catalog Section -->
+          <!-- Full Documentation Catalog Section (shown on quickstart) -->
           <div class="docs-catalog-section" id="catalog">
             <h2 id="docs-catalog-heading" data-i18n="docs.catalog_heading">📚 知识库完整目录索引</h2>
-            <p class="docs-catalog-subtitle" data-i18n="docs.catalog_sub">全站 15 篇技术实战指南，覆盖从基础入门到内核调优与跨平台架构的全景知识矩阵。</p>
+            <p class="docs-catalog-subtitle" data-i18n="docs.catalog_sub">全站 15 篇技术实战指南，均以纯 Markdown 源文件维护，覆盖从基础入门到内核调优与跨平台架构的全景知识矩阵。</p>
 
             <div class="docs-catalog-matrix">
-              <!-- Group 1: 快速起步 -->
               <div class="docs-catalog-group">
                 <div class="docs-catalog-group-header">
                   <span class="docs-catalog-badge badge-green">01</span>
                   <h3 data-i18n="docs.group_quickstart">快速起步</h3>
                 </div>
                 <div class="docs-catalog-grid">
-                  <a href="index.html" class="docs-catalog-card active">
+                  <a href="index.html" data-doc-link="quickstart" class="docs-catalog-card active">
                     <div class="docs-catalog-card-header">
                       <span class="docs-catalog-icon">⚡</span>
                       <span class="docs-catalog-time">1 min</span>
@@ -216,99 +189,68 @@
                 </div>
               </div>
 
-              <!-- Group 2: 核心功能与配置 -->
               <div class="docs-catalog-group">
                 <div class="docs-catalog-group-header">
                   <span class="docs-catalog-badge badge-blue">02</span>
                   <h3 data-i18n="docs.group_core">核心功能与配置</h3>
                 </div>
                 <div class="docs-catalog-grid">
-                  <a href="modes.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">⚙️</span>
-                      <span class="docs-catalog-time">3 min</span>
-                    </div>
+                  <a href="?doc=modes" data-doc-link="modes" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">⚙️</span><span class="docs-catalog-time">3 min</span></div>
                     <h4 data-i18n="docs.item_modes">出站与分流模式</h4>
                     <p data-i18n="docs.card_desc_modes">规则、全局与直连三大出站模式详解及智能延迟测速选路。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="tun.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🛡️</span>
-                      <span class="docs-catalog-time">4 min</span>
-                    </div>
+                  <a href="?doc=tun" data-doc-link="tun" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🛡️</span><span class="docs-catalog-time">4 min</span></div>
                     <h4 data-i18n="docs.item_tun">TUN 虚拟网卡</h4>
                     <p data-i18n="docs.card_desc_tun">全平台接管无代理协议应用流量，涵盖 Wintun、utun、Linux TUN 与移动端系统接口。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="dns.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🌐</span>
-                      <span class="docs-catalog-time">4 min</span>
-                    </div>
+                  <a href="?doc=dns" data-doc-link="dns" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🌐</span><span class="docs-catalog-time">4 min</span></div>
                     <h4 data-i18n="docs.item_dns">DNS 与 Fake-IP 防污染</h4>
                     <p data-i18n="docs.card_desc_dns">Fake-IP 零等待解析机制、分流 Nameserver 组与防止 DNS 泄漏配置。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="rules.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🎯</span>
-                      <span class="docs-catalog-time">5 min</span>
-                    </div>
+                  <a href="?doc=rules" data-doc-link="rules" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🎯</span><span class="docs-catalog-time">5 min</span></div>
                     <h4 data-i18n="docs.item_rules">高级规则与进程分流</h4>
                     <p data-i18n="docs.card_desc_rules">域名后缀、GeoIP、IP-CIDR 与应用进程名 (PROCESS-NAME) 精准策略分流。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="protocols.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">⚡</span>
-                      <span class="docs-catalog-time">3 min</span>
-                    </div>
+                  <a href="?doc=protocols" data-doc-link="protocols" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">⚡</span><span class="docs-catalog-time">3 min</span></div>
                     <h4 data-i18n="docs.item_protocols">新一代协议与 NAT</h4>
                     <p data-i18n="docs.card_desc_protocols">VLESS、Trojan、Hysteria2、TUIC v5 与 Full Cone NAT 游戏联机优化。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="sniffer.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🔍</span>
-                      <span class="docs-catalog-time">3 min</span>
-                    </div>
+                  <a href="?doc=sniffer" data-doc-link="sniffer" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🔍</span><span class="docs-catalog-time">3 min</span></div>
                     <h4 data-i18n="docs.item_sniffer">域名与协议嗅探器 (Sniffer)</h4>
                     <p data-i18n="docs.card_desc_sniffer">TLS SNI 与 HTTP Host 实时嗅探还原，精准矫正 IP 直连请求的分流规则。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="groups.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🔀</span>
-                      <span class="docs-catalog-time">4 min</span>
-                    </div>
+                  <a href="?doc=groups" data-doc-link="groups" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🔀</span><span class="docs-catalog-time">4 min</span></div>
                     <h4 data-i18n="docs.item_groups">策略组调度与自动容灾</h4>
                     <p data-i18n="docs.card_desc_groups">select、url-test 自动容灾优选与 fallback 备用节点的智能调度链路。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="lan.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🎮</span>
-                      <span class="docs-catalog-time">3 min</span>
-                    </div>
+                  <a href="?doc=lan" data-doc-link="lan" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🎮</span><span class="docs-catalog-time">3 min</span></div>
                     <h4 data-i18n="docs.item_lan">局域网共享与主机代理</h4>
                     <p data-i18n="docs.card_desc_lan">允许局域网连接，为 PS5、Switch、Xbox 及智能电视快速配置代理加速。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="dashboard.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🖥️</span>
-                      <span class="docs-catalog-time">3 min</span>
-                    </div>
+                  <a href="?doc=dashboard" data-doc-link="dashboard" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🖥️</span><span class="docs-catalog-time">3 min</span></div>
                     <h4 data-i18n="docs.item_dashboard">外部控制器与 Web 仪表盘</h4>
                     <p data-i18n="docs.card_desc_dashboard">RESTful API 端口与 Secret 鉴权，对接 Yacd、MetaCubeXD 等 Web 控制台。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="subscriptions.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">📦</span>
-                      <span class="docs-catalog-time">4 min</span>
-                    </div>
+                  <a href="?doc=subscriptions" data-doc-link="subscriptions" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">📦</span><span class="docs-catalog-time">4 min</span></div>
                     <h4 data-i18n="docs.item_subscriptions">订阅管理与远程规则集</h4>
                     <p data-i18n="docs.card_desc_subscriptions">多订阅自动定时刷新与 Rule Provider 远程分流规则集持久化缓存。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
@@ -316,45 +258,32 @@
                 </div>
               </div>
 
-              <!-- Group 3: 生态体系与实战开发 -->
               <div class="docs-catalog-group">
                 <div class="docs-catalog-group-header">
                   <span class="docs-catalog-badge badge-purple">03</span>
                   <h3 data-i18n="docs.group_ecosystem">生态体系与实战开发</h3>
                 </div>
                 <div class="docs-catalog-grid">
-                  <a href="clients.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">📊</span>
-                      <span class="docs-catalog-time">4 min</span>
-                    </div>
+                  <a href="?doc=clients" data-doc-link="clients" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">📊</span><span class="docs-catalog-time">4 min</span></div>
                     <h4 data-i18n="docs.item_clients">客户端生态导航</h4>
                     <p data-i18n="docs.card_desc_clients">全平台主流 Clash / Mihomo 兼容客户端横向评测与选型指南。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="faq.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">❓</span>
-                      <span class="docs-catalog-time">5 min</span>
-                    </div>
+                  <a href="?doc=faq" data-doc-link="faq" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">❓</span><span class="docs-catalog-time">5 min</span></div>
                     <h4 data-i18n="docs.item_faq">常见问题排查 (FAQ)</h4>
                     <p data-i18n="docs.card_desc_faq">订阅导入超时、TUN 冲突、Linux 沙盒权限与系统代理常见故障排错。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="build.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🛠️</span>
-                      <span class="docs-catalog-time">6 min</span>
-                    </div>
+                  <a href="?doc=build" data-doc-link="build" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🛠️</span><span class="docs-catalog-time">6 min</span></div>
                     <h4 data-i18n="docs.item_build">从源码本地编译</h4>
                     <p data-i18n="docs.card_desc_build">Flutter SDK、Dart 工具链配置与五大桌面及移动平台 Release 打包流程。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
-                  <a href="dev-guide.html" class="docs-catalog-card">
-                    <div class="docs-catalog-card-header">
-                      <span class="docs-catalog-icon">🚀</span>
-                      <span class="docs-catalog-time">25 min</span>
-                    </div>
+                  <a href="?doc=dev-guide" data-doc-link="dev-guide" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🚀</span><span class="docs-catalog-time">25 min</span></div>
                     <h4 data-i18n="docs.item_dev_guide">跨平台开发实战指南</h4>
                     <p data-i18n="docs.card_desc_dev_guide">52 节深度实战：TUN/VPN、DNS、路由隔离与 Rust Platform Adapter 全流程解析。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
@@ -364,13 +293,7 @@
             </div>
           </div>
 
-          <div class="docs-pagination">
-            <div></div>
-            <a href="modes.html" class="docs-pag-btn" style="text-align: right;">
-              <span class="sub" data-i18n="docs.pag_next">下一篇</span>
-              <span class="title" data-i18n="doc_qs.next_title">出站与分流模式 →</span>
-            </a>
-          </div>
+          <div class="docs-pagination" id="docsPagination"></div>
         </article>
       </section>
 
@@ -419,10 +342,7 @@
   </footer>
 
   <script src="../assets/js/i18n.js"></script>
-  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/main.js?v=2"></script>
+  <script src="../assets/js/docs-md-reader.js?v=3"></script>
 </body>
 </html>
-
-
-
-

@@ -221,32 +221,12 @@ code, pre {
 .reveal-stagger.is-revealed > *:nth-child(4) { transition-delay: 0.20s; opacity: 1; transform: translateY(0); }
 
 /* ==========================================================================
-   Dynamic Spotlight Highlight Engine
+   Spotlight Card Hook (Disabled in Flat Engineering Theme)
    ========================================================================== */
 .spotlight-card {
   position: relative;
-  overflow: hidden;
 }
 
 .spotlight-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(var(--brand-primary-rgb), 0.1),
-    transparent 40%
-  );
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.spotlight-card:hover::after {
-  opacity: 1;
+  display: none !important;
 }
