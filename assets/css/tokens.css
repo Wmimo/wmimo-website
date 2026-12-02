@@ -65,6 +65,9 @@
   --table-head-bg: #13151A;
   --table-hover-bg: rgba(255, 255, 255, 0.025);
 
+  --scrollbar-thumb: rgba(255, 255, 255, 0.16);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.32);
+
   --shadow-card: none;
   --shadow-hover: none;
   --shadow-modal: 0 12px 32px rgba(0, 0, 0, 0.55);
@@ -108,6 +111,9 @@
 
   --table-head-bg: #F8FAFC;
   --table-hover-bg: #F1F5F9;
+
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(15, 23, 42, 0.34);
 
   --shadow-card: none;
   --shadow-hover: none;
