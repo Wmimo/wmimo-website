@@ -694,17 +694,35 @@ function initGlobalFloatingLogos() {
   if (!cats.length) return;
 
   const depthFactors = [0.25, 0.45, 0.65, 0.32, 0.55, 0.38, 0.22, 0.72, 0.48, 0.52, 0.60, 0.76, 0.50, 0.68, 0.34, 0.58, 0.70, 0.42, 0.62, 0.46];
-  const HEART_UNIFORM_SIZE = 38;
+  const HEART_UNIFORM_SIZE = 32;
   const DWELL_DELAY_MS = 3000;
   const HEART_FOLLOW_LEASH_PX = 320;
 
-  // Precompute 20 evenly spaced parametric heart offsets
-  const heartOffsets = cats.map((_, idx) => {
-    const t = (idx / cats.length) * Math.PI * 2;
-    const hx = 16 * Math.pow(Math.sin(t), 3);
-    const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-    return { x: hx * 7.2, y: hy * 7.2 };
-  });
+  // Arc-length reparameterized heart curve so all 20 logos have uniform spacing with zero overlap
+  const heartOffsets = (() => {
+    const SAMPLES = 720;
+    const SCALE = 8.8;
+    const pts = [];
+    const cum = [0];
+    for (let k = 0; k <= SAMPLES; k++) {
+      const t = (k / SAMPLES) * Math.PI * 2;
+      const x = 16 * Math.pow(Math.sin(t), 3) * SCALE;
+      const y = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * SCALE;
+      pts.push({ x, y });
+      if (k > 0) {
+        cum.push(cum[k - 1] + Math.hypot(x - pts[k - 1].x, y - pts[k - 1].y));
+      }
+    }
+    const totalLen = cum[SAMPLES];
+    const result = [];
+    let cursor = 0;
+    for (let i = 0; i < cats.length; i++) {
+      const target = (i / cats.length) * totalLen;
+      while (cursor < SAMPLES && cum[cursor] < target) cursor++;
+      result.push(pts[cursor]);
+    }
+    return result;
+  })();
 
   const state = cats.map((el, idx) => ({
     el,
