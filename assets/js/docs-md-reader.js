@@ -1,7 +1,8 @@
 /**
- * Wmimo Static Markdown Documentation Reader
+ * Wmimo Obsidian-Grade Static Markdown Documentation Reader
  * Dual-Track Support: User Docs (15 bilingual .md) + Developer Docs (42 dev-docs/*.md)
- * Zero-dependency GFM Markdown parser + Relative .md Link Resolver + Auto TOC + Pagination
+ * Features: Real Mermaid SVG diagrams (auto Dark/Light sync), Obsidian Callouts & Blockquotes,
+ * Task Lists, Nested Lists, GFM Tables with alignment, Syntax Highlighting, Auto TOC & Pagination
  */
 (function () {
   const GITHUB_BLOB_BASE = 'https://github.com/aimy1/Wmimo/blob/main/';
@@ -52,12 +53,12 @@
       titleZh: '底层核心 (modules/core/)',
       titleEn: 'Core Modules',
       items: [
-        { path: 'modules/README.md',                         title: '全模块架构总览' },
+        { path: 'modules/README.md',                           title: '全模块架构总览' },
         { path: 'modules/core/app-bootstrap-and-lifecycle.md', title: '应用启动引导与生命周期' },
-        { path: 'modules/core/clash-api-and-config.md',      title: 'Clash API 与配置模型' },
-        { path: 'modules/core/vpn-service-and-libclash.md',  title: 'VPN 服务与 libclash 引擎层' },
-        { path: 'modules/core/core-watchdog.md',             title: '核心看门狗与崩溃自愈' },
-        { path: 'modules/core/rust-workspace.md',            title: 'Rust Workspace 核心库' }
+        { path: 'modules/core/clash-api-and-config.md',        title: 'Clash API 与配置模型' },
+        { path: 'modules/core/vpn-service-and-libclash.md',    title: 'VPN 服务与 libclash 引擎层' },
+        { path: 'modules/core/core-watchdog.md',               title: '核心看门狗与崩溃自愈' },
+        { path: 'modules/core/rust-workspace.md',              title: 'Rust Workspace 核心库' }
       ]
     },
     {
@@ -115,16 +116,30 @@
   const VALID_USER_SLUGS = new Set(USER_DOCS_MANIFEST.map(d => d.slug));
   const VALID_DEV_PATHS = new Set(DEV_DOCS_MANIFEST.map(d => d.path));
 
+  const CALLOUT_META = {
+    NOTE:      { cls: 'note',      labelZh: '说明', labelEn: 'Note',      icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>' },
+    INFO:      { cls: 'note',      labelZh: '信息', labelEn: 'Info',      icon: '<circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>' },
+    TIP:       { cls: 'tip',       labelZh: '提示', labelEn: 'Tip',       icon: '<path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>' },
+    IMPORTANT: { cls: 'important', labelZh: '重要', labelEn: 'Important', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+    WARNING:   { cls: 'warning',   labelZh: '注意', labelEn: 'Warning',   icon: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>' },
+    CAUTION:   { cls: 'caution',   labelZh: '警告', labelEn: 'Caution',   icon: '<polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>' }
+  };
+
   const mdCache = new Map();
   let currentTrack = 'user';
   let currentId = 'quickstart';
   let scrollObserver = null;
+  let mermaidRenderId = 0;
 
   function getLang() {
     if (window.WmimoI18n && typeof window.WmimoI18n.getCurrentLang === 'function') {
       return window.WmimoI18n.getCurrentLang();
     }
     return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+  }
+
+  function isDarkTheme() {
+    return document.documentElement.getAttribute('data-theme') !== 'light';
   }
 
   function escapeHtml(str) {
@@ -137,7 +152,7 @@
 
   function resolveRelativePath(baseFile, relLink) {
     const baseParts = baseFile.split('/');
-    baseParts.pop(); // remove filename
+    baseParts.pop();
     const relParts = relLink.split('/');
     let wentAboveRoot = false;
     for (const part of relParts) {
@@ -172,6 +187,52 @@
     return candidate;
   }
 
+  /* Lightweight Obsidian-style Syntax Highlighter */
+  function highlightCode(code, lang) {
+    const l = (lang || '').toLowerCase();
+    const escaped = escapeHtml(code);
+    if (!l || l === 'text' || l === 'plaintext') return escaped;
+
+    const tokens = [];
+    const stash = (cls, text) => {
+      const idx = tokens.length;
+      tokens.push(`<span class="tok-${cls}">${text}</span>`);
+      return `\u0001_${idx}_\u0001`;
+    };
+
+    let s = escaped;
+
+    // Comments (line & block)
+    if (['dart', 'go', 'rust', 'kotlin', 'swift', 'js', 'javascript', 'ts', 'typescript', 'cpp', 'c', 'java'].includes(l)) {
+      s = s.replace(/\/\*[\s\S]*?\*\//g, m => stash('comment', m));
+      s = s.replace(/(^|[^:])(\/\/[^\n]*)/g, (_, pre, c) => pre + stash('comment', c));
+    } else if (['bash', 'sh', 'shell', 'yaml', 'yml', 'python', 'py', 'toml', 'powershell', 'makefile'].includes(l)) {
+      s = s.replace(/(^|\s)(#[^\n]*)/g, (_, pre, c) => pre + stash('comment', c));
+    }
+
+    // Strings
+    s = s.replace(/(&quot;(?:\\.|[^&]|&(?!quot;))*?&quot;|'(?:\\.|[^'\n])*?')/g, m => stash('string', m));
+
+    // YAML keys
+    if (l === 'yaml' || l === 'yml') {
+      s = s.replace(/^(\s*-?\s*)([A-Za-z0-9_.-]+)(\s*:)/gm, (_, pre, key, colon) => pre + stash('key', key) + colon);
+      s = s.replace(/\b(true|false|null)\b/g, m => stash('keyword', m));
+    } else if (l === 'json') {
+      s = s.replace(/\b(true|false|null)\b/g, m => stash('keyword', m));
+    } else if (['bash', 'sh', 'shell', 'powershell'].includes(l)) {
+      s = s.replace(/\b(sudo|export|if|then|fi|for|do|done|cd|mkdir|cp|rm|git|flutter|dart|cargo|go|curl|chmod|setcap|systemctl|brew|apt|pacman|npm|npx|python3)\b/g, m => stash('keyword', m));
+      s = s.replace(/(\$[A-Za-z_][A-Za-z0-9_]*|\$\{[^}]+\})/g, m => stash('var', m));
+    } else {
+      s = s.replace(/\b(import|export|from|class|struct|enum|interface|trait|impl|fn|func|function|void|async|await|return|if|else|switch|case|for|while|break|continue|final|const|let|var|val|mut|pub|static|override|extends|implements|new|try|catch|throw|true|false|null|nil|None|Some|Ok|Err|package|private|public|protected)\b/g, m => stash('keyword', m));
+      s = s.replace(/\b([A-Z][A-Za-z0-9_]*)\b/g, m => stash('type', m));
+    }
+
+    // Numbers
+    s = s.replace(/\b(\d+(?:\.\d+)?)\b/g, m => stash('number', m));
+
+    return s.replace(/\u0001_(\d+)_\u0001/g, (_, idx) => tokens[Number(idx)] || '');
+  }
+
   function renderInline(raw, context) {
     const codeTokens = [];
     let s = raw.replace(/``([^`]+)``|`([^`]+)`/g, (_, dbl, sgl) => {
@@ -182,12 +243,18 @@
 
     s = escapeHtml(s);
 
-    // Markdown links: [text](url)
+    // Images: ![alt](url)
+    s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+      const safeUrl = url.trim();
+      if (/^javascript:/i.test(safeUrl)) return alt;
+      return `<img src="${safeUrl}" alt="${alt}" loading="lazy">`;
+    });
+
+    // Links: [text](url)
     s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
       let safeUrl = url.trim();
       if (/^javascript:/i.test(safeUrl)) return label;
 
-      // Resolve relative .md links inside dev-docs track
       if (context && context.track === 'dev' && !/^(https?:\/\/|mailto:|#|\?)/i.test(safeUrl)) {
         const [rawPath, hashPart] = safeUrl.split('#');
         const anchor = hashPart ? `#${hashPart}` : '';
@@ -195,7 +262,6 @@
         if (!resolved.wentAboveRoot && VALID_DEV_PATHS.has(resolved.path)) {
           return `<a href="?dev=${encodeURIComponent(resolved.path)}${anchor}" data-dev-link="${escapeHtml(resolved.path)}">${label}</a>`;
         }
-        // Links pointing outside dev-docs/ (e.g. ../rust/README.md, ../SECURITY.md) -> GitHub repo
         const ghPath = resolved.wentAboveRoot ? resolved.path : `dev-docs/${resolved.path}`;
         return `<a href="${GITHUB_BLOB_BASE}${ghPath}${anchor}" target="_blank" rel="noopener">${label}</a>`;
       }
@@ -205,6 +271,11 @@
       return `<a href="${safeUrl}"${attrs}>${label}</a>`;
     });
 
+    // Obsidian Highlight ==text== & Strikethrough ~~text~~
+    s = s.replace(/==([^=\n]+)==/g, '<mark>$1</mark>');
+    s = s.replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
+
+    // Bold & Italic
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, '$1<em>$2</em>');
     s = s.replace(/\u0000CODE(\d+)\u0000/g, (_, idx) => codeTokens[Number(idx)] || '');
@@ -232,6 +303,15 @@
     return cells;
   }
 
+  function parseTableAlignments(sepLine) {
+    return parseTableRow(sepLine).map(cell => {
+      const c = cell.trim();
+      if (c.startsWith(':') && c.endsWith(':')) return 'center';
+      if (c.endsWith(':')) return 'right';
+      return 'left';
+    });
+  }
+
   function parseMarkdown(md, context) {
     const lines = md.replace(/\r\n?/g, '\n').split('\n');
     const out = [];
@@ -248,11 +328,17 @@
         continue;
       }
 
-      // Fenced code blocks
+      // Skip standalone HTML comments (e.g. <!-- tutorial-nav -->)
+      if (/^<!--[\s\S]*?-->$/.test(trimmed)) {
+        i++;
+        continue;
+      }
+
+      // Fenced code blocks & Obsidian Mermaid Diagrams
       const fenceMatch = trimmed.match(/^(`{3,})(.*)$/);
       if (fenceMatch) {
         const fence = fenceMatch[1];
-        const lang = (fenceMatch[2] || '').trim();
+        const lang = (fenceMatch[2] || '').trim().toLowerCase();
         i++;
         const codeLines = [];
         while (i < lines.length && !lines[i].trim().startsWith(fence)) {
@@ -260,13 +346,25 @@
           i++;
         }
         if (i < lines.length) i++;
-        const langLabel = lang ? lang.toUpperCase() : 'CODE';
+        const rawCode = codeLines.join('\n');
+
+        if (lang === 'mermaid') {
+          const encodedSrc = encodeURIComponent(rawCode);
+          out.push(
+            `<div class="obsidian-mermaid-wrap" data-mermaid-src="${encodedSrc}">` +
+              `<div class="mermaid">${escapeHtml(rawCode)}</div>` +
+            `</div>`
+          );
+          continue;
+        }
+
+        const langLabel = lang ? lang.toUpperCase() : 'TEXT';
         const copyLabel = getLang() === 'en' ? 'Copy' : '复制';
         out.push(
           `<div class="code-block-wrapper">` +
             `<div class="code-header"><span>${escapeHtml(langLabel)}</span></div>` +
             `<button type="button" class="code-copy-btn">${copyLabel}</button>` +
-            `<pre><code>${escapeHtml(codeLines.join('\n'))}</code></pre>` +
+            `<pre><code>${highlightCode(rawCode, lang)}</code></pre>` +
           `</div>`
         );
         continue;
@@ -316,58 +414,93 @@
         continue;
       }
 
-      // Blockquote / GitHub-style Callout
+      // Obsidian Callouts vs Plain Blockquotes
       if (trimmed.startsWith('>')) {
         const qLines = [];
         while (i < lines.length && lines[i].trim().startsWith('>')) {
           qLines.push(lines[i].trim().replace(/^>\s?/, ''));
           i++;
         }
-        let kind = 'info';
-        if (qLines.length && /^\[!(TIP|NOTE|IMPORTANT|WARNING|CAUTION)\]$/i.test(qLines[0].trim())) {
-          const tag = qLines[0].trim().slice(2, -1).toUpperCase();
-          kind = tag === 'TIP' ? 'tip' : 'info';
+        const calloutMatch = qLines.length && qLines[0].trim().match(/^\[!([A-Za-z]+)\](?:\s+(.*))?$/);
+        if (calloutMatch) {
+          const typeKey = calloutMatch[1].toUpperCase();
+          const meta = CALLOUT_META[typeKey] || CALLOUT_META.NOTE;
+          const customTitle = (calloutMatch[2] || '').trim();
+          const titleText = customTitle || (getLang() === 'en' ? meta.labelEn : meta.labelZh);
           qLines.shift();
+          const bodyHtml = qLines.filter(l => l.trim()).map(l => `<p>${renderInline(l, context)}</p>`).join('');
+          out.push(
+            `<div class="obsidian-callout obsidian-callout-${meta.cls}">` +
+              `<div class="obsidian-callout-title">` +
+                `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${meta.icon}</svg>` +
+                `<span>${renderInline(titleText, context)}</span>` +
+              `</div>` +
+              (bodyHtml ? `<div class="obsidian-callout-content">${bodyHtml}</div>` : '') +
+            `</div>`
+          );
+        } else {
+          const bodyHtml = qLines.filter(l => l.trim()).map(l => `<p>${renderInline(l, context)}</p>`).join('');
+          out.push(`<blockquote class="obsidian-blockquote">${bodyHtml}</blockquote>`);
         }
-        const bodyHtml = qLines.map(l => renderInline(l, context)).join('<br>');
-        out.push(`<div class="callout callout-${kind}"><div class="callout-body">${bodyHtml}</div></div>`);
         continue;
       }
 
-      // GFM Table
+      // GFM Table with column alignment
       if (trimmed.includes('|') && i + 1 < lines.length && /^\s*\|?\s*:?-{3,}/.test(lines[i + 1])) {
         const headerCells = parseTableRow(lines[i]);
+        const aligns = parseTableAlignments(lines[i + 1]);
         i += 2;
         const bodyRows = [];
         while (i < lines.length && lines[i].trim().includes('|')) {
           bodyRows.push(parseTableRow(lines[i]));
           i++;
         }
-        const thead = `<thead><tr>${headerCells.map(c => `<th>${renderInline(c, context)}</th>`).join('')}</tr></thead>`;
-        const tbody = `<tbody>${bodyRows.map(r => `<tr>${r.map(c => `<td>${renderInline(c, context)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+        const styleFor = idx => (aligns[idx] && aligns[idx] !== 'left' ? ` style="text-align:${aligns[idx]}"` : '');
+        const thead = `<thead><tr>${headerCells.map((c, idx) => `<th${styleFor(idx)}>${renderInline(c, context)}</th>`).join('')}</tr></thead>`;
+        const tbody = `<tbody>${bodyRows.map(r => `<tr>${r.map((c, idx) => `<td${styleFor(idx)}>${renderInline(c, context)}</td>`).join('')}</tr>`).join('')}</tbody>`;
         out.push(`<div class="docs-table-wrapper"><table class="docs-table">${thead}${tbody}</table></div>`);
         continue;
       }
 
-      // Unordered List (supports loose lists)
+      // Unordered List (with Obsidian task checkboxes & nested sub-lists)
       if (/^[-*+]\s+/.test(trimmed)) {
         const items = [];
         while (i < lines.length) {
           if (!lines[i].trim()) {
-            if (i + 1 < lines.length && /^[-*+]\s+/.test(lines[i + 1].trim())) {
+            if (i + 1 < lines.length && /^\s*[-*+]\s+/.test(lines[i + 1])) {
               i++;
               continue;
             }
             break;
           }
-          if (!/^[-*+]\s+/.test(lines[i].trim())) break;
-          let itemText = lines[i].trim().replace(/^[-*+]\s+/, '');
+          const rawLine = lines[i];
+          const m = rawLine.match(/^(\s*)[-*+]\s+(.*)$/);
+          if (!m) break;
+          const indent = m[1].length;
+          let content = m[2];
           i++;
-          while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^[-*+]\s+/.test(lines[i].trim())) {
-            itemText += ' ' + lines[i].trim();
+          while (i < lines.length && /^\s{2,}\S/.test(lines[i]) && !/^\s*[-*+]\s+/.test(lines[i]) && !/^\s*`{3,}/.test(lines[i])) {
+            content += ' ' + lines[i].trim();
             i++;
           }
-          items.push(`<li>${renderInline(itemText, context)}</li>`);
+          const taskMatch = content.match(/^\[([ xX])\]\s+(.*)$/);
+          let liHtml;
+          if (taskMatch) {
+            const checked = taskMatch[1].toLowerCase() === 'x';
+            liHtml = `<li class="task-list-item${checked ? ' is-checked' : ''}"><input type="checkbox" disabled${checked ? ' checked' : ''}><span>${renderInline(taskMatch[2], context)}</span></li>`;
+          } else {
+            liHtml = `<li>${renderInline(content, context)}</li>`;
+          }
+          if (indent >= 2 && items.length > 0) {
+            const prev = items[items.length - 1];
+            if (prev.endsWith('</ul></li>')) {
+              items[items.length - 1] = prev.replace(/<\/ul><\/li>$/, `${liHtml}</ul></li>`);
+            } else {
+              items[items.length - 1] = prev.replace(/<\/li>$/, `<ul class="obsidian-sublist">${liHtml}</ul></li>`);
+            }
+          } else {
+            items.push(liHtml);
+          }
         }
         out.push(`<ul>${items.join('')}</ul>`);
         continue;
@@ -429,6 +562,60 @@
     }
 
     return out.join('\n');
+  }
+
+  /* Render all Mermaid diagrams in container with Obsidian theme sync */
+  async function renderMermaidDiagrams(container) {
+    if (!window.mermaid) return;
+    const wraps = container.querySelectorAll('.obsidian-mermaid-wrap[data-mermaid-src]');
+    if (!wraps.length) return;
+
+    const dark = isDarkTheme();
+    window.mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'loose',
+      theme: dark ? 'dark' : 'default',
+      fontFamily: "Plus Jakarta Sans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
+      themeVariables: dark
+        ? {
+            background: 'transparent',
+            primaryColor: '#1A1F2B',
+            primaryTextColor: '#F4F5F7',
+            primaryBorderColor: '#00BCDF',
+            lineColor: '#64748B',
+            secondaryColor: '#13151A',
+            tertiaryColor: '#181B22',
+            edgeLabelBackground: '#13151A',
+            clusterBkg: '#13151A',
+            clusterBorder: 'rgba(255,255,255,0.14)'
+          }
+        : {
+            background: 'transparent',
+            primaryColor: '#F1F5F9',
+            primaryTextColor: '#0F172A',
+            primaryBorderColor: '#0284C7',
+            lineColor: '#64748B',
+            secondaryColor: '#F8FAFC',
+            tertiaryColor: '#FFFFFF',
+            edgeLabelBackground: '#FFFFFF',
+            clusterBkg: '#F8FAFC',
+            clusterBorder: '#CBD5E1'
+          }
+    });
+
+    for (const wrap of wraps) {
+      const src = decodeURIComponent(wrap.getAttribute('data-mermaid-src') || '');
+      if (!src) continue;
+      try {
+        const uid = `wmimo-mermaid-${++mermaidRenderId}`;
+        const { svg } = await window.mermaid.render(uid, src);
+        wrap.innerHTML = svg;
+        wrap.classList.add('is-rendered');
+      } catch (err) {
+        // Fallback cleanly to readable source code if diagram syntax fails
+        wrap.innerHTML = `<pre class="mermaid-fallback"><code>${escapeHtml(src)}</code></pre>`;
+      }
+    }
   }
 
   function renderDevSidebar() {
@@ -643,7 +830,7 @@
         mdText = await resp.text();
         mdCache.set(cacheKey, mdText);
       } catch (err) {
-        bodyEl.innerHTML = `<div class="callout callout-info"><div class="callout-body">Failed to load <code>${escapeHtml(fetchUrl)}</code>.</div></div>`;
+        bodyEl.innerHTML = `<div class="obsidian-callout obsidian-callout-warning"><div class="obsidian-callout-title"><span>Load Error</span></div><div class="obsidian-callout-content"><p>Failed to load <code>${escapeHtml(fetchUrl)}</code>.</p></div></div>`;
         return;
       }
     }
@@ -664,6 +851,7 @@
 
     const articleRoot = document.getElementById('docsArticleRoot') || bodyEl;
     rebuildToc(articleRoot);
+    await renderMermaidDiagrams(bodyEl);
 
     if (!opts.preserveScroll) {
       if (window.location.hash) {
@@ -783,10 +971,24 @@
     return { track: 'user', id: 'quickstart' };
   }
 
+  function observeThemeForMermaid() {
+    const observer = new MutationObserver(mutations => {
+      for (const m of mutations) {
+        if (m.attributeName === 'data-theme') {
+          const bodyEl = document.getElementById('docsArticleBody');
+          if (bodyEl) renderMermaidDiagrams(bodyEl);
+        }
+      }
+    });
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     renderDevSidebar();
     initSidebarControls();
     initDelegatedDocLinks();
+    observeThemeForMermaid();
+
     const initial = getRouteFromUrl();
     loadEntry(initial.track, initial.id, { pushState: false });
 
