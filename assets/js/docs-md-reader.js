@@ -564,7 +564,114 @@
     return out.join('\n');
   }
 
-  /* Render all Mermaid diagrams in container with Obsidian theme sync */
+  /* Attach Obsidian-style Zoom / Pan / Reset / Fullscreen controls to a Mermaid wrap */
+  function attachMermaidPanZoom(wrap) {
+    const viewport = wrap.querySelector('.obsidian-mermaid-viewport');
+    const stage = wrap.querySelector('.obsidian-mermaid-stage');
+    if (!viewport || !stage) return;
+
+    let scale = 1;
+    let tx = 0;
+    let ty = 0;
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    function applyTransform() {
+      stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      const resetBtn = wrap.querySelector('[data-mm-action="reset"]');
+      if (resetBtn) {
+        resetBtn.title = `${Math.round(scale * 100)}%`;
+      }
+    }
+
+    function zoomBy(delta) {
+      scale = Math.min(3.5, Math.max(0.4, +(scale + delta).toFixed(2)));
+      applyTransform();
+    }
+
+    function resetView() {
+      scale = 1;
+      tx = 0;
+      ty = 0;
+      applyTransform();
+    }
+
+    wrap.querySelectorAll('[data-mm-action]').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const act = btn.getAttribute('data-mm-action');
+        if (act === 'in') zoomBy(0.25);
+        else if (act === 'out') zoomBy(-0.25);
+        else if (act === 'reset') resetView();
+        else if (act === 'fullscreen') openMermaidLightbox(stage.innerHTML);
+      });
+    });
+
+    viewport.addEventListener('pointerdown', e => {
+      if (e.button !== 0) return;
+      dragging = true;
+      startX = e.clientX - tx;
+      startY = e.clientY - ty;
+      viewport.classList.add('is-dragging');
+      viewport.setPointerCapture(e.pointerId);
+    });
+
+    viewport.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      tx = e.clientX - startX;
+      ty = e.clientY - startY;
+      applyTransform();
+    });
+
+    const endDrag = () => {
+      dragging = false;
+      viewport.classList.remove('is-dragging');
+    };
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', endDrag);
+
+    viewport.addEventListener('wheel', e => {
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      zoomBy(e.deltaY < 0 ? 0.15 : -0.15);
+    }, { passive: false });
+  }
+
+  function openMermaidLightbox(svgHtml) {
+    let modal = document.getElementById('wmimoMermaidLightbox');
+    if (modal) modal.remove();
+
+    modal = document.createElement('div');
+    modal.id = 'wmimoMermaidLightbox';
+    modal.className = 'obsidian-mermaid-lightbox';
+    modal.innerHTML =
+      `<div class="obsidian-mermaid-lightbox-inner">` +
+        `<div class="obsidian-mermaid-viewport"><div class="obsidian-mermaid-stage">${svgHtml}</div></div>` +
+        `<div class="obsidian-mermaid-controls">` +
+          `<button type="button" data-mm-action="in" title="放大 / Zoom In">+</button>` +
+          `<button type="button" data-mm-action="out" title="缩小 / Zoom Out">−</button>` +
+          `<button type="button" data-mm-action="reset" title="重置 / Reset">↺</button>` +
+          `<button type="button" data-mm-close="true" title="关闭 / Close (Esc)">✕</button>` +
+        `</div>` +
+      `</div>`;
+
+    document.body.appendChild(modal);
+    const inner = modal.querySelector('.obsidian-mermaid-lightbox-inner');
+    attachMermaidPanZoom(inner);
+
+    const close = () => {
+      modal.remove();
+      document.removeEventListener('keydown', onKey);
+    };
+    const onKey = e => { if (e.key === 'Escape') close(); };
+    document.addEventListener('keydown', onKey);
+    modal.addEventListener('click', e => {
+      if (e.target === modal || e.target.closest('[data-mm-close]')) close();
+    });
+  }
+
+  /* Render all Mermaid diagrams in container with Obsidian theme sync & Zoom/Pan */
   async function renderMermaidDiagrams(container) {
     if (!window.mermaid) return;
     const wraps = container.querySelectorAll('.obsidian-mermaid-wrap[data-mermaid-src]');
@@ -575,6 +682,7 @@
       startOnLoad: false,
       securityLevel: 'loose',
       theme: dark ? 'dark' : 'default',
+      flowchart: { htmlLabels: true, curve: 'basis' },
       fontFamily: "Plus Jakarta Sans, Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
       themeVariables: dark
         ? {
@@ -609,10 +717,17 @@
       try {
         const uid = `wmimo-mermaid-${++mermaidRenderId}`;
         const { svg } = await window.mermaid.render(uid, src);
-        wrap.innerHTML = svg;
+        wrap.innerHTML =
+          `<div class="obsidian-mermaid-viewport"><div class="obsidian-mermaid-stage">${svg}</div></div>` +
+          `<div class="obsidian-mermaid-controls">` +
+            `<button type="button" data-mm-action="in" aria-label="Zoom in" title="放大">+</button>` +
+            `<button type="button" data-mm-action="out" aria-label="Zoom out" title="缩小">−</button>` +
+            `<button type="button" data-mm-action="reset" aria-label="Reset zoom" title="重置">↺</button>` +
+            `<button type="button" data-mm-action="fullscreen" aria-label="Fullscreen" title="全屏查看">⤢</button>` +
+          `</div>`;
         wrap.classList.add('is-rendered');
+        attachMermaidPanZoom(wrap);
       } catch (err) {
-        // Fallback cleanly to readable source code if diagram syntax fails
         wrap.innerHTML = `<pre class="mermaid-fallback"><code>${escapeHtml(src)}</code></pre>`;
       }
     }
