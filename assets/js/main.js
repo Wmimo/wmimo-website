@@ -283,6 +283,7 @@ function toggleThemeWithTransition(newTheme, triggerBtn, event) {
       {
         duration: isToDark ? 520 : 560,
         easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'both',
         pseudoElement: isToDark ? '::view-transition-old(root)' : '::view-transition-new(root)'
       }
     );
