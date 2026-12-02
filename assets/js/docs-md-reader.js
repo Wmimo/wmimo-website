@@ -968,6 +968,25 @@
     rebuildToc(articleRoot);
     await renderMermaidDiagrams(bodyEl);
 
+    // Update mobile nav toggle label & auto-collapse sidebar after selecting a doc
+    const mobileTitleEl = document.getElementById('docsMobileNavTitle');
+    if (mobileTitleEl) {
+      if (resolvedTrack === 'dev') {
+        const meta = DEV_DOCS_MANIFEST.find(d => d.path === resolvedId);
+        mobileTitleEl.textContent = meta ? `开发文档 · ${meta.title}` : '开发文档目录';
+      } else {
+        const meta = USER_DOCS_MANIFEST.find(d => d.slug === resolvedId);
+        const prefix = lang === 'en' ? 'Docs' : '使用文档';
+        mobileTitleEl.textContent = meta ? `${prefix} · ${lang === 'en' ? meta.en : meta.zh}` : prefix;
+      }
+    }
+    const sidebarEl = document.getElementById('docsSidebar');
+    const toggleBtn = document.getElementById('docsMobileNavToggle');
+    if (sidebarEl && toggleBtn && opts.pushState) {
+      sidebarEl.classList.remove('is-mobile-open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
     if (!opts.preserveScroll) {
       if (window.location.hash) {
         const target = document.querySelector(window.location.hash);
@@ -1011,6 +1030,16 @@
   function initSidebarControls() {
     const input = document.getElementById('sidebarSearchInput');
     const clearBtn = document.getElementById('sidebarSearchClear');
+    const mobileToggle = document.getElementById('docsMobileNavToggle');
+    const sidebarEl = document.getElementById('docsSidebar');
+
+    if (mobileToggle && sidebarEl) {
+      mobileToggle.addEventListener('click', () => {
+        const open = sidebarEl.classList.toggle('is-mobile-open');
+        mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
     if (input) input.addEventListener('input', runSidebarSearch);
     if (clearBtn) {
       clearBtn.addEventListener('click', () => {

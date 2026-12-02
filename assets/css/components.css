@@ -523,10 +523,18 @@ body.mobile-drawer-open {
 @media (max-width: 640px) {
   .nav-actions { gap: 6px; }
   .nav-actions > .btn { display: none !important; }
+  .theme-toggle-btn,
+  .mobile-toggle-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .site-footer {
+    padding: 32px 0 calc(24px + env(safe-area-inset-bottom, 0px)) 0;
+  }
   .toast-container {
     left: 16px;
     right: 16px;
-    bottom: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     align-items: center;
   }
   .toast {

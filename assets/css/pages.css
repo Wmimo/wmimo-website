@@ -1164,59 +1164,68 @@
   }
 }
 
-@media (max-width: 560px) {
-  .dl-pkg-card {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "title"
-      "badges"
-      "desc"
-      "file"
-      "size"
-      "sha"
-      "btn";
-  }
-  .dl-pkg-size {
-    text-align: left;
-  }
-}
-
 @media (max-width: 768px) {
+  .page-hero {
+    padding: 36px 0 24px;
+  }
   .dl-hero-section {
-    padding: 32px 0 20px;
+    padding: 28px 0 18px;
+  }
+  .dl-release-Status-bar {
+    font-size: 0.71rem;
+    padding: 5px 10px;
   }
   .dl-filter-bar-wrap {
     position: static;
-    margin: 14px 0 18px;
+    margin: 12px 0 16px;
+    padding: 8px 0;
   }
   .dl-filter-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: 10px;
   }
   .dl-plat-tabs {
     overflow-x: auto;
     flex-wrap: nowrap;
     scrollbar-width: none;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
   }
   .dl-plat-tabs::-webkit-scrollbar {
     display: none;
   }
+  .dl-tab-sep {
+    display: none;
+  }
   .dl-plat-tab {
     flex-shrink: 0;
+    min-height: 36px;
+    padding: 6px 11px;
   }
   .dl-arch-filter {
     flex-wrap: wrap;
+    gap: 6px;
+  }
+  .dl-arch-btn {
+    min-height: 32px;
+    padding: 5px 10px;
   }
   .dl-smart-console {
-    padding: 18px 16px;
+    padding: 16px;
   }
   .dl-smart-left {
     flex-direction: column;
     gap: 12px;
   }
-  .dl-plat-section {
-    padding: 16px 14px;
+  .dl-smart-sha-row {
+    width: 100%;
+  }
+  .dl-sha-code {
+    word-break: break-all;
+  }
+  .dl-smart-actions .btn {
+    min-height: 44px;
   }
   .dl-plat-header {
     flex-direction: column;
@@ -1228,11 +1237,25 @@
   }
   .dl-linux-arch-btn {
     flex: 1;
+    min-height: 34px;
     text-align: center;
   }
   .sponsor-addr-row {
     flex-direction: column;
     align-items: stretch;
+    gap: 10px;
+  }
+  .sponsor-addr-val {
+    white-space: normal;
+    word-break: break-all;
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+  .sponsor-addr-row .btn,
+  .sponsor-contact-row .btn {
+    width: 100%;
+    min-height: 40px;
+    justify-content: center;
   }
   .dl-quick-strip {
     flex-direction: column;
@@ -1240,6 +1263,34 @@
   }
   .dl-quick-divider {
     display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .dl-pkg-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "title"
+      "badges"
+      "desc"
+      "file"
+      "size"
+      "sha"
+      "btn";
+    gap: 7px;
+  }
+  .dl-pkg-filename {
+    white-space: normal;
+    word-break: break-all;
+  }
+  .dl-pkg-size {
+    text-align: left;
+  }
+  .dl-pkg-sha {
+    min-height: 36px;
+  }
+  .dl-pkg-btn {
+    min-height: 40px;
   }
 }
 

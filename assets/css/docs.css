@@ -326,6 +326,8 @@ main:has(.docs-layout) {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   color: var(--brand-primary);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Obsidian Nested Lists & Task Checkboxes */
@@ -1201,6 +1203,59 @@ pre.code-content {
   gap: 4px;
 }
 
+/* Mobile Docs Nav Toggle (hidden on desktop) */
+.docs-mobile-nav-toggle {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+}
+
+.docs-mobile-nav-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.docs-mobile-nav-label svg {
+  color: var(--brand-primary);
+  flex-shrink: 0;
+}
+
+.docs-mobile-nav-label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.docs-mobile-nav-chevron {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast);
+}
+
+.docs-mobile-nav-toggle[aria-expanded="true"] {
+  border-color: var(--brand-primary);
+}
+
+.docs-mobile-nav-toggle[aria-expanded="true"] .docs-mobile-nav-chevron {
+  transform: rotate(180deg);
+}
+
 /* ==========================================================================
    Responsive Docs
    ========================================================================== */
@@ -1219,22 +1274,71 @@ pre.code-content {
 
 @media (max-width: 860px) {
   .docs-layout {
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 16px 0 40px 0;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px 0 44px 0;
+  }
+  .docs-mobile-nav-toggle {
+    display: flex;
   }
   .docs-sidebar {
+    display: none;
     position: static;
     height: auto;
-    max-height: 220px;
+    max-height: 62vh;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
     background: var(--bg-card);
     padding: 12px;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
+  }
+  .docs-sidebar.is-mobile-open {
+    display: block;
+  }
+  .docs-nav-item a {
+    padding: 8px 10px;
+    min-height: 38px;
+  }
+  .docs-article {
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   .docs-article-header h1 {
-    font-size: 1.55rem;
+    font-size: 1.5rem;
+    line-height: 1.24;
+  }
+  .docs-article h2 {
+    font-size: 1.2rem;
+  }
+  .docs-article h3 {
+    font-size: 1.04rem;
+  }
+  .code-block-wrapper pre,
+  pre.code-content {
+    padding: 12px;
+    font-size: 0.78rem;
+  }
+  .obsidian-mermaid-viewport {
+    padding: 14px 42px 14px 10px;
+  }
+  .obsidian-mermaid-controls {
+    right: 6px;
+  }
+  .obsidian-mermaid-controls button {
+    width: 26px;
+    height: 26px;
+    font-size: 0.84rem;
+  }
+  .obsidian-mermaid-lightbox {
+    padding: 10px;
+  }
+  .obsidian-mermaid-lightbox-inner .obsidian-mermaid-viewport {
+    padding: 14px;
+  }
+  .obsidian-mermaid-lightbox-inner .obsidian-mermaid-stage svg {
+    min-width: 0;
+    width: 100%;
+    max-width: 94vw;
   }
   .docs-pagination {
     flex-direction: column;
@@ -1242,7 +1346,14 @@ pre.code-content {
   }
   .docs-pag-btn {
     width: 100%;
-    text-align: center;
-    align-items: center;
+    text-align: center !important;
+    align-items: center !important;
+    min-height: 48px;
+  }
+}
+
+@media (max-width: 520px) {
+  .docs-catalog-grid {
+    grid-template-columns: 1fr;
   }
 }

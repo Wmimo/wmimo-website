@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/docs.css?v=5">
+  <link rel="stylesheet" href="../assets/css/docs.css?v=6">
 </head>
 <body>
 
@@ -93,8 +93,17 @@
 
   <main class="container">
     <div class="docs-layout">
+      <!-- Mobile Collapsible Docs Nav Trigger (visible <= 860px) -->
+      <button type="button" class="docs-mobile-nav-toggle" id="docsMobileNavToggle" aria-expanded="false" aria-controls="docsSidebar">
+        <span class="docs-mobile-nav-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span id="docsMobileNavTitle">文档目录 · 切换章节</span>
+        </span>
+        <svg class="docs-mobile-nav-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+
       <!-- Left Sidebar Navigation -->
-      <aside class="docs-sidebar">
+      <aside class="docs-sidebar" id="docsSidebar">
         <div class="docs-track-switcher" role="tablist" aria-label="Documentation Track">
           <button type="button" class="docs-track-btn is-active" data-docs-track="user">
             <span data-i18n="docs.track_user">使用文档</span>
@@ -344,6 +353,6 @@
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/main.js?v=2"></script>
   <script src="../assets/js/vendor/mermaid.min.js"></script>
-  <script src="../assets/js/docs-md-reader.js?v=6"></script>
+  <script src="../assets/js/docs-md-reader.js?v=7"></script>
 </body>
 </html>
