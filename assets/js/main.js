@@ -693,15 +693,12 @@ function initGlobalFloatingLogos() {
   const cats = Array.from(container.querySelectorAll('.cat-float-item'));
   if (!cats.length) return;
 
-  const depthFactors = [0.26, 0.45, 0.65, 0.32, 0.55, 0.38, 0.20, 0.72, 0.48, 0.52, 0.60, 0.78];
+  const depthFactors = [0.25, 0.45, 0.65, 0.32, 0.55, 0.38, 0.22, 0.72, 0.48, 0.52, 0.60, 0.76];
   const state = cats.map((el, idx) => ({
     el,
     depth: depthFactors[idx % depthFactors.length],
     x: 0,
     y: 0,
-    vx: 0,
-    vy: 0,
-    rot: 0,
     scale: 1
   }));
 
@@ -725,67 +722,55 @@ function initGlobalFloatingLogos() {
     }
 
     let stillMoving = false;
-    const vw = window.innerWidth || 1280;
-    const vh = window.innerHeight || 800;
 
     for (let i = 0; i < state.length; i++) {
       const s = state[i];
-      // Base global depth parallax target
-      let tx = pointerActive ? normX * s.depth * 36 : 0;
-      let ty = pointerActive ? normY * s.depth * 30 : 0;
-      let targetRot = pointerActive ? normX * s.depth * 8 : 0;
+      // Calm global depth parallax
+      let tx = pointerActive ? normX * s.depth * 18 : 0;
+      let ty = pointerActive ? normY * s.depth * 14 : 0;
       let targetScale = 1;
       let isNear = false;
 
       if (pointerActive) {
         const rect = s.el.getBoundingClientRect();
-        // Estimate resting center by subtracting current displacement
         const cx = rect.left + rect.width * 0.5 - s.x;
         const cy = rect.top + rect.height * 0.5 - s.y;
-        const dx = cx - mouseX;
-        const dy = cy - mouseY;
+        const dx = mouseX - cx;
+        const dy = mouseY - cy;
         const dist = Math.hypot(dx, dy);
-        const radius = Math.min(280, Math.max(170, rect.width * 1.45 + 110));
+        const radius = Math.min(260, Math.max(180, rect.width * 1.3 + 120));
 
-        if (dist < radius && dist > 0.5) {
-          const strength = Math.pow(1 - dist / radius, 1.6);
-          const push = (56 + s.depth * 44) * strength;
-          tx += (dx / dist) * push;
-          ty += (dy / dist) * push;
-          targetRot += (dx >= 0 ? 1 : -1) * strength * 16;
-          targetScale = 1 + strength * 0.14;
-          isNear = strength > 0.12;
+        if (dist < radius && dist > 1) {
+          const strength = Math.pow(1 - dist / radius, 1.4);
+          // Gentle magnetic attraction toward pointer (10px - 18px max)
+          const pull = (10 + s.depth * 8) * strength;
+          tx += (dx / dist) * pull;
+          ty += (dy / dist) * pull;
+          targetScale = 1 + strength * 0.045;
+          isNear = strength > 0.14;
         }
       }
 
-      // Spring-damper physics for silky organic response
-      const stiffness = 0.085;
-      const damping = 0.78;
-      s.vx = (s.vx + (tx - s.x) * stiffness) * damping;
-      s.vy = (s.vy + (ty - s.y) * stiffness) * damping;
-      s.x += s.vx;
-      s.y += s.vy;
-      s.rot += (targetRot - s.rot) * 0.12;
-      s.scale += (targetScale - s.scale) * 0.14;
+      // Smooth overdamped easing — zero bounce, zero jitter
+      s.x += (tx - s.x) * 0.07;
+      s.y += (ty - s.y) * 0.07;
+      s.scale += (targetScale - s.scale) * 0.08;
 
       s.el.style.setProperty('--mx', `${s.x.toFixed(2)}px`);
       s.el.style.setProperty('--my', `${s.y.toFixed(2)}px`);
-      s.el.style.setProperty('--mr', `${s.rot.toFixed(2)}deg`);
       s.el.style.setProperty('--ms', s.scale.toFixed(3));
       s.el.classList.toggle('is-near', isNear);
 
       if (
-        Math.abs(s.vx) > 0.04 ||
-        Math.abs(s.vy) > 0.04 ||
-        Math.abs(tx - s.x) > 0.15 ||
-        Math.abs(ty - s.y) > 0.15 ||
-        Math.abs(targetScale - s.scale) > 0.002
+        Math.abs(tx - s.x) > 0.08 ||
+        Math.abs(ty - s.y) > 0.08 ||
+        Math.abs(targetScale - s.scale) > 0.001
       ) {
         stillMoving = true;
       }
     }
 
-    if (stillMoving || (pointerActive && vw > 0 && vh > 0 && Math.abs(normX) > 2)) {
+    if (stillMoving) {
       rafId = requestAnimationFrame(tick);
     } else {
       rafId = null;
@@ -809,27 +794,6 @@ function initGlobalFloatingLogos() {
     const cy = window.innerHeight / 2 || 1;
     normX = (mouseX - cx) / cx;
     normY = (mouseY - cy) / cy;
-    wakeLoop();
-  }, { passive: true });
-
-  window.addEventListener('pointerdown', (e) => {
-    if (document.hidden || e.pointerType === 'touch') return;
-    const px = e.clientX;
-    const py = e.clientY;
-    // Gentle radial impulse ripple on click
-    state.forEach((s) => {
-      const rect = s.el.getBoundingClientRect();
-      const cx = rect.left + rect.width * 0.5;
-      const cy = rect.top + rect.height * 0.5;
-      const dx = cx - px;
-      const dy = cy - py;
-      const dist = Math.hypot(dx, dy);
-      if (dist < 420 && dist > 1) {
-        const kick = (1 - dist / 420) * (14 + s.depth * 14);
-        s.vx += (dx / dist) * kick;
-        s.vy += (dy / dist) * kick;
-      }
-    });
     wakeLoop();
   }, { passive: true });
 
