@@ -809,7 +809,7 @@
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  transition: border-color var(--transition-fast);
+  transition: border-color 0.28s var(--ease-smooth), transform 0.34s var(--ease-smooth), background-color 0.28s var(--ease-smooth);
 }
 
 .about-pillar-card:hover {
@@ -863,7 +863,7 @@
   padding: 20px;
   display: flex;
   flex-direction: column;
-  transition: border-color var(--transition-fast);
+  transition: border-color 0.28s var(--ease-smooth), transform 0.34s var(--ease-smooth), background-color 0.28s var(--ease-smooth);
 }
 
 .about-tech-card:hover {
@@ -917,7 +917,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  transition: border-color var(--transition-fast);
+  transition: border-color 0.28s var(--ease-smooth), transform 0.34s var(--ease-smooth), background-color 0.28s var(--ease-smooth);
 }
 
 .about-way-card:hover {
@@ -1103,7 +1103,7 @@
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
   padding: 18px;
-  transition: border-color var(--transition-fast);
+  transition: border-color 0.28s var(--ease-smooth), transform 0.34s var(--ease-smooth), background-color 0.28s var(--ease-smooth);
 }
 
 .about-faq-card:hover {

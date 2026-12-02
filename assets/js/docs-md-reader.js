@@ -950,7 +950,12 @@
       }
     }
 
-    bodyEl.classList.remove('is-entering');
+    if (opts.pushState && bodyEl.children.length > 0) {
+      bodyEl.classList.add('is-leaving');
+      await new Promise(r => setTimeout(r, 110));
+    }
+
+    bodyEl.classList.remove('is-leaving', 'is-entering');
     bodyEl.innerHTML = parseMarkdown(mdText, { track: resolvedTrack, id: resolvedId });
     void bodyEl.offsetWidth;
     bodyEl.classList.add('is-entering');

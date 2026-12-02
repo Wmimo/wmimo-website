@@ -250,10 +250,16 @@ main:has(.docs-layout) {
   display: flex;
   flex-direction: column;
   gap: 18px;
+  transition: opacity 0.16s var(--ease-smooth), transform 0.16s var(--ease-smooth);
+}
+
+.docs-article.is-leaving {
+  opacity: 0;
+  transform: translateY(-4px);
 }
 
 .docs-article.is-entering {
-  animation: wmimoFadeUp 0.42s var(--ease-smooth) both;
+  animation: wmimoFadeUp 0.44s var(--ease-smooth) both;
 }
 
 .docs-article-header {
@@ -863,12 +869,13 @@ pre.code-content {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   text-decoration: none;
-  transition: border-color var(--transition-fast);
+  transition: border-color 0.26s var(--ease-smooth), transform 0.3s var(--ease-smooth), background-color 0.26s var(--ease-smooth);
   min-width: 150px;
 }
 
 .docs-pag-btn:hover {
   border-color: var(--brand-primary);
+  transform: translateY(-2px);
 }
 
 .docs-pag-btn .sub {
@@ -1224,6 +1231,11 @@ pre.code-content {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  transition: transform 0.28s var(--ease-smooth);
+}
+
+.docs-catalog-card:hover .docs-catalog-arrow {
+  transform: translateX(4px);
 }
 
 /* Mobile Docs Nav Toggle (hidden on desktop) */
@@ -1305,18 +1317,32 @@ pre.code-content {
     display: flex;
   }
   .docs-sidebar {
-    display: none;
+    display: block;
     position: static;
     height: auto;
-    max-height: 62vh;
-    border: 1px solid var(--border-color);
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    border: 1px solid transparent;
     border-radius: var(--radius-md);
     background: var(--bg-card);
-    padding: 12px;
-    margin-bottom: 4px;
+    padding: 0 12px;
+    margin-bottom: 0;
+    pointer-events: none;
+    transition:
+      max-height 0.42s var(--ease-smooth),
+      opacity 0.28s var(--ease-smooth),
+      padding 0.34s var(--ease-smooth),
+      border-color 0.28s var(--ease-smooth);
   }
   .docs-sidebar.is-mobile-open {
-    display: block;
+    max-height: 62vh;
+    opacity: 1;
+    overflow-y: auto;
+    border-color: var(--border-color);
+    padding: 12px;
+    margin-bottom: 4px;
+    pointer-events: auto;
   }
   .docs-nav-item a {
     padding: 8px 10px;

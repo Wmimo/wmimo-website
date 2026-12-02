@@ -561,10 +561,62 @@ function initCommunityScrollReveal() {
   cards.forEach((card) => io.observe(card));
 }
 
+function initSlidingPills() {
+  const selectors = ['.lang-capsule', '.docs-track-switcher', '.showcase-theme-switch', '.dl-plat-tabs'];
+  selectors.forEach((sel) => {
+    document.querySelectorAll(sel).forEach((container) => {
+      if (container.dataset.slidingPillBound) return;
+      container.dataset.slidingPillBound = '1';
+      container.classList.add('has-sliding-pill');
+
+      const thumb = document.createElement('span');
+      thumb.className = 'sliding-pill-thumb';
+      thumb.setAttribute('aria-hidden', 'true');
+      container.prepend(thumb);
+
+      function syncThumb(instant) {
+        const active = container.querySelector('.is-active, .active');
+        if (!active || active.offsetWidth === 0) {
+          thumb.style.opacity = '0';
+          return;
+        }
+        if (instant) {
+          const prev = thumb.style.transition;
+          thumb.style.transition = 'none';
+          thumb.style.width = `${active.offsetWidth}px`;
+          thumb.style.height = `${active.offsetHeight}px`;
+          thumb.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+          thumb.style.opacity = '1';
+          void thumb.offsetWidth;
+          thumb.style.transition = prev;
+        } else {
+          thumb.style.width = `${active.offsetWidth}px`;
+          thumb.style.height = `${active.offsetHeight}px`;
+          thumb.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+          thumb.style.opacity = '1';
+        }
+      }
+
+      const mo = new MutationObserver(() => syncThumb(false));
+      mo.observe(container, { subtree: true, attributes: true, attributeFilter: ['class'] });
+      window.addEventListener('resize', () => syncThumb(true), { passive: true });
+      window.addEventListener('wmimo-lang-change', () => setTimeout(() => syncThumb(true), 40));
+
+      // Initial placement after fonts/layout settle
+      requestAnimationFrame(() => syncThumb(true));
+      setTimeout(() => syncThumb(true), 120);
+    });
+  });
+}
+
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initCommunityScrollReveal);
+  document.addEventListener('DOMContentLoaded', () => {
+    initCommunityScrollReveal();
+    initSlidingPills();
+  });
 } else {
   initCommunityScrollReveal();
+  initSlidingPills();
 }
 
 /* ==========================================================================

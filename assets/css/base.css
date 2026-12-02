@@ -199,6 +199,100 @@ code, pre {
   50% { transform: translateY(-6px); }
 }
 
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: wmimoViewOut 0.22s var(--ease-smooth) both;
+}
+
+::view-transition-new(root) {
+  animation: wmimoViewIn 0.32s var(--ease-smooth) both;
+}
+
+@keyframes wmimoViewOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes wmimoViewIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Smooth Theme Switch Melting */
+body,
+.site-header,
+.site-footer,
+.dl-smart-console,
+.dl-pkg-grid,
+.about-pillar-card,
+.about-tech-card,
+.about-way-card,
+.about-sponsor-card,
+.about-faq-card,
+.docs-sidebar,
+.docs-catalog-card,
+.obsidian-mermaid-wrap {
+  transition:
+    background-color 0.34s var(--ease-smooth),
+    color 0.34s var(--ease-smooth),
+    border-color 0.34s var(--ease-smooth);
+}
+
+/* Physical Sliding Pill Indicator */
+.has-sliding-pill {
+  position: relative !important;
+}
+
+.has-sliding-pill > *:not(.sliding-pill-thumb) {
+  position: relative;
+  z-index: 1;
+}
+
+.sliding-pill-thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-sm);
+  background: var(--bg-card-elevated);
+  border: 1px solid var(--border-color-hover);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition:
+    transform 0.36s var(--ease-smooth),
+    width 0.36s var(--ease-smooth),
+    height 0.36s var(--ease-smooth),
+    opacity 0.2s ease;
+  will-change: transform, width;
+}
+
+.dl-plat-tabs .sliding-pill-thumb {
+  background: var(--bg-card);
+  border-color: var(--brand-primary);
+}
+
+.docs-track-switcher .sliding-pill-thumb {
+  background: var(--bg-app);
+  border-color: var(--border-color-hover);
+  border-radius: 4px;
+}
+
+.lang-capsule .sliding-pill-thumb,
+.showcase-theme-switch .sliding-pill-thumb {
+  background: var(--bg-card-elevated);
+  border-color: transparent;
+  border-radius: 4px;
+}
+
+.has-sliding-pill .is-active,
+.has-sliding-pill .active {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
 @keyframes wmimoFadeUp {
   from {
     opacity: 0;
