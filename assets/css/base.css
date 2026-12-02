@@ -50,7 +50,7 @@ body {
   pointer-events: none;
   user-select: none;
   will-change: transform;
-  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0);
+  transform: translate3d(var(--mx, 0px), var(--my, 0px), 0) rotate(var(--mr, 0deg)) scale(var(--ms, 1));
   backface-visibility: hidden;
 }
 
@@ -60,6 +60,16 @@ body {
   transform-origin: center center;
   will-change: transform;
   backface-visibility: hidden;
+  transition: filter 0.3s ease;
+}
+
+.cat-float-item.is-near .cat-float-inner img {
+  opacity: 1;
+  filter: drop-shadow(0 0 14px rgba(var(--brand-primary-rgb), 0.28));
+}
+
+[data-theme="light"] .cat-float-item.is-near .cat-float-inner img {
+  filter: invert(1) brightness(0.18) drop-shadow(0 0 10px rgba(var(--brand-primary-rgb), 0.22));
 }
 
 body.is-page-hidden .cat-float-inner {

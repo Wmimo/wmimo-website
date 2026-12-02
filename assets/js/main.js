@@ -690,32 +690,103 @@ function initGlobalFloatingLogos() {
     return;
   }
 
-  const cats = container.querySelectorAll('.cat-float-item');
+  const cats = Array.from(container.querySelectorAll('.cat-float-item'));
   if (!cats.length) return;
 
-  let targetX = 0;
-  let targetY = 0;
-  let currentX = 0;
-  let currentY = 0;
-  let rafId = null;
-  const factors = [0.03, 0.05, 0.025, 0.04, 0.06, 0.035, 0.02, 0.07, 0.045, 0.055, 0.03, 0.08];
+  const depthFactors = [0.26, 0.45, 0.65, 0.32, 0.55, 0.38, 0.20, 0.72, 0.48, 0.52, 0.60, 0.78];
+  const state = cats.map((el, idx) => ({
+    el,
+    depth: depthFactors[idx % depthFactors.length],
+    x: 0,
+    y: 0,
+    vx: 0,
+    vy: 0,
+    rot: 0,
+    scale: 1
+  }));
 
-  function update() {
+  let mouseX = -9999;
+  let mouseY = -9999;
+  let normX = 0;
+  let normY = 0;
+  let pointerActive = false;
+  let rafId = null;
+
+  function wakeLoop() {
+    if (!rafId && !document.hidden) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  function tick() {
     if (document.hidden) {
       rafId = null;
       return;
     }
-    currentX += (targetX - currentX) * 0.065;
-    currentY += (targetY - currentY) * 0.065;
 
-    cats.forEach((cat, idx) => {
-      const factor = factors[idx % factors.length];
-      cat.style.setProperty('--mx', `${(currentX * factor * 60).toFixed(2)}px`);
-      cat.style.setProperty('--my', `${(currentY * factor * 60).toFixed(2)}px`);
-    });
+    let stillMoving = false;
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 800;
 
-    if (Math.abs(targetX - currentX) > 0.001 || Math.abs(targetY - currentY) > 0.001) {
-      rafId = requestAnimationFrame(update);
+    for (let i = 0; i < state.length; i++) {
+      const s = state[i];
+      // Base global depth parallax target
+      let tx = pointerActive ? normX * s.depth * 36 : 0;
+      let ty = pointerActive ? normY * s.depth * 30 : 0;
+      let targetRot = pointerActive ? normX * s.depth * 8 : 0;
+      let targetScale = 1;
+      let isNear = false;
+
+      if (pointerActive) {
+        const rect = s.el.getBoundingClientRect();
+        // Estimate resting center by subtracting current displacement
+        const cx = rect.left + rect.width * 0.5 - s.x;
+        const cy = rect.top + rect.height * 0.5 - s.y;
+        const dx = cx - mouseX;
+        const dy = cy - mouseY;
+        const dist = Math.hypot(dx, dy);
+        const radius = Math.min(280, Math.max(170, rect.width * 1.45 + 110));
+
+        if (dist < radius && dist > 0.5) {
+          const strength = Math.pow(1 - dist / radius, 1.6);
+          const push = (56 + s.depth * 44) * strength;
+          tx += (dx / dist) * push;
+          ty += (dy / dist) * push;
+          targetRot += (dx >= 0 ? 1 : -1) * strength * 16;
+          targetScale = 1 + strength * 0.14;
+          isNear = strength > 0.12;
+        }
+      }
+
+      // Spring-damper physics for silky organic response
+      const stiffness = 0.085;
+      const damping = 0.78;
+      s.vx = (s.vx + (tx - s.x) * stiffness) * damping;
+      s.vy = (s.vy + (ty - s.y) * stiffness) * damping;
+      s.x += s.vx;
+      s.y += s.vy;
+      s.rot += (targetRot - s.rot) * 0.12;
+      s.scale += (targetScale - s.scale) * 0.14;
+
+      s.el.style.setProperty('--mx', `${s.x.toFixed(2)}px`);
+      s.el.style.setProperty('--my', `${s.y.toFixed(2)}px`);
+      s.el.style.setProperty('--mr', `${s.rot.toFixed(2)}deg`);
+      s.el.style.setProperty('--ms', s.scale.toFixed(3));
+      s.el.classList.toggle('is-near', isNear);
+
+      if (
+        Math.abs(s.vx) > 0.04 ||
+        Math.abs(s.vy) > 0.04 ||
+        Math.abs(tx - s.x) > 0.15 ||
+        Math.abs(ty - s.y) > 0.15 ||
+        Math.abs(targetScale - s.scale) > 0.002
+      ) {
+        stillMoving = true;
+      }
+    }
+
+    if (stillMoving || (pointerActive && vw > 0 && vh > 0 && Math.abs(normX) > 2)) {
+      rafId = requestAnimationFrame(tick);
     } else {
       rafId = null;
     }
@@ -729,16 +800,47 @@ function initGlobalFloatingLogos() {
     }
   });
 
-  window.addEventListener('mousemove', (e) => {
-    if (document.hidden) return;
-    const cx = window.innerWidth / 2;
-    const cy = window.innerHeight / 2;
-    targetX = (e.clientX - cx) / cx;
-    targetY = (e.clientY - cy) / cy;
-    if (!rafId) {
-      rafId = requestAnimationFrame(update);
-    }
+  window.addEventListener('pointermove', (e) => {
+    if (document.hidden || e.pointerType === 'touch') return;
+    pointerActive = true;
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    const cx = window.innerWidth / 2 || 1;
+    const cy = window.innerHeight / 2 || 1;
+    normX = (mouseX - cx) / cx;
+    normY = (mouseY - cy) / cy;
+    wakeLoop();
   }, { passive: true });
+
+  window.addEventListener('pointerdown', (e) => {
+    if (document.hidden || e.pointerType === 'touch') return;
+    const px = e.clientX;
+    const py = e.clientY;
+    // Gentle radial impulse ripple on click
+    state.forEach((s) => {
+      const rect = s.el.getBoundingClientRect();
+      const cx = rect.left + rect.width * 0.5;
+      const cy = rect.top + rect.height * 0.5;
+      const dx = cx - px;
+      const dy = cy - py;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 420 && dist > 1) {
+        const kick = (1 - dist / 420) * (14 + s.depth * 14);
+        s.vx += (dx / dist) * kick;
+        s.vy += (dy / dist) * kick;
+      }
+    });
+    wakeLoop();
+  }, { passive: true });
+
+  document.addEventListener('mouseleave', () => {
+    pointerActive = false;
+    mouseX = -9999;
+    mouseY = -9999;
+    normX = 0;
+    normY = 0;
+    wakeLoop();
+  });
 }
 
 if (document.readyState === 'loading') {
