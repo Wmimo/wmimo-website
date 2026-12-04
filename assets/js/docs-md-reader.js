@@ -359,18 +359,11 @@
         }
 
         const langLabel = lang ? lang.toUpperCase() : 'TEXT';
-        const isEn = getLang() === 'en';
-        const copyLabel = isEn ? 'Copy' : '复制';
-        const wrapLabel = isEn ? 'Wrap' : '换行';
+        const copyLabel = getLang() === 'en' ? 'Copy' : '复制';
         out.push(
           `<div class="code-block-wrapper">` +
-            `<div class="code-header">` +
-              `<span class="code-lang-label">${escapeHtml(langLabel)}</span>` +
-              `<div class="code-header-actions">` +
-                `<button type="button" class="code-wrap-btn" aria-pressed="false">${wrapLabel}</button>` +
-                `<button type="button" class="code-copy-btn">${copyLabel}</button>` +
-              `</div>` +
-            `</div>` +
+            `<div class="code-header"><span>${escapeHtml(langLabel)}</span></div>` +
+            `<button type="button" class="code-copy-btn">${copyLabel}</button>` +
             `<pre><code>${highlightCode(rawCode, lang)}</code></pre>` +
           `</div>`
         );
@@ -586,7 +579,6 @@
 
     function applyTransform() {
       stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-      viewport.classList.toggle('is-zoomed', scale > 1);
       const resetBtn = wrap.querySelector('[data-mm-action="reset"]');
       if (resetBtn) {
         resetBtn.title = `${Math.round(scale * 100)}%`;
@@ -616,12 +608,8 @@
       });
     });
 
-    const isLightbox = Boolean(wrap.closest('.obsidian-mermaid-lightbox'));
-
     viewport.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
-      // On touch devices at default 1x zoom (outside fullscreen), let vertical page scroll work naturally
-      if (e.pointerType !== 'mouse' && !isLightbox && scale <= 1) return;
       dragging = true;
       startX = e.clientX - tx;
       startY = e.clientY - ty;
@@ -766,8 +754,7 @@
     const isEn = getLang() === 'en';
     container.querySelectorAll('.code-copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const wrapper = btn.closest('.code-block-wrapper');
-        const pre = wrapper && wrapper.querySelector('pre');
+        const pre = btn.parentElement && btn.parentElement.querySelector('pre');
         const text = pre ? pre.textContent : '';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
@@ -781,69 +768,6 @@
         }, 1600);
       });
     });
-
-    container.querySelectorAll('.code-wrap-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const wrapper = btn.closest('.code-block-wrapper');
-        if (!wrapper) return;
-        const wrapped = wrapper.classList.toggle('is-wrapped');
-        btn.classList.toggle('is-active', wrapped);
-        btn.setAttribute('aria-pressed', wrapped ? 'true' : 'false');
-      });
-    });
-  }
-
-  function applyDocsFontSize(size) {
-    const valid = ['sm', 'md', 'lg'].includes(size) ? size : 'md';
-    const content = document.querySelector('.docs-content');
-    if (content) content.setAttribute('data-docs-size', valid);
-    try { localStorage.setItem('wmimo_docs_font_scale', valid); } catch (e) {}
-    document.querySelectorAll('.docs-font-btn[data-font-size]').forEach(b => {
-      b.classList.toggle('is-active', b.getAttribute('data-font-size') === valid);
-    });
-  }
-
-  function injectArticleMetaBar(bodyEl, mdText, track) {
-    const header = bodyEl.querySelector('.docs-article-header');
-    if (!header) return;
-    const isEn = getLang() === 'en';
-    const plain = mdText
-      .replace(/```[\s\S]*?```/g, ' ')
-      .replace(/`[^`]*`/g, ' ')
-      .replace(/[#>*_~\-|[\]()]/g, ' ');
-    const cjkCount = (plain.match(/[\u4e00-\u9fa5]/g) || []).length;
-    const latinWords = (plain.replace(/[\u4e00-\u9fa5]/g, ' ').match(/[A-Za-z0-9]+/g) || []).length;
-    const mins = Math.max(1, Math.round(cjkCount / 360 + latinWords / 200));
-    const trackLabel = track === 'dev'
-      ? (isEn ? 'Dev Docs' : '开发文档')
-      : (isEn ? 'User Guide' : '使用文档');
-    const readLabel = isEn ? `${mins} min read` : `约 ${mins} 分钟阅读`;
-
-    let savedSize = 'md';
-    try { savedSize = localStorage.getItem('wmimo_docs_font_scale') || 'md'; } catch (e) {}
-
-    const bar = document.createElement('div');
-    bar.className = 'docs-article-meta';
-    bar.innerHTML =
-      `<div class="docs-meta-left">` +
-        `<span class="docs-meta-pill">${escapeHtml(trackLabel)}</span>` +
-        `<span class="docs-meta-dot" aria-hidden="true">·</span>` +
-        `<span class="docs-meta-time">${escapeHtml(readLabel)}</span>` +
-      `</div>` +
-      `<div class="docs-font-switcher" role="group" aria-label="${isEn ? 'Font size' : '字号调节'}">` +
-        `<button type="button" class="docs-font-btn" data-font-size="sm" title="${isEn ? 'Compact' : '紧凑'}">A-</button>` +
-        `<button type="button" class="docs-font-btn" data-font-size="md" title="${isEn ? 'Default' : '标准'}">A</button>` +
-        `<button type="button" class="docs-font-btn" data-font-size="lg" title="${isEn ? 'Comfortable' : '大字'}">A+</button>` +
-      `</div>`;
-
-    const h1 = header.querySelector('h1');
-    if (h1) h1.insertAdjacentElement('afterend', bar);
-    else header.appendChild(bar);
-
-    bar.querySelectorAll('.docs-font-btn[data-font-size]').forEach(btn => {
-      btn.addEventListener('click', () => applyDocsFontSize(btn.getAttribute('data-font-size')));
-    });
-    applyDocsFontSize(savedSize);
   }
 
   function rebuildToc(articleEl) {
@@ -881,7 +805,7 @@
             `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>` +
             `<span>${isEn ? 'On This Page' : '本页目录'}</span>` +
           `</div>` +
-          `<nav class="docs-toc-nav"><ul class="docs-toc-list">${itemsHtml}</ul></nav>` +
+          `<nav class="docs-toc-nav"><div class="docs-toc-marker" id="docsTocMarker"></div><ul class="docs-toc-list">${itemsHtml}</ul></nav>` +
           `<div class="docs-toc-footer">` +
             `<a href="#" class="docs-toc-backtop" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑ ${isEn ? 'Back to top' : '返回顶部'}</a>` +
           `</div>` +
@@ -903,25 +827,36 @@
         `</summary>` +
         `<nav class="docs-mobile-toc-nav"><ul class="docs-toc-list">${itemsHtml}</ul></nav>`;
       headerEl.insertAdjacentElement('afterend', mobileToc);
-      mobileToc.querySelectorAll('.docs-toc-link').forEach(link => {
-        link.addEventListener('click', () => {
-          mobileToc.removeAttribute('open');
-        });
-      });
-    }
-
-    const mobileTocJump = document.getElementById('docsMobileTocJump');
-    if (mobileTocJump) {
-      mobileTocJump.style.display = headings.length ? '' : 'none';
     }
 
     const allLinks = document.querySelectorAll('.docs-toc-link');
+    const marker = document.getElementById('docsTocMarker');
+
+    function setActiveTocId(id) {
+      let activeDesktopLink = null;
+      allLinks.forEach(a => {
+        const isMatch = a.getAttribute('href') === `#${id}`;
+        a.classList.toggle('active', isMatch);
+        if (isMatch && tocAside && tocAside.contains(a)) {
+          activeDesktopLink = a;
+        }
+      });
+      if (marker && activeDesktopLink) {
+        marker.style.top = `${activeDesktopLink.offsetTop + 4}px`;
+        marker.style.height = `${Math.max(16, activeDesktopLink.offsetHeight - 8)}px`;
+        marker.style.opacity = '1';
+      }
+    }
+
+    if (headings.length) {
+      window.requestAnimationFrame(() => setActiveTocId(headings[0].id));
+    }
+
     scrollObserver = new IntersectionObserver(
       entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
-            const id = entry.target.id;
-            allLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${id}`));
+            setActiveTocId(entry.target.id);
           }
         });
       },
@@ -941,14 +876,14 @@
       const next = idx >= 0 && idx < DEV_DOCS_MANIFEST.length - 1 ? DEV_DOCS_MANIFEST[idx + 1] : null;
       let html = prev
         ? `<a href="?dev=${encodeURIComponent(prev.path)}" class="docs-pag-btn" data-dev-link="${escapeHtml(prev.path)}">` +
-            `<span class="sub">${isEn ? '← Previous' : '← 上一篇'}</span>` +
+            `<span class="sub">${isEn ? '← Previous page' : '← 上一篇'}</span>` +
             `<span class="title">${escapeHtml(prev.title)}</span></a>`
-        : '<span></span>';
-      if (next) {
-        html += `<a href="?dev=${encodeURIComponent(next.path)}" class="docs-pag-btn" style="text-align:right;align-items:flex-end;" data-dev-link="${escapeHtml(next.path)}">` +
-          `<span class="sub">${isEn ? 'Next →' : '下一篇 →'}</span>` +
-          `<span class="title">${escapeHtml(next.title)}</span></a>`;
-      }
+        : '<span class="docs-pag-spacer"></span>';
+      html += next
+        ? `<a href="?dev=${encodeURIComponent(next.path)}" class="docs-pag-btn" style="text-align:right;align-items:flex-end;" data-dev-link="${escapeHtml(next.path)}">` +
+            `<span class="sub">${isEn ? 'Next page →' : '下一篇 →'}</span>` +
+            `<span class="title">${escapeHtml(next.title)}</span></a>`
+        : '<span class="docs-pag-spacer"></span>';
       pagEl.innerHTML = html;
       return;
     }
@@ -958,14 +893,14 @@
     const next = idx >= 0 && idx < USER_DOCS_MANIFEST.length - 1 ? USER_DOCS_MANIFEST[idx + 1] : null;
     let html = prev
       ? `<a href="?doc=${prev.slug}" class="docs-pag-btn" data-doc-link="${prev.slug}">` +
-          `<span class="sub">${isEn ? '← Previous' : '← 上一篇'}</span>` +
+          `<span class="sub">${isEn ? '← Previous page' : '← 上一篇'}</span>` +
           `<span class="title">${escapeHtml(isEn ? prev.en : prev.zh)}</span></a>`
-      : '<span></span>';
-    if (next) {
-      html += `<a href="?doc=${next.slug}" class="docs-pag-btn" style="text-align:right;align-items:flex-end;" data-doc-link="${next.slug}">` +
-        `<span class="sub">${isEn ? 'Next →' : '下一篇 →'}</span>` +
-        `<span class="title">${escapeHtml(isEn ? next.en : next.zh)}</span></a>`;
-    }
+      : '<span class="docs-pag-spacer"></span>';
+    html += next
+      ? `<a href="?doc=${next.slug}" class="docs-pag-btn" style="text-align:right;align-items:flex-end;" data-doc-link="${next.slug}">` +
+          `<span class="sub">${isEn ? 'Next page →' : '下一篇 →'}</span>` +
+          `<span class="title">${escapeHtml(isEn ? next.en : next.zh)}</span></a>`
+      : '<span class="docs-pag-spacer"></span>';
     pagEl.innerHTML = html;
   }
 
@@ -1043,7 +978,6 @@
 
     bodyEl.classList.remove('is-leaving', 'is-entering');
     bodyEl.innerHTML = parseMarkdown(mdText, { track: resolvedTrack, id: resolvedId });
-    injectArticleMetaBar(bodyEl, mdText, resolvedTrack);
     void bodyEl.offsetWidth;
     bodyEl.classList.add('is-entering');
     wireCodeCopyButtons(bodyEl);
@@ -1094,37 +1028,150 @@
     }
   }
 
-  function runSidebarSearch() {
-    const input = document.getElementById('sidebarSearchInput');
-    const clearBtn = document.getElementById('sidebarSearchClear');
-    const emptyEl = document.getElementById('sidebarSearchEmpty');
-    if (!input) return;
+  function initGlobalDocSearch() {
+    const trigger = document.getElementById('docsSearchTrigger');
+    const kbdEl = document.getElementById('docsCmdKbd');
+    const modal = document.getElementById('docsSearchModal');
+    const backdrop = document.getElementById('docsSearchBackdrop');
+    const closeBtn = document.getElementById('docsSearchCloseBtn');
+    const input = document.getElementById('docsGlobalSearchInput');
+    const resultsEl = document.getElementById('docsSearchResults');
+    if (!modal || !input || !resultsEl) return;
 
-    const q = input.value.trim().toLowerCase();
-    if (clearBtn) clearBtn.style.display = q ? 'flex' : 'none';
-    const activeContainer = document.getElementById(currentTrack === 'dev' ? 'docsNavDev' : 'docsNavUser');
-    if (!activeContainer) return;
+    if (kbdEl && /mac|iphone|ipad/i.test(navigator.platform || navigator.userAgent || '')) {
+      kbdEl.textContent = '⌘ K';
+    }
 
-    let visibleCount = 0;
-    activeContainer.querySelectorAll('.docs-nav-group').forEach(group => {
-      let groupVisible = 0;
-      group.querySelectorAll('.docs-nav-item').forEach(item => {
-        const match = !q || item.textContent.toLowerCase().includes(q);
-        item.style.display = match ? '' : 'none';
-        if (match) {
-          groupVisible++;
-          visibleCount++;
-        }
+    let currentMatches = [];
+    let selectedIdx = 0;
+
+    function buildIndex() {
+      const isEn = getLang() === 'en';
+      const userItems = USER_DOCS_MANIFEST.map(d => ({
+        track: 'user',
+        id: d.slug,
+        title: isEn ? d.en : d.zh,
+        sub: isEn ? `User Guide · ${d.slug}` : `使用文档 · ${d.en}`,
+        haystack: `${d.zh} ${d.en} ${d.slug}`.toLowerCase()
+      }));
+      const devItems = [];
+      DEV_DOCS_GROUPS.forEach(g => {
+        const groupLabel = isEn ? g.titleEn : g.titleZh;
+        g.items.forEach(d => {
+          devItems.push({
+            track: 'dev',
+            id: d.path,
+            title: d.title,
+            sub: `${groupLabel} · ${d.path}`,
+            haystack: `${d.title} ${g.titleZh} ${g.titleEn} ${d.path}`.toLowerCase()
+          });
+        });
       });
-      group.style.display = groupVisible > 0 ? '' : 'none';
+      return [...userItems, ...devItems];
+    }
+
+    function renderResults(query) {
+      const isEn = getLang() === 'en';
+      const q = (query || '').trim().toLowerCase();
+      const all = buildIndex();
+      currentMatches = q
+        ? all.filter(item => item.haystack.includes(q)).slice(0, 24)
+        : all.slice(0, 15);
+      selectedIdx = 0;
+
+      if (!currentMatches.length) {
+        resultsEl.innerHTML = `<div class="docs-search-empty-state">${isEn ? 'No matching documentation found.' : '未找到匹配的文档章节'}</div>`;
+        return;
+      }
+
+      resultsEl.innerHTML = currentMatches.map((item, idx) => {
+        const badgeLabel = item.track === 'dev' ? (isEn ? 'Dev' : '开发') : (isEn ? 'Guide' : '指南');
+        const badgeClass = item.track === 'dev' ? 'docs-search-track-badge is-dev' : 'docs-search-track-badge';
+        return `<button type="button" class="docs-search-item${idx === 0 ? ' is-selected' : ''}" data-search-idx="${idx}" role="option">` +
+          `<span class="docs-search-item-main">` +
+            `<span class="docs-search-item-title">${escapeHtml(item.title)}</span>` +
+            `<span class="docs-search-item-meta">${escapeHtml(item.sub)}</span>` +
+          `</span>` +
+          `<span class="${badgeClass}">${badgeLabel}</span>` +
+        `</button>`;
+      }).join('');
+    }
+
+    function highlightSelection() {
+      const items = resultsEl.querySelectorAll('.docs-search-item');
+      items.forEach((el, idx) => el.classList.toggle('is-selected', idx === selectedIdx));
+      if (items[selectedIdx]) {
+        items[selectedIdx].scrollIntoView({ block: 'nearest' });
+      }
+    }
+
+    function selectMatch(idx) {
+      const item = currentMatches[idx];
+      if (!item) return;
+      closeModal();
+      loadEntry(item.track, item.id, { pushState: true });
+    }
+
+    function openModal() {
+      modal.hidden = false;
+      document.body.style.overflow = 'hidden';
+      input.value = '';
+      renderResults('');
+      window.requestAnimationFrame(() => input.focus());
+    }
+
+    function closeModal() {
+      if (modal.hidden) return;
+      modal.hidden = true;
+      document.body.style.overflow = '';
+    }
+
+    if (trigger) trigger.addEventListener('click', openModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+
+    input.addEventListener('input', () => renderResults(input.value));
+
+    input.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (currentMatches.length) {
+          selectedIdx = (selectedIdx + 1) % currentMatches.length;
+          highlightSelection();
+        }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (currentMatches.length) {
+          selectedIdx = (selectedIdx - 1 + currentMatches.length) % currentMatches.length;
+          highlightSelection();
+        }
+      } else if (e.key === 'Enter') {
+        e.preventDefault();
+        selectMatch(selectedIdx);
+      } else if (e.key === 'Escape') {
+        e.preventDefault();
+        closeModal();
+      }
     });
 
-    if (emptyEl) emptyEl.style.display = visibleCount === 0 ? 'block' : 'none';
+    resultsEl.addEventListener('click', e => {
+      const btn = e.target.closest('.docs-search-item[data-search-idx]');
+      if (!btn) return;
+      selectMatch(Number(btn.getAttribute('data-search-idx')));
+    });
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        if (modal.hidden) openModal();
+        else closeModal();
+      } else if (e.key === 'Escape' && !modal.hidden) {
+        closeModal();
+      }
+    });
   }
 
   function initSidebarControls() {
-    const input = document.getElementById('sidebarSearchInput');
-    const clearBtn = document.getElementById('sidebarSearchClear');
     const mobileToggle = document.getElementById('docsMobileNavToggle');
     const sidebarEl = document.getElementById('docsSidebar');
 
@@ -1135,42 +1182,15 @@
       });
     }
 
-    const mobileTocJump = document.getElementById('docsMobileTocJump');
-    if (mobileTocJump) {
-      mobileTocJump.addEventListener('click', () => {
-        const tocDetails = document.querySelector('.docs-mobile-toc');
-        if (!tocDetails) return;
-        if (sidebarEl && mobileToggle) {
-          sidebarEl.classList.remove('is-mobile-open');
-          mobileToggle.setAttribute('aria-expanded', 'false');
-        }
-        tocDetails.open = !tocDetails.open;
-        if (tocDetails.open) {
-          tocDetails.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-      });
-    }
-
-    if (input) input.addEventListener('input', runSidebarSearch);
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        if (input) input.value = '';
-        runSidebarSearch();
-        if (input) input.focus();
-      });
-    }
-
     document.querySelectorAll('.docs-track-btn[data-docs-track]').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextTrack = btn.getAttribute('data-docs-track');
         if (nextTrack === currentTrack) return;
-        if (input) input.value = '';
         if (nextTrack === 'dev') {
           loadEntry('dev', 'README.md', { pushState: true });
         } else {
           loadEntry('user', 'quickstart', { pushState: true });
         }
-        runSidebarSearch();
       });
     });
   }
@@ -1246,25 +1266,12 @@
       bar.className = 'docs-reading-progress';
       document.body.appendChild(bar);
     }
-    let topBtn = document.getElementById('docsFloatTopBtn');
-    if (!topBtn) {
-      topBtn = document.createElement('button');
-      topBtn.id = 'docsFloatTopBtn';
-      topBtn.type = 'button';
-      topBtn.className = 'docs-float-top-btn';
-      topBtn.setAttribute('aria-label', 'Back to top');
-      topBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>';
-      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-      document.body.appendChild(topBtn);
-    }
-
     let ticking = false;
     function update() {
       ticking = false;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       bar.style.width = `${pct.toFixed(1)}%`;
-      topBtn.classList.toggle('is-visible', window.scrollY > 420);
     }
     window.addEventListener('scroll', () => {
       if (!ticking) {
@@ -1278,6 +1285,7 @@
   document.addEventListener('DOMContentLoaded', () => {
     renderDevSidebar();
     initSidebarControls();
+    initGlobalDocSearch();
     initDelegatedDocLinks();
     observeThemeForMermaid();
     initReadingProgressBar();

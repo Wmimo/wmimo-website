@@ -31,17 +31,25 @@
   <link rel="stylesheet" href="../assets/css/tokens.css">
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/components.css">
-  <link rel="stylesheet" href="../assets/css/docs.css?v=8">
+  <link rel="stylesheet" href="../assets/css/docs.css?v=9">
 </head>
-<body>
+<body class="docs-body">
 
   <!-- Header -->
   <header class="site-header">
-    <div class="container header-inner">
-      <a href="../index.html" class="site-logo">
-        <img src="../assets/images/app_icon_128.png" alt="Wmimo Logo">
-        <span>Wmimo</span>
-      </a>
+    <div class="container header-inner docs-header-inner">
+      <div class="docs-header-left">
+        <a href="../index.html" class="site-logo">
+          <img src="../assets/images/app_icon_128.png" alt="Wmimo Logo">
+          <span>Wmimo</span>
+        </a>
+
+        <button type="button" class="docs-cmd-trigger" id="docsSearchTrigger" aria-label="搜索文档">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="docs-cmd-placeholder" data-i18n="docs.search_placeholder">搜索文档章节...</span>
+          <kbd class="docs-cmd-kbd" id="docsCmdKbd">Ctrl K</kbd>
+        </button>
+      </div>
 
       <nav>
         <ul class="nav-desktop">
@@ -91,24 +99,18 @@
     </div>
   </div>
 
-  <main class="container">
+  <main class="docs-shell">
     <div class="docs-layout">
-      <!-- Sticky Mobile Docs Toolbar (visible <= 860px) -->
-      <div class="docs-mobile-bar" id="docsMobileBar">
-        <button type="button" class="docs-mobile-nav-toggle" id="docsMobileNavToggle" aria-expanded="false" aria-controls="docsSidebar">
-          <span class="docs-mobile-nav-label">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-            <span id="docsMobileNavTitle">文档目录 · 切换章节</span>
-          </span>
-          <svg class="docs-mobile-nav-chevron" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <button type="button" class="docs-mobile-toc-btn" id="docsMobileTocJump" aria-label="本页目录">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          <span>大纲</span>
-        </button>
-      </div>
+      <!-- Mobile Collapsible Docs Nav Trigger (visible <= 860px) -->
+      <button type="button" class="docs-mobile-nav-toggle" id="docsMobileNavToggle" aria-expanded="false" aria-controls="docsSidebar">
+        <span class="docs-mobile-nav-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span id="docsMobileNavTitle">文档目录 · 切换章节</span>
+        </span>
+        <svg class="docs-mobile-nav-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
 
-      <!-- Left Sidebar Navigation -->
+      <!-- Left Sidebar Navigation (Full-Bleed Docked) -->
       <aside class="docs-sidebar" id="docsSidebar">
         <div class="docs-track-switcher" role="tablist" aria-label="Documentation Track">
           <button type="button" class="docs-track-btn is-active" data-docs-track="user">
@@ -119,17 +121,6 @@
             <span data-i18n="docs.track_dev">开发文档</span>
             <span class="docs-track-count">42</span>
           </button>
-        </div>
-
-        <div class="docs-sidebar-search">
-          <div class="sidebar-search-box">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" class="sidebar-search-input" id="sidebarSearchInput" placeholder="搜索文档章节..." data-i18n-placeholder="docs.search_placeholder" autocomplete="off">
-            <button class="sidebar-search-clear" id="sidebarSearchClear" aria-label="清空搜索" style="display: none;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-            </button>
-          </div>
-          <div class="sidebar-search-empty" id="sidebarSearchEmpty" style="display: none;" data-i18n="docs.search_empty">无匹配文档章节</div>
         </div>
 
         <div id="docsNavUser">
@@ -168,6 +159,16 @@
         </div>
 
         <div id="docsNavDev" style="display: none;"></div>
+
+        <!-- Bottom Quick Links -->
+        <div class="docs-nav-group docs-sidebar-links">
+          <div class="docs-nav-title">常用链接</div>
+          <ul class="docs-nav-list">
+            <li class="docs-nav-item"><a href="../download.html"><span data-i18n="nav.download_center">下载中心</span></a></li>
+            <li class="docs-nav-item"><a href="https://github.com/aimy1/Wmimo" target="_blank" rel="noopener"><span>GitHub 仓库</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a></li>
+            <li class="docs-nav-item"><a href="https://github.com/aimy1/Wmimo/releases" target="_blank" rel="noopener"><span>GitHub Releases</span><span class="nav-ext-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </div>
       </aside>
 
       <!-- Center Markdown Rendered Content -->
@@ -356,9 +357,27 @@
     </div>
   </footer>
 
+  <!-- Global Ctrl+K Command Palette Search Modal -->
+  <div class="docs-search-modal" id="docsSearchModal" hidden role="dialog" aria-modal="true" aria-label="搜索文档">
+    <div class="docs-search-backdrop" id="docsSearchBackdrop"></div>
+    <div class="docs-search-dialog">
+      <div class="docs-search-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="docsGlobalSearchInput" class="docs-search-modal-input" placeholder="搜索使用文档 (15) 与开发文档 (42)..." autocomplete="off" spellcheck="false">
+        <button type="button" class="docs-search-esc-btn" id="docsSearchCloseBtn">ESC</button>
+      </div>
+      <div class="docs-search-results" id="docsSearchResults" role="listbox"></div>
+      <div class="docs-search-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+        <span><kbd>Enter</kbd> 打开</span>
+        <span><kbd>Esc</kbd> 关闭</span>
+      </div>
+    </div>
+  </div>
+
   <script src="../assets/js/i18n.js"></script>
-  <script src="../assets/js/main.js?v=3"></script>
+  <script src="../assets/js/main.js?v=4"></script>
   <script src="../assets/js/vendor/mermaid.min.js"></script>
-  <script src="../assets/js/docs-md-reader.js?v=9"></script>
+  <script src="../assets/js/docs-md-reader.js?v=10"></script>
 </body>
 </html>
