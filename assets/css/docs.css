@@ -726,6 +726,22 @@
   color: var(--text-muted);
 }
 
+[data-theme="light"] .code-block-wrapper {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+}
+
+[data-theme="light"] .code-header {
+  background: #F1F5F9;
+  border-bottom-color: #E2E8F0;
+  color: #475569;
+}
+
+[data-theme="light"] .code-block-wrapper pre,
+[data-theme="light"] pre.code-content {
+  color: #0F172A;
+}
+
 .code-copy-btn {
   position: absolute;
   top: 5px;
