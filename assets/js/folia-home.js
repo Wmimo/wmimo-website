@@ -165,22 +165,7 @@
     });
   }
 
-  /* 3. Bento 2: Chain Proxy / YAML Patch Tabs */
-  function initBentoChainPatch() {
-    const tabs = document.querySelectorAll('[data-b2-tab]');
-    const pChain = document.getElementById('b2PanelChain');
-    const pPatch = document.getElementById('b2PanelPatch');
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        const target = tab.getAttribute('data-b2-tab');
-        tabs.forEach(t => t.classList.toggle('is-active', t === tab));
-        if (pChain) pChain.classList.toggle('is-active', target === 'chain');
-        if (pPatch) pPatch.classList.toggle('is-active', target === 'patch');
-      });
-    });
-  }
-
-  /* 4. Bento 3: 5-Stage NetCheck Animated Diagnostic Runner */
+  /* 3. Bento 2: 5-Stage NetCheck Animated Diagnostic Runner */
   function initNetCheckDemo() {
     const btn = document.getElementById('runNetCheckBtn');
     const list = document.getElementById('netCheckList');
@@ -234,37 +219,7 @@
     });
   }
 
-  /* 5. Bento 4: Interactive Core Logs Filter */
-  function initDemoLogs() {
-    const levelBtns = document.querySelectorAll('.log-lvl-btn[data-log-level]');
-    const searchInput = document.getElementById('demoLogSearch');
-    const stream = document.getElementById('demoLogStream');
-    if (!stream) return;
-
-    let activeLevel = 'ALL';
-
-    function filterLogs() {
-      const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-      stream.querySelectorAll('.log-line').forEach(line => {
-        const lv = line.getAttribute('data-level') || 'INFO';
-        const matchLv = activeLevel === 'ALL' || lv === activeLevel;
-        const matchQ = !q || line.textContent.toLowerCase().includes(q);
-        line.style.display = (matchLv && matchQ) ? '' : 'none';
-      });
-    }
-
-    levelBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        activeLevel = btn.getAttribute('data-log-level') || 'ALL';
-        levelBtns.forEach(b => b.classList.toggle('is-active', b === btn));
-        filterLogs();
-      });
-    });
-
-    if (searchInput) searchInput.addEventListener('input', filterLogs);
-  }
-
-  /* 6. Auto-Highlight Detected OS in 5-Platform Download Matrix */
+  /* 4. Auto-Highlight Detected OS in 5-Platform Download Matrix */
   function initHomeOsMatrixHighlight() {
     const ua = (navigator.userAgent || '').toLowerCase();
     let osKey = 'windows';
@@ -304,9 +259,7 @@
   function boot() {
     initLiveHeroClient();
     initBentoShowcase();
-    initBentoChainPatch();
     initNetCheckDemo();
-    initDemoLogs();
     initHomeOsMatrixHighlight();
     initHomepageScrollReveal();
   }

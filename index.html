@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/home.css?v=3">
+  <link rel="stylesheet" href="assets/css/home.css?v=4">
 </head>
 <body class="home-body">
 
@@ -281,7 +281,7 @@
     </section>
 
     <!-- =====================================================================
-         2. 4 HIGH-CRAFT INTERACTIVE BENTO CARDS
+         2. HIGH-CRAFT INTERACTIVE BENTO CARDS
          ===================================================================== -->
     <section id="features" class="home-bento-section">
       <div class="container">
@@ -295,7 +295,7 @@
             </div>
           </div>
           <p class="bento-lead" data-i18n="home.bento_lead">
-            把桌面端成熟体验完整延伸至移动端，内置链式代理、5 级网络体检与实时日志诊断，所有核心集成 100% 开源可复现。
+            把桌面端成熟体验完整延伸至移动端，内置 5 级网络链路并发体检，所有核心集成 100% 开源可复现。
           </p>
         </header>
 
@@ -375,153 +375,55 @@
             </div>
           </article>
 
-          <!-- BENTO 2 (LEFT HALF): Chain Proxy & Profile Patch -->
-          <article class="bento-card bento-half">
-            <div class="bento-head-row">
-              <div class="bento-shape-icon shape-indigo" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5 15.5 15.5"/><circle cx="18" cy="6" r="3"/><path d="M9 6h6"/></svg>
-              </div>
-              <div class="bento-mini-tabs" role="tablist">
-                <button type="button" class="bento-mini-tab is-active" data-b2-tab="chain">链式代理</button>
-                <button type="button" class="bento-mini-tab" data-b2-tab="patch">YAML 覆写</button>
-              </div>
-            </div>
-            <h3 class="bento-title" data-i18n="home.b2_title">多跳链式代理 &amp; Profile Patch</h3>
-            <p class="bento-desc" data-i18n="home.b2_desc">
-              基于 <code>dialer-proxy</code> 自由编排入口 ➔ 中转 ➔ 落地多跳链路并独立持久化至 <code>chain_proxies.json</code>；订阅更新不覆盖自定义规则补丁。
-            </p>
-
-            <div class="b2-panel is-active" id="b2PanelChain">
-              <div class="chain-pipeline">
-                <div class="chain-node">
-                  <span class="chain-node-badge badge-entry">ENTRY</span>
-                  <div class="chain-node-info">
-                    <strong>HK · IPLC-01</strong>
-                    <span>VLESS Reality</span>
-                  </div>
-                  <span class="chain-node-ms">18 ms</span>
-                </div>
-                <div class="chain-connector" aria-hidden="true"><span>dialer-proxy</span></div>
-                <div class="chain-node">
-                  <span class="chain-node-badge badge-relay">RELAY</span>
-                  <div class="chain-node-info">
-                    <strong>JP · Tokyo-BGP</strong>
-                    <span>Hysteria 2</span>
-                  </div>
-                  <span class="chain-node-ms">+26 ms</span>
-                </div>
-                <div class="chain-connector" aria-hidden="true"><span>dialer-proxy</span></div>
-                <div class="chain-node is-exit">
-                  <span class="chain-node-badge badge-exit">EXIT</span>
-                  <div class="chain-node-info">
-                    <strong>US · Residential IP</strong>
-                    <span>WireGuard</span>
-                  </div>
-                  <span class="chain-node-ms">138 ms</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="b2-panel" id="b2PanelPatch">
-              <pre class="bento-code-snippet"><code><span class="c-ln">1</span><span class="c-muted"># Profile Patch (非破坏性覆写注入)</span>
-<span class="c-ln">2</span><span class="c-key">dns</span>:
-<span class="c-ln">3</span>  <span class="c-key">enhanced-mode</span>: <span class="c-str">fake-ip</span>
-<span class="c-ln">4</span>  <span class="c-key">fake-ip-range</span>: <span class="c-str">198.18.0.1/16</span>
-<span class="c-ln">5</span><span class="c-key">rules</span>:
-<span class="c-ln">6</span><span class="c-add">+ - DOMAIN-SUFFIX,github.com,Proxy</span>
-<span class="c-ln">7</span><span class="c-add">+ - PROCESS-NAME,git,Proxy</span></code></pre>
-            </div>
-          </article>
-
-          <!-- BENTO 3 (RIGHT HALF): 5-Stage NetCheck Diagnostics -->
-          <article class="bento-card bento-half">
-            <div class="bento-head-row">
-              <div class="bento-shape-icon shape-emerald" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-              </div>
-              <button type="button" class="btn btn-secondary btn-pill btn-xs" id="runNetCheckBtn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-                <span>重新体检</span>
-              </button>
-            </div>
-            <h3 class="bento-title" data-i18n="home.b3_title">5 级网络链路并发体检</h3>
-            <p class="bento-desc" data-i18n="home.b3_desc">
-              两阶段 5 步并发检测本地网卡、Fake-IP DNS、Mihomo 核心端口、代理/TUN 对齐状态与真实出口 204 握手，异常一键定位自愈。
-            </p>
-
-            <div class="netcheck-panel">
-              <div class="nc-summary-bar">
-                <span class="nc-summary-status" id="ncSummaryText">5 / 5 全部通过</span>
-                <span class="nc-summary-ms" id="ncSummaryMs">出口延迟 38 ms</span>
-              </div>
-              <div class="nc-progress-track"><div class="nc-progress-fill" id="ncProgressFill" style="width: 100%;"></div></div>
-              <div class="netcheck-list" id="netCheckList">
-                <div class="nc-row is-pass" data-nc-step="1">
-                  <span class="nc-check" aria-hidden="true">✓</span>
-                  <span class="nc-name">本地物理网卡与路由表</span>
-                  <span class="nc-val">en0 · 正常</span>
-                </div>
-                <div class="nc-row is-pass" data-nc-step="2">
-                  <span class="nc-check" aria-hidden="true">✓</span>
-                  <span class="nc-name">DNS 解析与 Fake-IP 命中</span>
-                  <span class="nc-val">198.18.0.14 · 2 ms</span>
-                </div>
-                <div class="nc-row is-pass" data-nc-step="3">
-                  <span class="nc-check" aria-hidden="true">✓</span>
-                  <span class="nc-name">Mihomo Controller 端口</span>
-                  <span class="nc-val">127.0.0.1:9090</span>
-                </div>
-                <div class="nc-row is-pass" data-nc-step="4">
-                  <span class="nc-check" aria-hidden="true">✓</span>
-                  <span class="nc-name">系统代理 / TUN 网卡对齐</span>
-                  <span class="nc-val">utun3 · 已接管</span>
-                </div>
-                <div class="nc-row is-pass" data-nc-step="5">
-                  <span class="nc-check" aria-hidden="true">✓</span>
-                  <span class="nc-name">真实代理出口 HTTP 204 握手</span>
-                  <span class="nc-val">204 OK · 38 ms</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- BENTO 4 (FULL WIDTH): Live Core Logs Console with Left Level Rail -->
+          <!-- BENTO 2 (FULL WIDTH): 5-Stage NetCheck Diagnostics -->
           <article class="bento-card bento-full">
-            <div class="bento-logs-intro">
-              <div class="bento-shape-icon shape-amber" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-              </div>
-              <div>
-                <h3 class="bento-title" data-i18n="home.b4_title">实时核心日志流 &amp; 类别筛选控制台</h3>
-                <p class="bento-desc" data-i18n="home.b4_desc">
-                  启动尾部定长读取 384 KB 立即可读，120ms 批量合批防卡顿；自动提取 <code>[DNS]</code>、<code>[TCP]</code>、<code>[Rule]</code>、<code>[Sniffer]</code> 语义标签，支持按级别与关键词毫秒过滤。
-                </p>
-              </div>
-            </div>
-
-            <div class="bento-log-console">
-              <div class="log-rail" role="tablist" aria-label="Filter Log Level">
-                <button type="button" class="log-lvl-btn is-active" data-log-level="ALL">All Levels</button>
-                <button type="button" class="log-lvl-btn" data-log-level="INFO"><span class="lv-dot dot-info"></span>Info</button>
-                <button type="button" class="log-lvl-btn" data-log-level="WARN"><span class="lv-dot dot-warn"></span>Warn</button>
-                <button type="button" class="log-lvl-btn" data-log-level="ERROR"><span class="lv-dot dot-error"></span>Error</button>
-                <button type="button" class="log-lvl-btn" data-log-level="DEBUG"><span class="lv-dot dot-debug"></span>Debug</button>
-              </div>
-
-              <div class="log-main-pane">
-                <div class="log-search-bar">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <input type="text" id="demoLogSearch" class="log-search-input" placeholder="过滤域名、规则或类别（如 github / DNS / TUN）..." autocomplete="off">
-                  <span class="log-source-pill">Core Stream</span>
+            <div class="bento-split">
+              <div class="bento-copy">
+                <div class="bento-shape-icon shape-emerald" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
                 </div>
+                <h3 class="bento-title" data-i18n="home.b3_title">5 级网络链路并发体检</h3>
+                <p class="bento-desc" data-i18n="home.b3_desc">
+                  两阶段 5 步并发检测本地网卡、Fake-IP DNS、Mihomo 核心端口、代理/TUN 对齐状态与真实出口 204 握手，异常一键定位自愈。
+                </p>
+                <button type="button" class="btn btn-secondary btn-pill btn-sm" id="runNetCheckBtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                  <span>重新体检</span>
+                </button>
+              </div>
 
-                <div class="log-stream-body" id="demoLogStream">
-                  <div class="log-line" data-level="INFO"><span class="log-ts">22:30:01</span><span class="log-lv lv-info">INFO</span><span class="log-cat">TUN</span><span class="log-msg">Wintun / utun interface initialized (MTU 9000, stack=mixed, auto-route=true)</span></div>
-                  <div class="log-line" data-level="INFO"><span class="log-ts">22:30:02</span><span class="log-lv lv-info">INFO</span><span class="log-cat">RULE</span><span class="log-msg">[TCP] 198.18.0.1:54120 --&gt; api.github.com:443 match DomainSuffix(github.com) using HK-IPLC-01</span></div>
-                  <div class="log-line" data-level="DEBUG"><span class="log-ts">22:30:02</span><span class="log-lv lv-debug">DEBUG</span><span class="log-cat">DNS</span><span class="log-msg">Fake-IP mapped api.github.com -&gt; 198.18.0.42 (TTL 1s, zero-wait)</span></div>
-                  <div class="log-line" data-level="INFO"><span class="log-ts">22:30:03</span><span class="log-lv lv-info">INFO</span><span class="log-cat">SNIFF</span><span class="log-msg">TLS SNI sniffed host=objects.githubusercontent.com for 185.199.108.133:443</span></div>
-                  <div class="log-line" data-level="WARN"><span class="log-ts">22:30:04</span><span class="log-lv lv-warn">WARN</span><span class="log-cat">RULE</span><span class="log-msg">Node SG-Edge-02 handshake timeout (2000ms), url-test switched to HK-IPLC-01 (24ms)</span></div>
-                  <div class="log-line" data-level="ERROR"><span class="log-ts">22:30:05</span><span class="log-lv lv-error">ERROR</span><span class="log-cat">DNS</span><span class="log-msg">Upstream DoH probe failed on backup resolver, falling back to primary 223.5.5.5</span></div>
+              <div class="netcheck-panel">
+                <div class="nc-summary-bar">
+                  <span class="nc-summary-status" id="ncSummaryText">5 / 5 全部通过</span>
+                  <span class="nc-summary-ms" id="ncSummaryMs">出口延迟 38 ms</span>
+                </div>
+                <div class="nc-progress-track"><div class="nc-progress-fill" id="ncProgressFill" style="width: 100%;"></div></div>
+                <div class="netcheck-list" id="netCheckList">
+                  <div class="nc-row is-pass" data-nc-step="1">
+                    <span class="nc-check" aria-hidden="true">✓</span>
+                    <span class="nc-name">本地物理网卡与路由表</span>
+                    <span class="nc-val">en0 · 正常</span>
+                  </div>
+                  <div class="nc-row is-pass" data-nc-step="2">
+                    <span class="nc-check" aria-hidden="true">✓</span>
+                    <span class="nc-name">DNS 解析与 Fake-IP 命中</span>
+                    <span class="nc-val">198.18.0.14 · 2 ms</span>
+                  </div>
+                  <div class="nc-row is-pass" data-nc-step="3">
+                    <span class="nc-check" aria-hidden="true">✓</span>
+                    <span class="nc-name">Mihomo Controller 端口</span>
+                    <span class="nc-val">127.0.0.1:9090</span>
+                  </div>
+                  <div class="nc-row is-pass" data-nc-step="4">
+                    <span class="nc-check" aria-hidden="true">✓</span>
+                    <span class="nc-name">系统代理 / TUN 网卡对齐</span>
+                    <span class="nc-val">utun3 · 已接管</span>
+                  </div>
+                  <div class="nc-row is-pass" data-nc-step="5">
+                    <span class="nc-check" aria-hidden="true">✓</span>
+                    <span class="nc-name">真实代理出口 HTTP 204 握手</span>
+                    <span class="nc-val">204 OK · 38 ms</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -741,6 +643,6 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/main.js?v=4"></script>
   <script src="assets/js/os-detector.js?v=3"></script>
-  <script src="assets/js/folia-home.js?v=3"></script>
+  <script src="assets/js/folia-home.js?v=4"></script>
 </body>
 </html>
