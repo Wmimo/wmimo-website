@@ -233,9 +233,9 @@
     });
   }
 
-  /* 7. Scroll Reveal */
+  /* 5. Scroll Reveal */
   function initHomepageScrollReveal() {
-    const targets = document.querySelectorAll('.bento-card, .home-dl-card, .manifesto-header, .manifesto-content > *');
+    const targets = document.querySelectorAll('.feature-panel, .home-dl-card, .manifesto-header, .manifesto-content > *');
     if (!targets.length) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
