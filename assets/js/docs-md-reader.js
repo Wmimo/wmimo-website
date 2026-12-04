@@ -359,11 +359,18 @@
         }
 
         const langLabel = lang ? lang.toUpperCase() : 'TEXT';
-        const copyLabel = getLang() === 'en' ? 'Copy' : '复制';
+        const isEn = getLang() === 'en';
+        const copyLabel = isEn ? 'Copy' : '复制';
+        const wrapLabel = isEn ? 'Wrap' : '换行';
         out.push(
           `<div class="code-block-wrapper">` +
-            `<div class="code-header"><span>${escapeHtml(langLabel)}</span></div>` +
-            `<button type="button" class="code-copy-btn">${copyLabel}</button>` +
+            `<div class="code-header">` +
+              `<span class="code-lang-label">${escapeHtml(langLabel)}</span>` +
+              `<div class="code-header-actions">` +
+                `<button type="button" class="code-wrap-btn" aria-pressed="false">${wrapLabel}</button>` +
+                `<button type="button" class="code-copy-btn">${copyLabel}</button>` +
+              `</div>` +
+            `</div>` +
             `<pre><code>${highlightCode(rawCode, lang)}</code></pre>` +
           `</div>`
         );
@@ -579,6 +586,7 @@
 
     function applyTransform() {
       stage.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
+      viewport.classList.toggle('is-zoomed', scale > 1);
       const resetBtn = wrap.querySelector('[data-mm-action="reset"]');
       if (resetBtn) {
         resetBtn.title = `${Math.round(scale * 100)}%`;
@@ -608,8 +616,12 @@
       });
     });
 
+    const isLightbox = Boolean(wrap.closest('.obsidian-mermaid-lightbox'));
+
     viewport.addEventListener('pointerdown', e => {
       if (e.button !== 0) return;
+      // On touch devices at default 1x zoom (outside fullscreen), let vertical page scroll work naturally
+      if (e.pointerType !== 'mouse' && !isLightbox && scale <= 1) return;
       dragging = true;
       startX = e.clientX - tx;
       startY = e.clientY - ty;
@@ -754,7 +766,8 @@
     const isEn = getLang() === 'en';
     container.querySelectorAll('.code-copy-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        const pre = btn.parentElement && btn.parentElement.querySelector('pre');
+        const wrapper = btn.closest('.code-block-wrapper');
+        const pre = wrapper && wrapper.querySelector('pre');
         const text = pre ? pre.textContent : '';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).catch(() => {});
@@ -768,6 +781,69 @@
         }, 1600);
       });
     });
+
+    container.querySelectorAll('.code-wrap-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const wrapper = btn.closest('.code-block-wrapper');
+        if (!wrapper) return;
+        const wrapped = wrapper.classList.toggle('is-wrapped');
+        btn.classList.toggle('is-active', wrapped);
+        btn.setAttribute('aria-pressed', wrapped ? 'true' : 'false');
+      });
+    });
+  }
+
+  function applyDocsFontSize(size) {
+    const valid = ['sm', 'md', 'lg'].includes(size) ? size : 'md';
+    const content = document.querySelector('.docs-content');
+    if (content) content.setAttribute('data-docs-size', valid);
+    try { localStorage.setItem('wmimo_docs_font_scale', valid); } catch (e) {}
+    document.querySelectorAll('.docs-font-btn[data-font-size]').forEach(b => {
+      b.classList.toggle('is-active', b.getAttribute('data-font-size') === valid);
+    });
+  }
+
+  function injectArticleMetaBar(bodyEl, mdText, track) {
+    const header = bodyEl.querySelector('.docs-article-header');
+    if (!header) return;
+    const isEn = getLang() === 'en';
+    const plain = mdText
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/`[^`]*`/g, ' ')
+      .replace(/[#>*_~\-|[\]()]/g, ' ');
+    const cjkCount = (plain.match(/[\u4e00-\u9fa5]/g) || []).length;
+    const latinWords = (plain.replace(/[\u4e00-\u9fa5]/g, ' ').match(/[A-Za-z0-9]+/g) || []).length;
+    const mins = Math.max(1, Math.round(cjkCount / 360 + latinWords / 200));
+    const trackLabel = track === 'dev'
+      ? (isEn ? 'Dev Docs' : '开发文档')
+      : (isEn ? 'User Guide' : '使用文档');
+    const readLabel = isEn ? `${mins} min read` : `约 ${mins} 分钟阅读`;
+
+    let savedSize = 'md';
+    try { savedSize = localStorage.getItem('wmimo_docs_font_scale') || 'md'; } catch (e) {}
+
+    const bar = document.createElement('div');
+    bar.className = 'docs-article-meta';
+    bar.innerHTML =
+      `<div class="docs-meta-left">` +
+        `<span class="docs-meta-pill">${escapeHtml(trackLabel)}</span>` +
+        `<span class="docs-meta-dot" aria-hidden="true">·</span>` +
+        `<span class="docs-meta-time">${escapeHtml(readLabel)}</span>` +
+      `</div>` +
+      `<div class="docs-font-switcher" role="group" aria-label="${isEn ? 'Font size' : '字号调节'}">` +
+        `<button type="button" class="docs-font-btn" data-font-size="sm" title="${isEn ? 'Compact' : '紧凑'}">A-</button>` +
+        `<button type="button" class="docs-font-btn" data-font-size="md" title="${isEn ? 'Default' : '标准'}">A</button>` +
+        `<button type="button" class="docs-font-btn" data-font-size="lg" title="${isEn ? 'Comfortable' : '大字'}">A+</button>` +
+      `</div>`;
+
+    const h1 = header.querySelector('h1');
+    if (h1) h1.insertAdjacentElement('afterend', bar);
+    else header.appendChild(bar);
+
+    bar.querySelectorAll('.docs-font-btn[data-font-size]').forEach(btn => {
+      btn.addEventListener('click', () => applyDocsFontSize(btn.getAttribute('data-font-size')));
+    });
+    applyDocsFontSize(savedSize);
   }
 
   function rebuildToc(articleEl) {
@@ -827,6 +903,16 @@
         `</summary>` +
         `<nav class="docs-mobile-toc-nav"><ul class="docs-toc-list">${itemsHtml}</ul></nav>`;
       headerEl.insertAdjacentElement('afterend', mobileToc);
+      mobileToc.querySelectorAll('.docs-toc-link').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileToc.removeAttribute('open');
+        });
+      });
+    }
+
+    const mobileTocJump = document.getElementById('docsMobileTocJump');
+    if (mobileTocJump) {
+      mobileTocJump.style.display = headings.length ? '' : 'none';
     }
 
     const allLinks = document.querySelectorAll('.docs-toc-link');
@@ -957,6 +1043,7 @@
 
     bodyEl.classList.remove('is-leaving', 'is-entering');
     bodyEl.innerHTML = parseMarkdown(mdText, { track: resolvedTrack, id: resolvedId });
+    injectArticleMetaBar(bodyEl, mdText, resolvedTrack);
     void bodyEl.offsetWidth;
     bodyEl.classList.add('is-entering');
     wireCodeCopyButtons(bodyEl);
@@ -1045,6 +1132,22 @@
       mobileToggle.addEventListener('click', () => {
         const open = sidebarEl.classList.toggle('is-mobile-open');
         mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    }
+
+    const mobileTocJump = document.getElementById('docsMobileTocJump');
+    if (mobileTocJump) {
+      mobileTocJump.addEventListener('click', () => {
+        const tocDetails = document.querySelector('.docs-mobile-toc');
+        if (!tocDetails) return;
+        if (sidebarEl && mobileToggle) {
+          sidebarEl.classList.remove('is-mobile-open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        }
+        tocDetails.open = !tocDetails.open;
+        if (tocDetails.open) {
+          tocDetails.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
       });
     }
 
@@ -1143,12 +1246,25 @@
       bar.className = 'docs-reading-progress';
       document.body.appendChild(bar);
     }
+    let topBtn = document.getElementById('docsFloatTopBtn');
+    if (!topBtn) {
+      topBtn = document.createElement('button');
+      topBtn.id = 'docsFloatTopBtn';
+      topBtn.type = 'button';
+      topBtn.className = 'docs-float-top-btn';
+      topBtn.setAttribute('aria-label', 'Back to top');
+      topBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"/></svg>';
+      topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+      document.body.appendChild(topBtn);
+    }
+
     let ticking = false;
     function update() {
       ticking = false;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
       const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
       bar.style.width = `${pct.toFixed(1)}%`;
+      topBtn.classList.toggle('is-visible', window.scrollY > 420);
     }
     window.addEventListener('scroll', () => {
       if (!ticking) {
