@@ -1,17 +1,29 @@
 /**
- * Wmimo Interactive Homepage Controller (folia-home.js)
- * Powers:
- * 1. Live Interactive Hero Client Dashboard (ticking SVG sparklines, mode/engine toggles)
- * 2. Bento 1 Desktop/Mobile & Dark/Light Switcher
- * 3. Bento 2 Chain Proxy / Profile Patch Switcher
- * 4. Bento 3 5-Stage NetCheck Animated Diagnostic Runner
- * 5. Bento 4 Live Filterable Core Logs Console
- * 6. 5-Platform OS-Detected Download Card Highlight
+ * Wmimo High-Craft Interactive Homepage Controller (folia-home.js)
+ * Smooth Cubic Bézier Sparklines · Real iOS Toggle Switches · Interactive Bento Widgets
  */
 (function () {
   'use strict';
 
-  /* 1. Live Hero Client Dashboard (Ticking Sparklines + Clickable Controls) */
+  /* Smooth Cubic Bézier SVG Path Generator */
+  function buildSmoothPath(points) {
+    if (points.length < 2) return '';
+    let d = `M${points[0][0].toFixed(1)},${points[0][1].toFixed(1)}`;
+    for (let i = 0; i < points.length - 1; i++) {
+      const p0 = points[Math.max(0, i - 1)];
+      const p1 = points[i];
+      const p2 = points[i + 1];
+      const p3 = points[Math.min(points.length - 1, i + 2)];
+      const cp1x = p1[0] + (p2[0] - p0[0]) / 6;
+      const cp1y = p1[1] + (p2[1] - p0[1]) / 6;
+      const cp2x = p2[0] - (p3[0] - p1[0]) / 6;
+      const cp2y = p2[1] - (p3[1] - p1[1]) / 6;
+      d += ` C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+    }
+    return d;
+  }
+
+  /* 1. Live Hero Client Dashboard */
   function initLiveHeroClient() {
     const downValEl = document.getElementById('liveDownSpeed');
     const upValEl = document.getElementById('liveUpSpeed');
@@ -24,33 +36,38 @@
 
     if (!downSvg || !upSvg) return;
 
-    const downPts = [14, 18, 15, 22, 19, 25, 21, 24, 18, 20, 23, 19];
-    const upPts = [2.1, 2.8, 2.4, 3.2, 2.5, 3.6, 2.9, 3.1, 2.4, 2.7, 3.0, 2.6];
+    const downPts = [14, 18, 16, 22, 19, 25, 21, 24, 18, 21, 24, 19];
+    const upPts = [2.0, 2.7, 2.3, 3.1, 2.5, 3.4, 2.8, 3.0, 2.4, 2.7, 2.9, 2.6];
     let sessionGiB = 2.48;
     let activeMode = 'rule';
 
     function renderSpark(svg, values, maxVal) {
-      const w = 160;
-      const h = 36;
+      const w = 216;
+      const h = 52;
       const step = w / (values.length - 1);
-      const coords = values.map((v, idx) => {
-        const x = (idx * step).toFixed(1);
-        const y = (h - 3 - Math.min(1, v / maxVal) * (h - 7)).toFixed(1);
-        return [x, y];
-      });
-      const lineD = coords.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0]},${p[1]}`).join(' ');
+      const pts = values.map((v, idx) => [
+        idx * step,
+        Math.max(5, Math.min(h - 5, h - 5 - (v / maxVal) * (h - 12)))
+      ]);
+      const lineD = buildSmoothPath(pts);
       const areaD = `${lineD} L${w},${h} L0,${h} Z`;
       const linePath = svg.querySelector('.spark-line');
       const areaPath = svg.querySelector('.spark-area');
+      const tip = svg.querySelector('.spark-tip');
       if (linePath) linePath.setAttribute('d', lineD);
       if (areaPath) areaPath.setAttribute('d', areaD);
+      if (tip) {
+        const last = pts[pts.length - 1];
+        tip.setAttribute('cx', last[0].toFixed(1));
+        tip.setAttribute('cy', last[1].toFixed(1));
+      }
     }
 
     function tickTraffic() {
       if (document.hidden) return;
       const mult = activeMode === 'direct' ? 0.35 : 1;
-      const nextDown = +(Math.max(2.4, (11 + Math.random() * 16) * mult)).toFixed(1);
-      const nextUp = +(Math.max(0.4, (1.4 + Math.random() * 2.4) * mult)).toFixed(1);
+      const nextDown = +(Math.max(2.5, (12 + Math.random() * 15) * mult)).toFixed(1);
+      const nextUp = +(Math.max(0.4, (1.5 + Math.random() * 2.2) * mult)).toFixed(1);
       downPts.shift();
       downPts.push(nextDown);
       upPts.shift();
@@ -63,18 +80,18 @@
       if (upValEl) upValEl.textContent = `${nextUp.toFixed(1)} MB/s`;
       if (totalEl) totalEl.textContent = `${sessionGiB.toFixed(2)} GiB`;
       if (connEl) connEl.textContent = String(24 + Math.floor(Math.random() * 11));
-      if (pingEl) pingEl.textContent = `${21 + Math.floor(Math.random() * 9)} ms`;
+      if (pingEl) pingEl.textContent = `${21 + Math.floor(Math.random() * 8)} ms`;
     }
 
     renderSpark(downSvg, downPts, 32);
     renderSpark(upSvg, upPts, 5);
-    setInterval(tickTraffic, 1500);
+    setInterval(tickTraffic, 1600);
 
-    // Interactive Routing Mode Buttons
+    // Routing Mode Segmented Control
     const modeBtns = document.querySelectorAll('.live-mode-btn[data-demo-mode]');
     const modeNodes = {
-      rule: '🇭🇰 HK · IPLC-01 (VLESS Reality)',
-      global: '🇯🇵 JP · Tokyo-Edge (Hysteria2)',
+      rule: 'HK · IPLC-01 · VLESS Reality',
+      global: 'JP · Tokyo-Edge · Hysteria 2',
       direct: 'DIRECT · Local Direct Route'
     };
     modeBtns.forEach(btn => {
@@ -88,17 +105,19 @@
       });
     });
 
-    // Interactive Engine Toggle Pills
-    document.querySelectorAll('.live-switch-pill[data-demo-toggle]').forEach(btn => {
+    // iOS Sliding Toggle Switches (Hero + Bento Mobile)
+    document.querySelectorAll('.ios-toggle-row').forEach(btn => {
       btn.addEventListener('click', () => {
         const nextOn = !btn.classList.contains('is-on');
         btn.classList.toggle('is-on', nextOn);
         btn.setAttribute('aria-pressed', String(nextOn));
+        const code = btn.querySelector('code');
+        if (code) code.textContent = nextOn ? 'PROXY' : 'DIRECT';
       });
     });
   }
 
-  /* 2. Bento 1: Desktop/Mobile & Dark/Light Showcase Switcher */
+  /* 2. Bento 1: Desktop/Mobile & Dark/Light Showcase */
   function initBentoShowcase() {
     const stage = document.getElementById('appShowcaseStage');
     const imgDark = document.getElementById('shotImgDark');
@@ -133,7 +152,6 @@
     });
     mo.observe(document.documentElement, { attributes: true });
 
-    // Desktop <-> Mobile device pane toggle
     const devBtns = document.querySelectorAll('[data-device-view]');
     const desktopPane = document.getElementById('devicePaneDesktop');
     const mobilePane = document.getElementById('devicePaneMobile');
@@ -143,14 +161,6 @@
         devBtns.forEach(b => b.classList.toggle('is-active', b === btn));
         if (desktopPane) desktopPane.classList.toggle('is-active', target === 'desktop');
         if (mobilePane) mobilePane.classList.toggle('is-active', target === 'mobile');
-      });
-    });
-
-    // Mobile Per-App Proxy checkbox interactive badge toggle
-    document.querySelectorAll('.phone-app-row input[type="checkbox"]').forEach(cb => {
-      cb.addEventListener('change', () => {
-        const badge = cb.parentElement && cb.parentElement.querySelector('code');
-        if (badge) badge.textContent = cb.checked ? 'PROXY' : 'DIRECT';
       });
     });
   }
@@ -174,14 +184,17 @@
   function initNetCheckDemo() {
     const btn = document.getElementById('runNetCheckBtn');
     const list = document.getElementById('netCheckList');
+    const statusEl = document.getElementById('ncSummaryText');
+    const msEl = document.getElementById('ncSummaryMs');
+    const fillEl = document.getElementById('ncProgressFill');
     if (!btn || !list) return;
 
     const results = [
       'en0 · 正常',
       '198.18.0.14 · 2 ms',
-      '127.0.0.1:9090 · OK',
+      '127.0.0.1:9090',
       'utun3 · 已接管',
-      '204 No Content · 38 ms'
+      '204 OK · 36 ms'
     ];
     let running = false;
 
@@ -189,21 +202,34 @@
       if (running) return;
       running = true;
       const rows = Array.from(list.querySelectorAll('.nc-row'));
+      if (statusEl) statusEl.textContent = '并发检测中...';
+      if (msEl) msEl.textContent = '0 / 5';
+      if (fillEl) fillEl.style.width = '8%';
+
       rows.forEach(r => {
         r.classList.remove('is-pass');
         r.classList.add('is-checking');
+        const chk = r.querySelector('.nc-check');
         const val = r.querySelector('.nc-val');
-        if (val) val.textContent = '检测中...';
+        if (chk) chk.textContent = '…';
+        if (val) val.textContent = '检测中';
       });
 
       rows.forEach((r, idx) => {
         setTimeout(() => {
           r.classList.remove('is-checking');
           r.classList.add('is-pass');
+          const chk = r.querySelector('.nc-check');
           const val = r.querySelector('.nc-val');
+          if (chk) chk.textContent = '✓';
           if (val) val.textContent = results[idx] || 'OK';
-          if (idx === rows.length - 1) running = false;
-        }, 260 * (idx + 1));
+          if (fillEl) fillEl.style.width = `${((idx + 1) / rows.length) * 100}%`;
+          if (msEl) msEl.textContent = idx === rows.length - 1 ? '出口延迟 36 ms' : `${idx + 1} / 5`;
+          if (idx === rows.length - 1) {
+            if (statusEl) statusEl.textContent = '5 / 5 全部通过';
+            running = false;
+          }
+        }, 240 * (idx + 1));
       });
     });
   }
@@ -252,7 +278,7 @@
     });
   }
 
-  /* 7. Scroll Reveal for Below-the-Fold Sections */
+  /* 7. Scroll Reveal */
   function initHomepageScrollReveal() {
     const targets = document.querySelectorAll('.bento-card, .home-dl-card, .manifesto-header, .manifesto-content > *');
     if (!targets.length) return;
