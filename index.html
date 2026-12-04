@@ -27,14 +27,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="dark light">
   <title>Wmimo - 开源跨平台全协议网络代理客户端</title>
-  <meta name="description" content="基于 Flutter 与 Mihomo Meta 核心打造的现代化开源跨平台网络代理客户端。原生支持 Windows、macOS、Linux、Android 与 iOS，开放完整核心集成与构建流程。">
+  <meta name="description" content="基于 Flutter 与 Mihomo (v1.19.34) 核心打造的现代化开源跨平台网络代理客户端。原生支持 Windows、macOS、Linux、Android 与 iOS，开放完整核心集成与构建流程。">
   <link rel="icon" type="image/png" href="assets/images/app_icon_128.png">
 
   <!-- Core Styles -->
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
-  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/home.css?v=2">
 </head>
 <body class="home-body">
 
@@ -56,7 +56,6 @@
       </nav>
 
       <div class="nav-actions">
-        <!-- Capsule Language Switcher: 中 | EN -->
         <div class="lang-capsule" title="切换语言 / Switch Language">
           <button type="button" class="lang-capsule-btn active" data-lang="zh">中</button>
           <button type="button" class="lang-capsule-btn" data-lang="en">EN</button>
@@ -99,127 +98,518 @@
   <main class="home-main">
 
     <!-- =====================================================================
-         1. CENTERED DEVELOPER HERO + FULL-WIDTH 1PX CLIENT SHOWCASE FRAME
+         1. SPLIT HERO + LIVE INTERACTIVE WMIMO CLIENT DASHBOARD WINDOW
          ===================================================================== -->
     <section class="home-hero-section">
       <div class="container">
-        <div class="hero-centered">
-          <!-- Monospace Release Status Pill -->
-          <a href="https://github.com/aimy1/Wmimo/releases/tag/v1.4.4.1530" target="_blank" rel="noopener" class="hero-release-pill">
-            <span class="hero-release-dot" aria-hidden="true"></span>
-            <span>v1.4.4.1530</span>
-            <span class="hero-pill-sep">·</span>
-            <span>GPL-3.0</span>
-            <span class="hero-pill-sep">·</span>
-            <span>Open Source</span>
-            <span class="hero-pill-arrow" aria-hidden="true">↗</span>
-          </a>
-
-          <!-- Headline -->
-          <h1 class="home-hero-title">
-            <span data-i18n="home.hero_title_1">极速、优雅、轻量的</span>
-            <span class="hero-title-accent" data-i18n="home.hero_title_2">跨平台网络代理客户端</span>
-          </h1>
-
-          <!-- Subtitle -->
-          <p class="home-hero-subtitle" data-i18n="home.hero_subtitle">
-            基于 Flutter 与 Mihomo Meta 核心打造。全协议覆盖、系统级 TUN 网卡接管，零广告干扰，让每一次连接都轻快纯粹。
-          </p>
-
-          <!-- Primary Developer Actions -->
-          <div class="home-hero-actions">
-            <a id="heroDownloadBtn" href="https://github.com/aimy1/Wmimo/releases/download/v1.4.4.1530/Wmimo-Windows-x64-Setup-v1.4.4.1530.exe" class="btn btn-primary btn-lg hero-primary-cta">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="home.btn_download_smart">立即下载客户端</span>
+        <div class="hero-split-grid">
+          <!-- Left: Editorial Identity & CTAs -->
+          <div class="hero-left-col">
+            <a href="https://github.com/aimy1/Wmimo/releases/tag/v1.4.4.1530" target="_blank" rel="noopener" class="hero-release-pill">
+              <span class="hero-release-dot" aria-hidden="true"></span>
+              <span>v1.4.4.1530</span>
+              <span class="hero-pill-sep">·</span>
+              <span>Mihomo v1.19.34</span>
+              <span class="hero-pill-sep">·</span>
+              <span>GPL-3.0</span>
+              <span class="hero-pill-arrow" aria-hidden="true">↗</span>
             </a>
-            <a href="https://github.com/aimy1/Wmimo" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span data-i18n="home.btn_github_source">GitHub 源码</span>
-            </a>
-            <a href="docs/index.html" class="btn btn-secondary btn-lg">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              <span data-i18n="home.btn_read_docs">技术文档</span>
-            </a>
+
+            <h1 class="home-hero-title">
+              <span data-i18n="home.hero_title_1">极速、优雅、轻量的</span>
+              <span class="hero-title-accent" data-i18n="home.hero_title_2">跨平台网络代理客户端</span>
+            </h1>
+
+            <p class="home-hero-subtitle" data-i18n="home.hero_subtitle">
+              基于 Flutter 与 Mihomo Meta 核心打造。原生覆盖 Windows、macOS、Linux、Android 与 iOS 五大平台，完整开源无遥测，让每一次连接都轻快纯粹。
+            </p>
+
+            <div class="home-hero-actions">
+              <a id="heroDownloadBtn" href="https://github.com/aimy1/Wmimo/releases/download/v1.4.4.1530/Wmimo-Windows-x64-Setup-v1.4.4.1530.exe" class="btn btn-primary btn-lg hero-primary-cta">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="home.btn_download_smart">立即下载客户端</span>
+              </a>
+              <a href="docs/index.html" class="btn btn-secondary btn-lg">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                <span data-i18n="home.btn_read_docs">技术文档</span>
+              </a>
+              <a href="https://github.com/aimy1/Wmimo" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span data-i18n="home.btn_github_source">GitHub 源码</span>
+              </a>
+            </div>
+
+            <div id="heroDownloadNote" class="hero-os-detect-note">
+              <span data-i18n="home.os_detect_default">⚡ 自动适配当前系统 · 100% 自由开源</span>
+            </div>
+
+            <!-- Directory & Review Badges -->
+            <div class="hero-badges-wrap">
+              <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-light-wrap" aria-label="Review Wmimo on Product Hunt">
+                <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=light" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 36px; width: auto;" />
+              </a>
+              <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-dark-wrap" aria-label="Review Wmimo on Product Hunt">
+                <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=dark" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 36px; width: auto;" />
+              </a>
+
+              <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-light-wrap" aria-label="Listed on Sell With boost">
+                <img src="https://sellwithboost.com/badge/listing.svg" alt="Listed on Sell With boost" style="height: 36px; width: auto;" />
+              </a>
+              <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-dark-wrap" aria-label="Listed on Sell With boost">
+                <img src="https://sellwithboost.com/badge/listing-dark.svg" alt="Listed on Sell With boost" style="height: 36px; width: auto;" />
+              </a>
+            </div>
           </div>
 
-          <!-- Auto-Detected OS Line -->
-          <div id="heroDownloadNote" class="hero-os-detect-note">
-            <span data-i18n="home.os_detect_default">⚡ 自动适配当前系统 · 100% 自由开源</span>
-          </div>
+          <!-- Right: Live Interactive Wmimo Client Dashboard Mockup -->
+          <div class="hero-right-col">
+            <div class="live-app-window" id="liveClientDemo">
+              <!-- Window Titlebar -->
+              <div class="live-app-bar">
+                <div class="live-app-dots" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="live-app-title">
+                  <img src="assets/images/app_icon_128.png" alt="" width="15" height="15">
+                  <span>Wmimo v1.4.4.1530</span>
+                </div>
+                <span class="live-app-core-pill">
+                  <span class="live-dot-green"></span>
+                  <span>Mihomo v1.19.34</span>
+                </span>
+              </div>
 
-          <!-- Monospace Technical Spec Strip -->
-          <div class="hero-spec-strip" aria-label="Technical Specifications">
-            <span class="spec-item"><span class="spec-key">Core</span> Mihomo</span>
-            <span class="spec-sep">/</span>
-            <span class="spec-item"><span class="spec-key">UI</span> Flutter</span>
-            <span class="spec-sep">/</span>
-            <span class="spec-item"><span class="spec-key">License</span> GPL-3.0</span>
-            <span class="spec-sep">/</span>
-            <span class="spec-item">Windows · macOS · Linux · Android · iOS</span>
-          </div>
+              <!-- Window Body: Sidebar + Dashboard Cards -->
+              <div class="live-app-body">
+                <aside class="live-app-sidebar" aria-hidden="true">
+                  <div class="live-nav-item is-active">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    <span>概览</span>
+                  </div>
+                  <div class="live-nav-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    <span>代理</span>
+                  </div>
+                  <div class="live-nav-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    <span>订阅</span>
+                  </div>
+                  <div class="live-nav-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>连接</span>
+                  </div>
+                  <div class="live-nav-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>日志</span>
+                  </div>
 
-          <!-- Directory & Review Badges (Product Hunt & Sell With Boost) -->
-          <div class="hero-badges-wrap">
-            <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-light-wrap" aria-label="Review Wmimo on Product Hunt">
-              <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=light" alt="Wmimo - Modern&#0032;cross&#0045;platform&#0032;proxy&#0032;client&#0032;powered&#0032;by&#0032;Mihomo | Product Hunt" width="250" height="54" style="height: 38px; width: auto;" />
-            </a>
-            <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-dark-wrap" aria-label="Review Wmimo on Product Hunt">
-              <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=dark" alt="Wmimo - Modern&#0032;cross&#0045;platform&#0032;proxy&#0032;client&#0032;powered&#0032;by&#0032;Mihomo | Product Hunt" width="250" height="54" style="height: 38px; width: auto;" />
-            </a>
+                  <div class="live-sidebar-traffic">
+                    <div class="live-st-label">SESSION</div>
+                    <div class="live-st-val" id="liveSessionTotal">2.48 GiB</div>
+                    <div class="live-st-sub">MEM 28.4 MB</div>
+                  </div>
+                </aside>
 
-            <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-light-wrap" aria-label="Listed on Sell With boost">
-              <img src="https://sellwithboost.com/badge/listing.svg" alt="Listed on Sell With boost" style="height: 38px; width: auto;" />
-            </a>
-            <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-dark-wrap" aria-label="Listed on Sell With boost">
-              <img src="https://sellwithboost.com/badge/listing-dark.svg" alt="Listed on Sell With boost" style="height: 38px; width: auto;" />
-            </a>
+                <div class="live-app-stage">
+                  <!-- Top Metrics: Download & Upload Live Sparklines -->
+                  <div class="live-metrics-row">
+                    <div class="live-metric-card">
+                      <div class="live-metric-head">
+                        <span class="live-metric-label">↓ Download</span>
+                        <span class="live-metric-val" id="liveDownSpeed">18.4 MB/s</span>
+                      </div>
+                      <svg class="live-sparkline" id="liveDownSpark" viewBox="0 0 160 36" preserveAspectRatio="none">
+                        <path class="spark-area spark-down-area" d=""></path>
+                        <path class="spark-line spark-down-line" d=""></path>
+                      </svg>
+                    </div>
+
+                    <div class="live-metric-card">
+                      <div class="live-metric-head">
+                        <span class="live-metric-label">↑ Upload</span>
+                        <span class="live-metric-val" id="liveUpSpeed">2.6 MB/s</span>
+                      </div>
+                      <svg class="live-sparkline" id="liveUpSpark" viewBox="0 0 160 36" preserveAspectRatio="none">
+                        <path class="spark-area spark-up-area" d=""></path>
+                        <path class="spark-line spark-up-line" d=""></path>
+                      </svg>
+                    </div>
+                  </div>
+
+                  <!-- Interactive Routing Mode & Proxy Switches -->
+                  <div class="live-controls-row">
+                    <div class="live-control-card">
+                      <div class="live-card-cap">出站模式 · Routing Mode</div>
+                      <div class="live-mode-group" role="tablist" aria-label="Demo Routing Mode">
+                        <button type="button" class="live-mode-btn is-active" data-demo-mode="rule">规则 Rule</button>
+                        <button type="button" class="live-mode-btn" data-demo-mode="global">全局 Global</button>
+                        <button type="button" class="live-mode-btn" data-demo-mode="direct">直连 Direct</button>
+                      </div>
+                    </div>
+
+                    <div class="live-control-card">
+                      <div class="live-card-cap">接管引擎 · Proxy Engine</div>
+                      <div class="live-toggles-row">
+                        <button type="button" class="live-switch-pill is-on" data-demo-toggle="sysproxy" aria-pressed="true">
+                          <span class="live-sw-dot"></span>
+                          <span>系统代理</span>
+                        </button>
+                        <button type="button" class="live-switch-pill is-on" data-demo-toggle="tun" aria-pressed="true">
+                          <span class="live-sw-dot"></span>
+                          <span>TUN 网卡</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Active Node & Live Connections -->
+                  <div class="live-node-strip">
+                    <div class="live-node-left">
+                      <span class="live-node-tag">ACTIVE</span>
+                      <span class="live-node-name" id="liveNodeName">🇭🇰 HK · IPLC-01 (VLESS Reality)</span>
+                    </div>
+                    <div class="live-node-right">
+                      <span class="live-latency-badge" id="liveNodePing">24 ms</span>
+                      <span class="live-conn-badge"><span id="liveConnCount">29</span> conns</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Full-Width Minimal 1px Hairline Client Showcase Frame -->
-        <div class="showcase-frame" id="appShowcaseStage" data-active-shot="dark">
-          <div class="showcase-frame-bar">
-            <div class="showcase-bar-left">
-              <span class="showcase-traffic-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
+        <div class="hero-scroll-cue">
+          <a href="#features" class="hero-cue-link">
+            <span data-i18n="home.scroll_features">探索 Wmimo 核心能力</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. 4 INTERACTIVE BENTO FEATURE CARDS (AUTHENTIC WMIMO CAPABILITIES)
+         ===================================================================== -->
+    <section id="features" class="home-bento-section">
+      <div class="container">
+        <header class="bento-section-header">
+          <div>
+            <span class="bento-eyebrow">WMIMO ARCHITECTURE · REAL CAPABILITIES</span>
+            <h2 class="bento-heading" data-i18n="home.bento_heading">为全平台与深度可控而生</h2>
+          </div>
+          <p class="bento-lead" data-i18n="home.bento_lead">
+            把桌面端成熟体验完整延伸至移动端，内置链式代理、5 级网络体检与实时日志诊断，所有核心集成 100% 开源可复现。
+          </p>
+        </header>
+
+        <div class="bento-grid">
+          <!-- BENTO 1 (FULL WIDTH): Five-Platform Desktop + Mobile Unified Preview -->
+          <article class="bento-card bento-full">
+            <div class="bento-split">
+              <div class="bento-copy">
+                <span class="bento-tag">01 · CROSS-PLATFORM</span>
+                <h3 class="bento-title" data-i18n="home.b1_title">五大平台一致体验，桌面与移动端原生融合</h3>
+                <p class="bento-desc" data-i18n="home.b1_desc">
+                  告别「PC 很强、手机残缺」的割裂感。Wmimo 基于 Flutter + Mihomo 原生适配 Windows、macOS、Linux、Android（含 F-Droid 纯源码风味与不断流分应用热更新）及 iOS NetworkExtension，一套配置跨端互通。
+                </p>
+                <ul class="bento-points">
+                  <li data-i18n="home.b1_pt1">原生深浅双主题与自定义微卡片仪表盘</li>
+                  <li data-i18n="home.b1_pt2">WebDAV / iCloud Drive 加密压缩包跨端备份同步</li>
+                  <li data-i18n="home.b1_pt3">10 国语言 100% 对齐 · 零广告零遥测纯本地执行</li>
+                </ul>
+                <div class="bento-device-controls">
+                  <div class="showcase-theme-switch" role="tablist" aria-label="Device View">
+                    <button type="button" class="sc-mode-btn is-active" data-device-view="desktop">桌面端 Desktop</button>
+                    <button type="button" class="sc-mode-btn" data-device-view="mobile">移动端 Mobile</button>
+                  </div>
+                  <div class="showcase-theme-switch" role="tablist" aria-label="Client Preview Theme" id="appShowcaseStage" data-active-shot="dark">
+                    <button type="button" class="sc-mode-btn" data-sc-mode="light" data-i18n="home.sc_mode_light">浅色</button>
+                    <button type="button" class="sc-mode-btn is-active" data-sc-mode="dark" data-i18n="home.sc_mode_dark">深色</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bento-visual">
+                <!-- Desktop View -->
+                <div class="device-pane is-active" id="devicePaneDesktop">
+                  <div class="showcase-frame-viewport bento-shot-frame">
+                    <img id="shotImgDark" class="showcase-img is-visible" src="assets/images/showcase_dark.png" alt="Wmimo Desktop Dark Mode" width="1024" height="668" loading="lazy" decoding="async">
+                    <img id="shotImgLight" class="showcase-img" src="assets/images/showcase_light.png" alt="Wmimo Desktop Light Mode" width="1024" height="668" loading="lazy" decoding="async">
+                  </div>
+                </div>
+
+                <!-- Mobile Interactive View -->
+                <div class="device-pane" id="devicePaneMobile">
+                  <div class="mobile-phone-mockup">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-status-bar">
+                      <span>Wmimo Mobile</span>
+                      <span class="phone-tun-pill">VPN · TUN</span>
+                    </div>
+                    <div class="phone-card">
+                      <div class="phone-card-row">
+                        <div>
+                          <div class="phone-card-title">分应用代理 · Per-App</div>
+                          <div class="phone-card-sub">运行期热更新，无需重启内核</div>
+                        </div>
+                        <span class="phone-badge-green">已生效</span>
+                      </div>
+                      <div class="phone-app-list">
+                        <label class="phone-app-row"><input type="checkbox" checked><span>Telegram</span><code>PROXY</code></label>
+                        <label class="phone-app-row"><input type="checkbox" checked><span>GitHub Mobile</span><code>PROXY</code></label>
+                        <label class="phone-app-row"><input type="checkbox"><span>微信 / 银行应用</span><code>DIRECT</code></label>
+                      </div>
+                    </div>
+                    <div class="phone-footer-meta">
+                      <span>Android VpnService · iOS PacketTunnel</span>
+                      <span>&lt; 15 MB Ext</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- BENTO 2 (LEFT HALF): Profile Patch & Multi-Hop Chain Proxy -->
+          <article class="bento-card bento-half">
+            <div class="bento-head-row">
+              <div>
+                <span class="bento-tag">02 · CHAIN &amp; PATCH</span>
+                <h3 class="bento-title" data-i18n="home.b2_title">多跳链式代理 &amp; Profile Patch</h3>
+              </div>
+              <div class="bento-mini-tabs" role="tablist">
+                <button type="button" class="bento-mini-tab is-active" data-b2-tab="chain">链式代理</button>
+                <button type="button" class="bento-mini-tab" data-b2-tab="patch">YAML 覆写</button>
+              </div>
+            </div>
+            <p class="bento-desc" data-i18n="home.b2_desc">
+              基于 <code>dialer-proxy</code> 自由编排入口 ➔ 中转 ➔ 落地多跳链路并独立持久化至 <code>chain_proxies.json</code>；订阅更新不覆盖自定义规则补丁。
+            </p>
+
+            <div class="b2-panel is-active" id="b2PanelChain">
+              <div class="chain-flow-box">
+                <div class="chain-hop">
+                  <span class="hop-role">ENTRY</span>
+                  <strong>🇭🇰 HK-IPLC-01</strong>
+                  <span class="hop-ms">18 ms</span>
+                </div>
+                <span class="chain-arrow" aria-hidden="true">→</span>
+                <div class="chain-hop is-relay">
+                  <span class="hop-role">RELAY</span>
+                  <strong>🇯🇵 JP-BGP-03</strong>
+                  <span class="hop-ms">+26 ms</span>
+                </div>
+                <span class="chain-arrow" aria-hidden="true">→</span>
+                <div class="chain-hop is-exit">
+                  <span class="hop-role">EXIT</span>
+                  <strong>🇺🇸 US-Res-IP</strong>
+                  <span class="hop-ms">+94 ms</span>
+                </div>
+              </div>
+              <div class="chain-meta-footer">
+                <code>dialer-proxy: JP-BGP-03 → HK-IPLC-01</code>
+                <span class="chain-total-ping">Total 138 ms</span>
+              </div>
+            </div>
+
+            <div class="b2-panel" id="b2PanelPatch">
+              <pre class="bento-code-snippet"><code><span class="c-muted"># chain_proxies.json &amp; Profile Patch (非破坏性注入)</span>
+<span class="c-key">dns</span>:
+  <span class="c-key">enhanced-mode</span>: <span class="c-str">fake-ip</span>
+  <span class="c-key">fake-ip-range</span>: <span class="c-str">198.18.0.1/16</span>
+<span class="c-key">rules</span>:
+  - <span class="c-add">+ DOMAIN-SUFFIX,github.com,Proxy</span>
+  - <span class="c-add">+ PROCESS-NAME,git,Proxy</span></code></pre>
+            </div>
+          </article>
+
+          <!-- BENTO 3 (RIGHT HALF): 5-Stage NetCheck Diagnostics -->
+          <article class="bento-card bento-half">
+            <div class="bento-head-row">
+              <div>
+                <span class="bento-tag">03 · NETCHECK</span>
+                <h3 class="bento-title" data-i18n="home.b3_title">5 级网络链路并发体检</h3>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="runNetCheckBtn">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                <span>重新体检</span>
+              </button>
+            </div>
+            <p class="bento-desc" data-i18n="home.b3_desc">
+              两阶段 5 步并发检测本地网卡、Fake-IP DNS、Mihomo 核心端口、代理/TUN 对齐状态与真实出口 204 握手，异常一键定位自愈。
+            </p>
+
+            <div class="netcheck-list" id="netCheckList">
+              <div class="nc-row is-pass" data-nc-step="1">
+                <span class="nc-dot"></span>
+                <span class="nc-name">1. 本地物理网卡 &amp; 路由表</span>
+                <span class="nc-val">en0 · 正常</span>
+              </div>
+              <div class="nc-row is-pass" data-nc-step="2">
+                <span class="nc-dot"></span>
+                <span class="nc-name">2. DNS 解析 &amp; Fake-IP 命中</span>
+                <span class="nc-val">198.18.0.14 · 3 ms</span>
+              </div>
+              <div class="nc-row is-pass" data-nc-step="3">
+                <span class="nc-dot"></span>
+                <span class="nc-name">3. Mihomo Controller 端口</span>
+                <span class="nc-val">127.0.0.1:9090 · OK</span>
+              </div>
+              <div class="nc-row is-pass" data-nc-step="4">
+                <span class="nc-dot"></span>
+                <span class="nc-name">4. 系统代理 / TUN 虚拟网卡对齐</span>
+                <span class="nc-val">utun3 · 已接管</span>
+              </div>
+              <div class="nc-row is-pass" data-nc-step="5">
+                <span class="nc-dot"></span>
+                <span class="nc-name">5. 真实代理出口 HTTP 204 握手</span>
+                <span class="nc-val">204 No Content · 42 ms</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- BENTO 4 (FULL WIDTH): Live Filterable Core Logs Console -->
+          <article class="bento-card bento-full">
+            <div class="bento-head-row bento-logs-header">
+              <div>
+                <span class="bento-tag">04 · OBSERVABILITY</span>
+                <h3 class="bento-title" data-i18n="home.b4_title">实时核心日志流 &amp; 类别筛选控制台</h3>
+                <p class="bento-desc" data-i18n="home.b4_desc">
+                  启动尾部定长读取 384 KB 立即可读，120ms 批量合批防卡顿；自动提取 <code>[DNS]</code>、<code>[TCP]</code>、<code>[Rule]</code>、<code>[Sniffer]</code> 语义标签，支持按级别与关键词毫秒过滤。
+                </p>
+              </div>
+            </div>
+
+            <div class="bento-log-console">
+              <div class="log-toolbar">
+                <div class="log-level-pills" role="tablist" aria-label="Filter Log Level">
+                  <button type="button" class="log-lvl-btn is-active" data-log-level="ALL">ALL</button>
+                  <button type="button" class="log-lvl-btn" data-log-level="INFO">INFO</button>
+                  <button type="button" class="log-lvl-btn" data-log-level="WARN">WARN</button>
+                  <button type="button" class="log-lvl-btn" data-log-level="ERROR">ERROR</button>
+                  <button type="button" class="log-lvl-btn" data-log-level="DEBUG">DEBUG</button>
+                </div>
+                <input type="text" id="demoLogSearch" class="log-search-input" placeholder="过滤域名、规则或类别（如 github / DNS / TUN）..." autocomplete="off">
+              </div>
+
+              <div class="log-stream-body" id="demoLogStream">
+                <div class="log-line" data-level="INFO"><span class="log-ts">22:30:01</span><span class="log-lv lv-info">INFO</span><span class="log-cat cat-tun">TUN</span><span class="log-msg">Wintun / utun interface initialized (MTU 9000, stack=mixed, auto-route=true)</span></div>
+                <div class="log-line" data-level="INFO"><span class="log-ts">22:30:02</span><span class="log-lv lv-info">INFO</span><span class="log-cat cat-rule">RULE</span><span class="log-msg">[TCP] 198.18.0.1:54120 --&gt; api.github.com:443 match DomainSuffix(github.com) using HK-IPLC-01</span></div>
+                <div class="log-line" data-level="DEBUG"><span class="log-ts">22:30:02</span><span class="log-lv lv-debug">DEBUG</span><span class="log-cat cat-dns">DNS</span><span class="log-msg">Fake-IP mapped api.github.com -&gt; 198.18.0.42 (TTL 1s, zero-wait)</span></div>
+                <div class="log-line" data-level="INFO"><span class="log-ts">22:30:03</span><span class="log-lv lv-info">INFO</span><span class="log-cat cat-sniff">SNIFF</span><span class="log-msg">TLS SNI sniffed host=objects.githubusercontent.com for 185.199.108.133:443</span></div>
+                <div class="log-line" data-level="WARN"><span class="log-ts">22:30:04</span><span class="log-lv lv-warn">WARN</span><span class="log-cat cat-rule">RULE</span><span class="log-msg">Node SG-Edge-02 handshake timeout (2000ms), url-test switched to HK-IPLC-01 (24ms)</span></div>
+                <div class="log-line" data-level="ERROR"><span class="log-ts">22:30:05</span><span class="log-lv lv-error">ERROR</span><span class="log-cat cat-dns">DNS</span><span class="log-msg">Upstream DoH probe failed on backup resolver, falling back to primary 223.5.5.5</span></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. FIVE-PLATFORM OS-HIGHLIGHTED DOWNLOAD MATRIX
+         ===================================================================== -->
+    <section id="home-download" class="home-download-section">
+      <div class="container">
+        <div class="home-dl-header">
+          <div>
+            <h2 class="home-dl-title" data-i18n="home.dl_matrix_title">下载 Wmimo 客户端</h2>
+            <p class="home-dl-sub" data-i18n="home.dl_matrix_sub">原生支持五大桌面与移动操作系统，GitHub Actions 公开透明构建并附带完整 SHA-256 校验。</p>
+          </div>
+          <div class="home-dl-pills">
+            <span class="devbar-chip">
+              <span class="devbar-dot devbar-dot-stable" aria-hidden="true"></span>
+              <span>Stable <strong>v1.4.4.1530</strong></span>
+            </span>
+            <span class="devbar-sep">/</span>
+            <span class="devbar-chip">
+              <span class="devbar-dot devbar-dot-beta" aria-hidden="true"></span>
+              <span>Beta <strong>v1.4.5.1531</strong></span>
+            </span>
+          </div>
+        </div>
+
+        <div class="home-dl-grid">
+          <div class="home-dl-card" data-home-os="windows">
+            <div class="home-dl-os-top">
+              <span class="home-dl-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-13.051-1.802"/></svg>
               </span>
-              <span class="showcase-window-title" data-i18n="home.sc_window_title">Wmimo 桌面端实机界面</span>
+              <span class="home-dl-arch">x64 / ARM64</span>
             </div>
-            <div class="showcase-theme-switch" role="tablist" aria-label="Client Preview Theme">
-              <button type="button" class="sc-mode-btn" data-sc-mode="light" data-i18n="home.sc_mode_light">浅色</button>
-              <button type="button" class="sc-mode-btn is-active" data-sc-mode="dark" data-i18n="home.sc_mode_dark">深色</button>
-            </div>
+            <h3>Windows</h3>
+            <p>.exe 安装包 · .zip 便携版</p>
+            <a href="download.html#platform-windows" class="btn btn-secondary btn-sm home-dl-btn">获取 Windows 版 →</a>
           </div>
 
-          <div class="showcase-frame-viewport">
-            <img
-              id="shotImgDark"
-              class="showcase-img is-visible"
-              src="assets/images/showcase_dark.png"
-              alt="Wmimo Client Dark Mode Interface"
-              width="1024"
-              height="668"
-              loading="eager"
-              fetchpriority="high"
-              decoding="async"
-            >
-            <img
-              id="shotImgLight"
-              class="showcase-img"
-              src="assets/images/showcase_light.png"
-              alt="Wmimo Client Light Mode Interface"
-              width="1024"
-              height="668"
-              loading="eager"
-              decoding="async"
-            >
+          <div class="home-dl-card" data-home-os="macos">
+            <div class="home-dl-os-top">
+              <span class="home-dl-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.37c.61-.75 1.04-1.8 0.92-2.87-.93.04-2.02.63-2.66 1.39-.56.65-.99 1.72-.88 2.76 1.02.08 2.05-.53 2.62-1.28z"/></svg>
+              </span>
+              <span class="home-dl-arch">Universal</span>
+            </div>
+            <h3>macOS</h3>
+            <p>Apple Silicon &amp; Intel · .dmg</p>
+            <a href="download.html#platform-macos" class="btn btn-secondary btn-sm home-dl-btn">获取 macOS 版 →</a>
+          </div>
+
+          <div class="home-dl-card" data-home-os="linux">
+            <div class="home-dl-os-top">
+              <span class="home-dl-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+              </span>
+              <span class="home-dl-arch">x64 / ARM64</span>
+            </div>
+            <h3>Linux</h3>
+            <p>.deb / .rpm / AppImage / Arch</p>
+            <a href="download.html#platform-linux" class="btn btn-secondary btn-sm home-dl-btn">获取 Linux 版 →</a>
+          </div>
+
+          <div class="home-dl-card" data-home-os="android">
+            <div class="home-dl-os-top">
+              <span class="home-dl-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1368 1.0989L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+              </span>
+              <span class="home-dl-arch">ARM64 / v7a</span>
+            </div>
+            <h3>Android</h3>
+            <p>标准版 &amp; F-Droid FOSS · .apk</p>
+            <a href="download.html#platform-android" class="btn btn-secondary btn-sm home-dl-btn">获取 Android 版 →</a>
+          </div>
+
+          <div class="home-dl-card" data-home-os="ios">
+            <div class="home-dl-os-top">
+              <span class="home-dl-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              </span>
+              <span class="home-dl-arch">ARM64</span>
+            </div>
+            <h3>iOS / iPadOS</h3>
+            <p>TrollStore / 自签 · .ipa</p>
+            <a href="download.html#platform-ios" class="btn btn-secondary btn-sm home-dl-btn">获取 iOS 版 →</a>
+          </div>
+        </div>
+
+        <div class="home-dl-footer-row">
+          <span>完整 21 个架构构建产物与 SHA-256 校验值均可在下载中心查看</span>
+          <div class="devbar-links">
+            <a href="download.html#all" class="devbar-link">
+              <span data-i18n="home.devbar_download">全部 21 个安装包</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a href="docs/index.html?dev=README.md" class="devbar-link">
+              <span data-i18n="home.devbar_docs">开发文档 (42 篇)</span>
+              <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </div>
     </section>
 
     <!-- =====================================================================
-         2. THE VISION BEHIND WMIMO (PURE EDITORIAL TYPOGRAPHY)
+         4. THE VISION BEHIND WMIMO (VERBATIM EDITORIAL SECTION)
          ===================================================================== -->
     <section id="section-manifesto" class="home-manifesto-section">
       <div class="container">
@@ -283,44 +673,6 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         3. MINIMAL 1PX DEVELOPER STATUS & QUICK-ENTRY BAR
-         ===================================================================== -->
-    <section class="home-devbar-section" aria-label="Release Status and Developer Links">
-      <div class="container">
-        <div class="dev-footer-bar">
-          <div class="devbar-status">
-            <span class="devbar-chip">
-              <span class="devbar-dot devbar-dot-stable" aria-hidden="true"></span>
-              <span>Stable <strong>v1.4.4.1530</strong></span>
-            </span>
-            <span class="devbar-sep">/</span>
-            <span class="devbar-chip">
-              <span class="devbar-dot devbar-dot-beta" aria-hidden="true"></span>
-              <span>Beta <strong>v1.4.5.1531</strong></span>
-            </span>
-            <span class="devbar-sep">/</span>
-            <span class="devbar-chip">GPL-3.0</span>
-          </div>
-
-          <div class="devbar-links">
-            <a href="download.html" class="devbar-link">
-              <span data-i18n="home.devbar_download">下载中心</span>
-              <span aria-hidden="true">→</span>
-            </a>
-            <a href="https://github.com/aimy1/Wmimo" target="_blank" rel="noopener" class="devbar-link">
-              <span data-i18n="home.devbar_github">GitHub 源码</span>
-              <span aria-hidden="true">↗</span>
-            </a>
-            <a href="docs/index.html?dev=README.md" class="devbar-link">
-              <span data-i18n="home.devbar_docs">开发文档</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
   </main>
 
   <!-- Site Footer -->
@@ -364,8 +716,8 @@
 
   <!-- Scripts -->
   <script src="assets/js/i18n.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/os-detector.js"></script>
-  <script src="assets/js/folia-home.js"></script>
+  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/os-detector.js?v=3"></script>
+  <script src="assets/js/folia-home.js?v=2"></script>
 </body>
 </html>
