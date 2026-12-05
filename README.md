@@ -1,17 +1,35 @@
 # Wmimo Website & Documentation
 
-\<div align="center">
-&#x20; \<img src="assets/images/app_icon_256.png" width="96" height="96" alt="Wmimo Logo" />
+<div align="center">
+  <img src="assets/images/app_icon_256.png" width="96" height="96" alt="Wmimo Logo" />
 
-&#x20; \<h1>Wmimo 官方网站与知识库中心\</h1>
+  <h1>Wmimo 官方网站与知识库中心</h1>
 
-&#x20; \<p>\<strong>让开源更彻底。\</strong>\</p>
+  <p><strong>让开源更彻底。</strong></p>
 
-&#x20; \<p>     Wmimo 官方信息、技术文档与开发知识库的集中入口。     记录项目理念、技术架构、模块设计与开发实践。   \</p>
+  <p>
+    Wmimo 官方信息、技术文档与开发知识库的集中入口。
+    记录项目理念、技术架构、模块设计与开发实践。
+  </p>
 
-&#x20; \<p>     \<a href="[https://wmimo.buzz](https://wmimo.buzz)">       \<img src="[https://img.shields.io/badge/Website-wmimo.buzz-00BCDF?style=flat-square](https://img.shields.io/badge/Website-wmimo.buzz-00BCDF?style=flat-square)" alt="Website" />     \</a>     \<a href="[https://github.com/Wmimo/Wmimo](https://github.com/Wmimo/Wmimo)">       \<img src="[https://img.shields.io/badge/Project-Wmimo-181717?style=flat-square&logo=github](https://img.shields.io/badge/Project-Wmimo-181717?style=flat-square\&logo=github)" alt="Main Repository" />     \</a>     \<a href="[https://www.gnu.org/licenses/gpl-3.0.html](https://www.gnu.org/licenses/gpl-3.0.html)">       \<img src="[https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square](https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square)" alt="License" />     \</a>   \</p>
+  <p>
+    <a href="https://wmimo.buzz">
+      <img src="https://img.shields.io/badge/Website-wmimo.buzz-00BCDF?style=flat-square" alt="Website" />
+    </a>
+    <a href="https://github.com/Wmimo/Wmimo">
+      <img src="https://img.shields.io/badge/Project-Wmimo-181717?style=flat-square&logo=github" alt="Main Repository" />
+    </a>
+    <a href="https://www.gnu.org/licenses/gpl-3.0.html">
+      <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License" />
+    </a>
+  </p>
 
-&#x20; \<p>     \<a href="[https://wmimo.buzz](https://wmimo.buzz)">官方网站\</a> ·     \<a href="[https://github.com/Wmimo/Wmimo](https://github.com/Wmimo/Wmimo)">项目源码\</a> ·     \<a href="[https://github.com/Wmimo/wmimo-website/tree/main/docs](https://github.com/Wmimo/wmimo-website/tree/main/docs)">技术文档\</a>   \</p> \</div>
+  <p>
+    <a href="https://wmimo.buzz">官方网站</a> ·
+    <a href="https://github.com/Wmimo/Wmimo">项目源码</a> ·
+    <a href="https://github.com/Wmimo/wmimo-website/tree/main/docs">技术文档</a>
+  </p>
+</div>
 
 ---
 
@@ -57,21 +75,21 @@
 
 **Website**
 
-| Technology      | Purpose       |
-| --------------- | ------------- |
-| HTML5           | 页面结构与语义化内容    |
-| CSS3            | 响应式布局、主题与视觉系统 |
+| Technology | Purpose |
+|---|---|
+| HTML5 | 页面结构与语义化内容 |
+| CSS3 | 响应式布局、主题与视觉系统 |
 | JavaScript ES6+ | 页面交互、国际化与文档功能 |
 
 网站采用原生 Web 技术构建，遵循 Zero-Build Architecture，无需复杂的前端构建工具。
 
 **Wmimo Project**
 
-| Technology | Purpose      |
-| ---------- | ------------ |
-| Flutter    | 跨平台客户端 UI 框架 |
-| Dart       | 客户端主要开发语言    |
-| Mihomo     | 网络代理核心       |
+| Technology | Purpose |
+|---|---|
+| Flutter | 跨平台客户端 UI 框架 |
+| Dart | 客户端主要开发语言 |
+| Mihomo | 网络代理核心 |
 
 ---
 
@@ -101,6 +119,6 @@
 
 Copyleft © 2026 Wmimo Project.
 
-\<div align="center">
-&#x20; \<strong>Wmimo — 让开源更彻底。\</strong>
-\</div>
+<div align="center">
+  <strong>Wmimo — 让开源更彻底。</strong>
+</div>
