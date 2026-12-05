@@ -244,9 +244,9 @@
   },
   {
     "platform": "windows",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Windows-x64-Setup-v1.4.6.1532.exe",
-    "sha256": "63caec53fe6dda7a04eb8a52dcd53c11ebe2bef0d8c70293cee3548e92b97da4",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Windows-x64-Setup-v1.4.7.1533.exe",
+    "sha256": "ff0dca2b19d68d6c96f95dd20b592a61476aeec598796245d95c15dbcb18612b",
     "abis": [
       "x86_64",
       "x64",
@@ -261,9 +261,9 @@
   },
   {
     "platform": "windows",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Windows-arm64-Setup-v1.4.6.1532.exe",
-    "sha256": "d32615af59cce099e96c99c765e578ce3c7e177c2bd11fdccad091cf32592c04",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Windows-arm64-Setup-v1.4.7.1533.exe",
+    "sha256": "9246b3e9678482ae8c93deeed738eff22f45ba1171e8e328a1463b10ce94bfb3",
     "abis": [
       "arm64",
       "aarch64"
@@ -277,9 +277,9 @@
   },
   {
     "platform": "android",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Android-universal-v1.4.6.1532.apk",
-    "sha256": "3a69660320046042bb8310e4df0021b880299c190fc4f30f66b374a35f65d897",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Android-universal-v1.4.7.1533.apk",
+    "sha256": "9d9aa23be4bf7b5558798acebca1c2661bfa38ec9483429f9ecd5f434d10055b",
     "abis": [
       "arm64-v8a",
       "armeabi-v7a",
@@ -295,9 +295,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Linux-x64-v1.4.6.1532.deb",
-    "sha256": "e0f8908473b7a822d9f0e237c5d443d4aa45c5682eaae8c0c291305f0e372fa7",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Linux-x64-v1.4.7.1533.deb",
+    "sha256": "101518a76744fdacd2f4643972cd92b1f80f11c35fce32d40a70f242d7c17c4e",
     "abis": [
       "x86_64",
       "x64",
@@ -312,9 +312,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Linux-arm64-v1.4.6.1532.deb",
-    "sha256": "d913f5d7a8e5b1512ce0fd45064271ce5850929424f6641eddeeff236cb09190",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Linux-arm64-v1.4.7.1533.deb",
+    "sha256": "ab5a0940f00c8988fe3a321ee1adb04839e96034d30fa2f5eb6d853512a07818",
     "abis": [
       "arm64",
       "aarch64"
@@ -328,9 +328,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Linux-x64-v1.4.6.1532.rpm",
-    "sha256": "13ad7dac05e19ab2441b3cf9b55d1229160dc450a3cb890eb9de085e29769df8",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Linux-x64-v1.4.7.1533.rpm",
+    "sha256": "1b53889ce93bcb071b6ce05d9b472379de5581cca31344c84be2a9c5c4d2804c",
     "abis": [
       "x86_64",
       "x64",
@@ -345,9 +345,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Linux-arm64-v1.4.6.1532.rpm",
-    "sha256": "019c304a74a74eea52230dc069484322e51c2c3ef3cb635ec629fe1e0b9c4d82",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Linux-arm64-v1.4.7.1533.rpm",
+    "sha256": "719e991c64ee0cc620583dd2a0c23bbb01ecfea3e7df25d6ac6e09d2718f120b",
     "abis": [
       "arm64",
       "aarch64"
@@ -361,9 +361,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Linux-x64-v1.4.6.1532.AppImage",
-    "sha256": "e424f8f2d73ef62d4128f225b7ac0dc1c40bd3f8aaf7149b5b9b03ceadaed4a0",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Linux-x64-v1.4.7.1533.AppImage",
+    "sha256": "2a6dce2da394c0f6d1f8f13a94d3a4eb9b84955856785a780be4ea18dc522fc9",
     "abis": [
       "x86_64",
       "x64",
@@ -378,9 +378,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Linux-arm64-v1.4.6.1532.AppImage",
-    "sha256": "8b6c2676db1cd01eb22ed42b107620d55c2fb5e14692ee0a657be0b9d58821c4",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Linux-arm64-v1.4.7.1533.AppImage",
+    "sha256": "b0c82af317d597bfe465060181b286010a646e1bcc3fe1a0cee183c854ed4229",
     "abis": [
       "arm64",
       "aarch64"
@@ -394,9 +394,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Linux-x64-v1.4.6.1532.deb",
-    "sha256": "e0f8908473b7a822d9f0e237c5d443d4aa45c5682eaae8c0c291305f0e372fa7",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Linux-x64-v1.4.7.1533.deb",
+    "sha256": "101518a76744fdacd2f4643972cd92b1f80f11c35fce32d40a70f242d7c17c4e",
     "abis": [
       "x86_64",
       "x64",
@@ -411,9 +411,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-Linux-arm64-v1.4.6.1532.deb",
-    "sha256": "d913f5d7a8e5b1512ce0fd45064271ce5850929424f6641eddeeff236cb09190",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-Linux-arm64-v1.4.7.1533.deb",
+    "sha256": "ab5a0940f00c8988fe3a321ee1adb04839e96034d30fa2f5eb6d853512a07818",
     "abis": [
       "arm64",
       "aarch64"
@@ -427,9 +427,9 @@
   },
   {
     "platform": "macos",
-    "version": "1.4.6.1532",
-    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.6.1532/Wmimo-macOS-universal-v1.4.6.1532.dmg",
-    "sha256": "e0dab3e22638d56aa5f4a5ec065f684565ab786a9191631d2c8e8095c942c637",
+    "version": "1.4.7.1533",
+    "url": "https://github.com/aimy1/Wmimo/releases/download/v1.4.7.1533/Wmimo-macOS-universal-v1.4.7.1533.dmg",
+    "sha256": "48cd18bf21e955097975132887c64f2aabfc822efa4082d1cb38ed181f4d30b1",
     "abis": [
       "arm64",
       "x86_64",
