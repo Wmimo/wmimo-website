@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/images/app_icon_256.png" width="96" height="96" alt="Wmimo Logo" />
+  <img src="assets/images/github-repository-social-preview.png" width="760" alt="Wmimo — Open by Design. Connect Without Limits." />
 
   <h1>Wmimo Official Website &amp; Knowledge Base</h1>
 
