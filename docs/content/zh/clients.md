@@ -9,7 +9,7 @@
 
 | 客户端 | 状态 | Win | Mac | Android | iOS | Linux | 仓库 / 链接 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **★ Wmimo** | `🟢 活跃` | ✅ | ✅ | ✅ | ✅ | ✅ | [GitHub 官方](https://github.com/aimy1/Wmimo) |
+| **★ Wmimo** | `🟢 活跃` | ✅ | ✅ | ✅ | ✅ | ✅ | [GitHub 官方](https://github.com/Wmimo/Wmimo) |
 | **FlClash** | `🟢 活跃` | ✅ | ✅ | ✅ | ❌ | ✅ | [官方 Releases](https://github.com/chen08209/FlClash/releases) |
 | **Clash Verge Rev** | `🟢 活跃` | ✅ | ✅ | ❌ | ❌ | ✅ | [官方 Releases](https://github.com/clash-verge-rev/clash-verge-rev/releases) |
 | **ClashMi** | `🟢 活跃` | ✅ | ✅ | ✅ | ✅ | ✅ | [官方 Releases](https://github.com/KaringX/clashmi/releases) |

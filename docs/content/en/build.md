@@ -14,7 +14,7 @@ Step-by-step guide for developers to setup build environments and compile Wmimo 
 
 ```bash
 # 1. 克隆代码仓库
-git clone https://github.com/aimy1/Wmimo.git
+git clone https://github.com/Wmimo/Wmimo.git
 cd Wmimo
 
 # 2. 安装依赖并生成国际化多语言代码

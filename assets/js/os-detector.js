@@ -8,7 +8,7 @@
   'use strict';
 
   const RELEASE_TAG = 'v1.4.6.1532';
-  const BASE_URL = `https://github.com/aimy1/Wmimo/releases/download/${RELEASE_TAG}`;
+  const BASE_URL = `https://github.com/Wmimo/Wmimo/releases/download/${RELEASE_TAG}`;
 
   // Standard Official SVG Brand Logos
   const SVG_ICONS = {

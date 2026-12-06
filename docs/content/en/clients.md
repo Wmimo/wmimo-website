@@ -9,7 +9,7 @@ Comprehensive directory of active and classic Clash/Mihomo clients for cross-pla
 
 | Client | Status | Win | Mac | Android | iOS | Linux | Repository / Link |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **★ Wmimo** | `🟢 Active` | ✅ | ✅ | ✅ | ✅ | ✅ | [Official GitHub](https://github.com/aimy1/Wmimo) |
+| **★ Wmimo** | `🟢 Active` | ✅ | ✅ | ✅ | ✅ | ✅ | [Official GitHub](https://github.com/Wmimo/Wmimo) |
 | **FlClash** | `🟢 Active` | ✅ | ✅ | ✅ | ❌ | ✅ | [Official Releases](https://github.com/chen08209/FlClash/releases) |
 | **Clash Verge Rev** | `🟢 Active` | ✅ | ✅ | ❌ | ❌ | ✅ | [Official Releases](https://github.com/clash-verge-rev/clash-verge-rev/releases) |
 | **ClashMi** | `🟢 Active` | ✅ | ✅ | ✅ | ✅ | ✅ | [Official Releases](https://github.com/KaringX/clashmi/releases) |

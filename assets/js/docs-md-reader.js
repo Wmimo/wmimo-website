@@ -5,7 +5,7 @@
  * Task Lists, Nested Lists, GFM Tables with alignment, Syntax Highlighting, Auto TOC & Pagination
  */
 (function () {
-  const GITHUB_BLOB_BASE = 'https://github.com/aimy1/Wmimo/blob/main/';
+  const GITHUB_BLOB_BASE = 'https://github.com/Wmimo/Wmimo/blob/main/';
 
   const USER_DOCS_MANIFEST = [
     { slug: 'quickstart',    zh: '快速上手指南',                 en: 'Quick Start Guide' },
