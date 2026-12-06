@@ -1,12 +1,13 @@
 <div align="center">
-  <img src="assets/images/app_icon_256.png" width="84" height="84" alt="Wmimo Logo" />
+  <img src="assets/images/app_icon_256.png" width="96" height="96" alt="Wmimo Logo" />
 
   <h1>Wmimo 官方网站与知识库中心</h1>
 
   <p><strong>让开源更彻底。</strong></p>
 
   <p>
-    <a href="https://github.com/Wmimo/Wmimo">Wmimo</a> 跨平台网络代理客户端的官方网站、全平台下载中心与技术开发知识库。
+    Wmimo 官方信息、技术文档与开发知识库的集中入口。<br />
+    记录项目理念、技术架构、模块设计与开发实践。
   </p>
 
   <p>
@@ -14,124 +15,168 @@
       <img src="https://img.shields.io/badge/Website-wmimo.buzz-00BCDF?style=flat-square" alt="Website" />
     </a>
     <a href="https://github.com/Wmimo/Wmimo">
-      <img src="https://img.shields.io/badge/Client-Wmimo%2FWmimo-181717?style=flat-square&logo=github" alt="Main Repository" />
-    </a>
-    <a href="https://wmimo.buzz/docs/">
-      <img src="https://img.shields.io/badge/Docs-57%20篇文档-0284C7?style=flat-square" alt="Documentation" />
+      <img src="https://img.shields.io/badge/Project-Wmimo-181717?style=flat-square&logo=github" alt="Main Repository" />
     </a>
     <a href="https://www.gnu.org/licenses/gpl-3.0.html">
-      <img src="https://img.shields.io/badge/License-GPL--3.0-10B981?style=flat-square" alt="License" />
+      <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License" />
     </a>
   </p>
 
   <p>
     <a href="https://wmimo.buzz">官方网站</a> ·
-    <a href="https://wmimo.buzz/download.html">下载中心</a> ·
-    <a href="https://wmimo.buzz/docs/">技术文档</a> ·
-    <a href="https://github.com/Wmimo/Wmimo">项目源码</a>
+    <a href="https://github.com/Wmimo/Wmimo">项目源码</a> ·
+    <a href="https://github.com/Wmimo/wmimo-website/tree/main/docs">技术文档</a>
   </p>
 
   <p>
     <a href="README.md">English</a> &nbsp;|&nbsp; <strong>简体中文</strong>
   </p>
-
-  <br />
-
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/images/showcase_dark.png" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/images/showcase_light.png" />
-    <img src="assets/images/showcase_dark.png" width="760" alt="Wmimo 客户端预览" />
-  </picture>
 </div>
 
 ---
 
-## 项目概览
+## About
 
-**Wmimo Website** 是 Wmimo 项目的官方门户与知识库仓库。全站遵循 **Zero-Build 零构建架构**，基于原生 HTML5、CSS3 与 ES6+ 实现，无需复杂前端打包工具链，即可提供完整中英双语、深浅双主题与纯 Markdown 驱动的技术文档阅读体验。
+**Wmimo Website** 是 Wmimo 项目的官方网站与知识库仓库，负责集中维护项目的公开信息、技术资料和开发文档。
 
-| 模块 | 入口 | 说明 |
-| :--- | :--- | :--- |
-| **官方网站首页** | [`index.html`](index.html) | 产品理念、实时交互式仪表盘演示、5 级网络体检与项目初衷 |
-| **全平台下载中心** | [`download.html`](download.html) | 系统自动识别与五大平台 21 个官方安装包直链，附带完整 SHA-256 校验 |
-| **文档与知识库** | [`docs/`](docs/) | 15 篇中英双语使用指南（`docs/content/`）+ 42 篇架构与模块开发文档（`docs/dev-docs/`） |
-| **自动更新元数据** | [`mautoupdate.json`](mautoupdate.json) | 供 Wmimo 客户端拉取的官方 `stable` / `beta` 双通道版本清单 |
-| **关于与社区** | [`community.html`](community.html) | 开源初心、社区交流入口与项目赞助支持说明 |
+这里不仅提供产品介绍与客户端下载入口，也记录 Wmimo 的设计理念、技术架构、模块开发指南、工程规范及相关技术实践。
+
+仓库主要承担以下职责：
+
+| 职责 | 说明 |
+| :--- | :--- |
+| **Official Website** | 展示项目介绍、核心理念、功能特性与平台信息。 |
+| **Documentation** | 统一整理项目技术文档与开发资料。 |
+| **Developer Guides** | 记录模块设计、架构说明、平台适配与开发实践。 |
+| **Project Resources** | 维护项目规范、参考资料及相关信息。 |
+| **Download Center** | 提供各平台客户端的下载入口与版本信息。 |
+
+> 官方网站：[https://wmimo.buzz](https://wmimo.buzz)
 
 ---
 
-## 项目理念
+## Project Philosophy
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <strong>Open by Design · 彻底开源</strong><br />
-      公开完整客户端源码与核心集成实现，让用户可以放心使用，让开发者能够真正复现、审查和二次开发。
+      <h3>Open by Design</h3>
+      <p>坚持开放、透明的项目理念，公开项目源码与技术实现，让用户能够了解项目，让开发者能够参与、审查和改进。</p>
     </td>
     <td width="50%" valign="top">
-      <strong>Knowledge Sharing · 知识沉淀</strong><br />
-      将系统架构、模块边界与跨平台适配经验持续整理为公开 Markdown 文档，让工程知识可查阅、可复用。
+      <h3>Knowledge Sharing</h3>
+      <p>将项目架构、模块设计和开发经验整理为公开文档，让技术知识能够被查阅、理解和复用。</p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <strong>Simplicity · 轻量易维护</strong><br />
-      采用零构建原生 Web 技术栈与统一 CSS 设计令牌，剔除冗余依赖，保持仓库结构清晰、长期易维护。
+      <h3>Simplicity &amp; Maintainability</h3>
+      <p>采用轻量化 Web 技术，减少不必要的依赖与复杂构建流程，保持项目结构清晰，便于持续维护。</p>
     </td>
     <td width="50%" valign="top">
-      <strong>Privacy · 隐私与透明</strong><br />
-      零第三方追踪、零侵入式广告，所有构建产物均通过 GitHub Actions 公开构建并附带完整 SHA-256 指纹。
+      <h3>Privacy &amp; Transparency</h3>
+      <p>坚持克制的数据使用原则，避免不必要的用户追踪与侵入式广告，尊重访问者的隐私。</p>
     </td>
   </tr>
 </table>
 
 ---
 
-## 技术栈
+## Technology
 
-| 层面 | 技术选型 | 职责 |
-| :--- | :--- | :--- |
-| **官方网站** | `HTML5` · `CSS3` · `JavaScript ES6+` | 零构建响应式界面、统一设计系统、双语国际化及 Obsidian 风格 Markdown + Mermaid 阅读器 |
-| **Wmimo 客户端** | `Flutter` · `Dart` · `Mihomo` | 原生覆盖 Windows、macOS、Linux、Android 与 iOS 的跨平台全协议代理客户端 |
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>Website</h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">Technology</th>
+            <th align="left">Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>HTML5</td>
+            <td>页面结构与语义化内容</td>
+          </tr>
+          <tr>
+            <td>CSS3</td>
+            <td>响应式布局、主题与视觉系统</td>
+          </tr>
+          <tr>
+            <td>JavaScript ES6+</td>
+            <td>页面交互、国际化与文档功能</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>网站采用原生 Web 技术构建，遵循 Zero-Build Architecture，无需复杂的前端构建工具。</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>Wmimo Project</h3>
+      <table>
+        <thead>
+          <tr>
+            <th align="left">Technology</th>
+            <th align="left">Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Flutter</td>
+            <td>跨平台客户端 UI 框架</td>
+          </tr>
+          <tr>
+            <td>Dart</td>
+            <td>客户端主要开发语言</td>
+          </tr>
+          <tr>
+            <td>Mihomo</td>
+            <td>网络代理核心</td>
+          </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 本地预览
+## Contributing
 
-无需安装任何依赖或执行构建命令，在仓库根目录启动任意静态文件服务器即可预览：
+欢迎通过 Issue 和 Pull Request 参与 Wmimo 网站与文档的改进。
 
-```bash
-git clone https://github.com/Wmimo/wmimo-website.git
-cd wmimo-website
-python3 -m http.server 8765
-```
-
-在浏览器中打开 [http://127.0.0.1:8765](http://127.0.0.1:8765) 即可访问。
-
----
-
-## 参与贡献
-
-欢迎通过 Issue 与 Pull Request 一起完善 Wmimo 网站与文档：
-
-- 修正错别字、失效链接或过时的技术说明
-- 补充使用教程、架构设计文档与开发实战指南
-- 优化响应式布局、交互细节与中英文国际化译文
-- 反馈问题或提出新功能建议
-
-**相关仓库**
-
-- **客户端主仓库**：[Wmimo/Wmimo](https://github.com/Wmimo/Wmimo)
-- **网站与文档仓库**：[Wmimo/wmimo-website](https://github.com/Wmimo/wmimo-website)
-- **问题反馈**：[Wmimo/wmimo-website/issues](https://github.com/Wmimo/wmimo-website/issues)
+<table>
+  <tr>
+    <td width="55%" valign="top">
+      <strong>你可以参与</strong>
+      <ul>
+        <li>修正错误或过时的文档内容。</li>
+        <li>补充技术说明与开发指南。</li>
+        <li>改进网站功能和用户体验。</li>
+        <li>完善中英文国际化内容。</li>
+        <li>提交问题反馈与功能建议。</li>
+      </ul>
+    </td>
+    <td width="45%" valign="top">
+      <strong>相关项目</strong>
+      <ul>
+        <li><a href="https://github.com/Wmimo/Wmimo">Wmimo — Main Repository</a></li>
+        <li><a href="https://github.com/Wmimo/wmimo-website">Wmimo Website — Documentation Repository</a></li>
+        <li><a href="https://github.com/Wmimo/wmimo-website/issues">Issues &amp; Feedback</a></li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 开源协议
+## License
 
-本仓库遵循 [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html) 开源协议。  
+本仓库遵循 [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html)。
+
 Copyleft © 2026 Wmimo Project.
 
 <div align="center">
-  <sub><strong>Wmimo</strong> — 让开源更彻底。</sub>
+  <strong>Wmimo — 让开源更彻底。</strong>
 </div>
