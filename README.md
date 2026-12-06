@@ -1,15 +1,13 @@
-# Wmimo Website & Documentation
-
 <div align="center">
-  <img src="assets/images/app_icon_256.png" width="96" height="96" alt="Wmimo Logo" />
+  <img src="assets/images/app_icon_256.png" width="84" height="84" alt="Wmimo Logo" />
 
-  <h1>Wmimo Official Website &amp; Knowledge Base</h1>
+  <h1>Wmimo Website &amp; Documentation</h1>
 
   <p><strong>Making Open Source Truly Open.</strong></p>
 
   <p>
-    The central hub for Wmimo's official website, technical documentation, and developer knowledge base —
-    documenting project philosophy, system architecture, module design, and engineering practices.
+    The official website, download center, and developer knowledge base for the
+    <a href="https://github.com/Wmimo/Wmimo">Wmimo</a> cross-platform proxy client.
   </p>
 
   <p>
@@ -17,112 +15,124 @@
       <img src="https://img.shields.io/badge/Website-wmimo.buzz-00BCDF?style=flat-square" alt="Website" />
     </a>
     <a href="https://github.com/Wmimo/Wmimo">
-      <img src="https://img.shields.io/badge/Project-Wmimo-181717?style=flat-square&logo=github" alt="Main Repository" />
+      <img src="https://img.shields.io/badge/Client-Wmimo%2FWmimo-181717?style=flat-square&logo=github" alt="Main Repository" />
+    </a>
+    <a href="https://wmimo.buzz/docs/">
+      <img src="https://img.shields.io/badge/Docs-57%20Guides-0284C7?style=flat-square" alt="Documentation" />
     </a>
     <a href="https://www.gnu.org/licenses/gpl-3.0.html">
-      <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="License" />
+      <img src="https://img.shields.io/badge/License-GPL--3.0-10B981?style=flat-square" alt="License" />
     </a>
   </p>
 
   <p>
-    <a href="https://wmimo.buzz">Official Website</a> ·
-    <a href="https://github.com/Wmimo/Wmimo">Source Code</a> ·
-    <a href="https://github.com/Wmimo/wmimo-website/tree/main/docs">Documentation</a>
+    <a href="https://wmimo.buzz">Website</a> ·
+    <a href="https://wmimo.buzz/download.html">Downloads</a> ·
+    <a href="https://wmimo.buzz/docs/">Documentation</a> ·
+    <a href="https://github.com/Wmimo/Wmimo">Source Code</a>
   </p>
 
   <p>
-    <strong>English</strong> | <a href="README.zh-CN.md">简体中文</a>
+    <strong>English</strong> &nbsp;|&nbsp; <a href="README.zh-CN.md">简体中文</a>
   </p>
+
+  <br />
+
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/images/showcase_dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/images/showcase_light.png" />
+    <img src="assets/images/showcase_dark.png" width="760" alt="Wmimo Client Preview" />
+  </picture>
 </div>
 
 ---
 
-## About
+## Overview
 
-**Wmimo Website** is the official website and knowledge base repository for the Wmimo project, serving as the single source of truth for public project information, technical references, and developer documentation.
+**Wmimo Website** is the public portal and knowledge base repository for the Wmimo project. Built on a **Zero-Build Architecture** with native HTML5, CSS3, and ES6+, it requires no bundlers or heavy toolchains while delivering full bilingual support, dark/light themes, and a Markdown-driven documentation engine.
 
-Beyond introducing the product and providing client downloads, this repository documents Wmimo's design philosophy, technical architecture, module development guides, engineering standards, and cross-platform practices.
-
-Key responsibilities of this repository:
-
-- **Official Website** — Showcases the project overview, core philosophy, features, and platform coverage.
-- **Documentation** — Organizes user guides, technical manuals, and core configuration references.
-- **Developer Guides** — Documents module design, system architecture, platform adapters, and engineering practices.
-- **Project Resources** — Maintains project conventions, reference materials, and update metadata.
-- **Download Center** — Provides direct client downloads, release metadata, and SHA-256 verification across all platforms.
-
-Official Website: [https://wmimo.buzz](https://wmimo.buzz)
+| Module | Entry | Description |
+| :--- | :--- | :--- |
+| **Homepage** | [`index.html`](index.html) | Product overview, live interactive dashboard preview, 5-stage NetCheck demo, and project manifesto |
+| **Download Center** | [`download.html`](download.html) | OS auto-detection and direct links for 21 native packages across 5 platforms with SHA-256 verification |
+| **Knowledge Base** | [`docs/`](docs/) | 15 bilingual user guides (`docs/content/`) + 42 architecture & engineering dev docs (`docs/dev-docs/`) |
+| **Auto-Update Feed** | [`mautoupdate.json`](mautoupdate.json) | Official `stable` and `beta` release metadata consumed by the Wmimo client |
+| **Community & About** | [`community.html`](community.html) | Open-source mission, community channels, and sponsorship information |
 
 ---
 
 ## Project Philosophy
 
-### Open by Design
-
-Built on openness and transparency — publishing full source code and core integration details so users can trust the software and developers can inspect, reproduce, and improve it.
-
-### Knowledge Sharing
-
-System architecture, module designs, and development lessons are captured as public documentation so engineering knowledge remains accessible, understandable, and reusable.
-
-### Simplicity & Maintainability
-
-Built with lightweight native web technologies to eliminate unnecessary dependencies and complex build pipelines, keeping the repository clean and easy to maintain long-term.
-
-### Privacy & Transparency
-
-Guided by strict data restraint — zero unnecessary user tracking and zero intrusive advertising, respecting every visitor's privacy.
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Open by Design</strong><br />
+      Full source code and core integration details are openly published so users can trust the client and developers can inspect, reproduce, and extend it.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Knowledge Sharing</strong><br />
+      Architecture decisions, module boundaries, and cross-platform lessons are maintained as public Markdown docs so engineering knowledge stays reusable.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Simplicity &amp; Maintainability</strong><br />
+      Zero-build native web stack with unified CSS design tokens keeps the repository lightweight, fast to load, and effortless to maintain.
+    </td>
+    <td width="50%" valign="top">
+      <strong>Privacy &amp; Transparency</strong><br />
+      Zero third-party trackers, zero intrusive ads, and transparent GitHub Actions builds with full SHA-256 checksums.
+    </td>
+  </tr>
+</table>
 
 ---
 
-## Technology
+## Tech Stack
 
-**Website**
+| Layer | Technologies | Role |
+| :--- | :--- | :--- |
+| **Website** | `HTML5` · `CSS3` · `JavaScript ES6+` | Zero-build responsive UI, unified design tokens, i18n, and Obsidian-style Markdown + Mermaid reader |
+| **Wmimo Client** | `Flutter` · `Dart` · `Mihomo` | Native cross-platform proxy client for Windows, macOS, Linux, Android, and iOS |
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Page structure and semantic content |
-| CSS3 | Responsive layout, theming, and visual design system |
-| JavaScript ES6+ | Interactivity, i18n, and Markdown documentation engine |
+---
 
-The website is built with native web technologies following a **Zero-Build Architecture**, requiring no complex frontend build toolchain.
+## Local Preview
 
-**Wmimo Project**
+No build step or package installation is required — serve the repository root with any static HTTP server:
 
-| Technology | Purpose |
-|---|---|
-| Flutter | Cross-platform client UI framework |
-| Dart | Primary client development language |
-| Mihomo | Network proxy core engine |
+```bash
+git clone https://github.com/Wmimo/wmimo-website.git
+cd wmimo-website
+python3 -m http.server 8765
+```
+
+Open [http://127.0.0.1:8765](http://127.0.0.1:8765) in your browser.
 
 ---
 
 ## Contributing
 
-Contributions to the Wmimo website and documentation are welcome via Issues and Pull Requests.
+Contributions via Issues and Pull Requests are always welcome:
 
-You can help by:
+- Fix typos, broken links, or outdated technical instructions
+- Expand user guides, architecture notes, or developer tutorials
+- Improve responsive layout, accessibility, or bilingual (`en` / `zh`) copy
+- Report bugs or propose enhancements
 
-- Fixing inaccurate or outdated documentation.
-- Adding technical guides and developer documentation.
-- Improving website features, accessibility, and user experience.
-- Refining bilingual (English / Chinese) localization.
-- Reporting bugs and suggesting improvements.
+**Related Repositories**
 
-**Related Links**
-
-- [Wmimo — Main Repository](https://github.com/Wmimo/Wmimo)
-- [Wmimo Website — Documentation Repository](https://github.com/Wmimo/wmimo-website)
-- [Issues & Feedback](https://github.com/Wmimo/wmimo-website/issues)
+- **Client Source**: [Wmimo/Wmimo](https://github.com/Wmimo/Wmimo)
+- **Website & Docs**: [Wmimo/wmimo-website](https://github.com/Wmimo/wmimo-website)
+- **Issues & Feedback**: [Wmimo/wmimo-website/issues](https://github.com/Wmimo/wmimo-website/issues)
 
 ---
 
 ## License
 
-This repository is licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html).
-
+Licensed under the [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html).  
 Copyleft © 2026 Wmimo Project.
 
 <div align="center">
-  <strong>Wmimo — Making Open Source Truly Open.</strong>
+  <sub><strong>Wmimo</strong> — Making Open Source Truly Open.</sub>
 </div>
