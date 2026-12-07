@@ -41,7 +41,7 @@ flutter build macos --release
 
 # Linux Release (一键打包 Deb, RPM, AppImage, Arch 与 Tarball)
 flutter build linux --release
-bash tool/package_linux.sh v1.4.6.1532
+bash tool/package_linux.sh v1.4.8.1534
 
 # Android Release (生成 APK 安装包)
 flutter build apk --release
