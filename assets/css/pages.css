@@ -351,9 +351,10 @@
   margin: 10px 0 32px;
   padding: 6px 8px;
   border-radius: 9999px;
-  background: rgba(18, 20, 26, 0.78);
-  -webkit-backdrop-filter: blur(18px) saturate(170%);
-  backdrop-filter: blur(18px) saturate(170%);
+  background: rgba(18, 20, 26, 0.80);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  transform: translateZ(0);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
     0 12px 28px -12px rgba(0, 0, 0, 0.48),
@@ -417,12 +418,16 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .dl-plat-tab:hover {
   color: var(--text-primary);
   background: rgba(255, 255, 255, 0.05);
+}
+
+.dl-plat-tab:active {
+  transform: scale(0.97);
 }
 
 [data-theme="light"] .dl-plat-tab:hover {
@@ -485,12 +490,17 @@
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .dl-arch-btn:hover,
 .dl-linux-arch-btn:hover {
   color: var(--text-primary);
+}
+
+.dl-arch-btn:active,
+.dl-linux-arch-btn:active {
+  transform: scale(0.97);
 }
 
 .dl-arch-btn.is-active,
@@ -742,7 +752,7 @@
 }
 
 .dl-pkg-card.is-filtering-in {
-  animation: wmimoRowEnter 0.38s var(--ease-smooth) var(--filter-delay, 0ms) both;
+  animation: wmimoRowEnter 0.32s var(--ease-smooth) var(--filter-delay, 0ms) both;
 }
 
 .dl-pkg-sha.is-copied,
@@ -880,7 +890,7 @@
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .dl-pkg-sha:hover {
@@ -889,12 +899,20 @@
   background: var(--badge-bg);
 }
 
+.dl-pkg-sha:active {
+  transform: scale(0.97);
+}
+
 .dl-pkg-btn {
   width: 100%;
   justify-content: center;
   padding: 10px 18px;
   font-size: 0.86rem;
   border-radius: 9999px;
+}
+
+.dl-pkg-btn:active {
+  transform: scale(0.97);
 }
 
 .dl-pkg-grid-single .dl-pkg-btn {

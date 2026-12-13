@@ -206,6 +206,21 @@
 
     let activePlat = 'all';
     let activeArch = 'all';
+    let filterRafId = 0;
+
+    function animateVisibleCards(visibleCardsList) {
+      if (filterRafId) {
+        cancelAnimationFrame(filterRafId);
+        filterRafId = 0;
+      }
+      if (!visibleCardsList.length) return;
+      filterRafId = requestAnimationFrame(() => {
+        filterRafId = 0;
+        for (let i = 0; i < visibleCardsList.length; i++) {
+          visibleCardsList[i].classList.add('is-filtering-in');
+        }
+      });
+    }
 
     function setActivePlatform(platKey) {
       activePlat = platKey || 'all';
@@ -218,7 +233,7 @@
     }
 
     function applyFilters() {
-      let globalVisibleIdx = 0;
+      const visibleCardsList = [];
       platSections.forEach(sec => {
         const platName = sec.getAttribute('data-plat');
         const matchesPlat = activePlat === 'all' || platName === activePlat;
@@ -230,18 +245,18 @@
           const cardArch = card.getAttribute('data-arch') || 'all';
           const matchesArch = activeArch === 'all' || cardArch === activeArch || cardArch === 'universal';
           card.hidden = !matchesArch;
+          card.classList.remove('is-filtering-in');
           if (matchesArch && matchesPlat) {
+            card.classList.add('is-revealed');
+            card.style.setProperty('--filter-delay', `${Math.min(visibleCardsList.length * 24, 180)}ms`);
+            visibleCardsList.push(card);
             visibleCards++;
-            card.classList.remove('is-filtering-in');
-            card.style.setProperty('--filter-delay', `${Math.min(globalVisibleIdx * 35, 240)}ms`);
-            void card.offsetWidth;
-            card.classList.add('is-filtering-in');
-            globalVisibleIdx++;
           }
         });
 
         sec.hidden = !(matchesPlat && visibleCards > 0);
       });
+      animateVisibleCards(visibleCardsList);
     }
 
     platTabs.forEach(tab => {
@@ -279,10 +294,18 @@
         btn.addEventListener('click', () => {
           const targetLinuxArch = btn.getAttribute('data-linux-arch') || 'all';
           linuxArchBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+          const visibleList = [];
           linuxGrid.querySelectorAll('.dl-pkg-card').forEach(card => {
             const cArch = card.getAttribute('data-arch');
-            card.hidden = !(targetLinuxArch === 'all' || cArch === targetLinuxArch);
+            const show = targetLinuxArch === 'all' || cArch === targetLinuxArch;
+            card.hidden = !show;
+            card.classList.remove('is-filtering-in');
+            if (show) {
+              card.style.setProperty('--filter-delay', `${Math.min(visibleList.length * 24, 180)}ms`);
+              visibleList.push(card);
+            }
           });
+          animateVisibleCards(visibleList);
         });
       });
     }

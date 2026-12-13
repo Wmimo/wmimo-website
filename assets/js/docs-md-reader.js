@@ -126,6 +126,10 @@
   };
 
   const mdCache = new Map();
+  const inFlightFetches = new Map();
+  let activeLoadSeq = 0;
+  let tocResizeCleanup = null;
+  let refreshReadingMaxScroll = null;
   let currentTrack = 'user';
   let currentId = 'quickstart';
   let scrollObserver = null;
@@ -778,6 +782,10 @@
       scrollObserver.disconnect();
       scrollObserver = null;
     }
+    if (tocResizeCleanup) {
+      tocResizeCleanup();
+      tocResizeCleanup = null;
+    }
 
     document.querySelectorAll('.docs-mobile-toc').forEach(el => el.remove());
 
@@ -813,8 +821,9 @@
     }
 
     const headerEl = articleEl.querySelector('.docs-article-header');
+    let mobileToc = null;
     if (headerEl) {
-      const mobileToc = document.createElement('details');
+      mobileToc = document.createElement('details');
       mobileToc.className = 'docs-mobile-toc';
       mobileToc.innerHTML =
         `<summary class="docs-mobile-toc-summary">` +
@@ -831,25 +840,65 @@
 
     const allLinks = document.querySelectorAll('.docs-toc-link');
     const marker = document.getElementById('docsTocMarker');
+    const desktopMetrics = new Map();
+    let currentTocId = headings[0]?.id || '';
+
+    function measureDesktopToc() {
+      desktopMetrics.clear();
+      if (!tocAside) return;
+      tocAside.querySelectorAll('.docs-toc-link').forEach(link => {
+        const id = (link.getAttribute('href') || '').slice(1);
+        if (!id) return;
+        desktopMetrics.set(id, {
+          top: link.offsetTop + 4,
+          height: Math.max(16, link.offsetHeight - 8)
+        });
+      });
+    }
 
     function setActiveTocId(id) {
-      let activeDesktopLink = null;
+      currentTocId = id;
       allLinks.forEach(a => {
-        const isMatch = a.getAttribute('href') === `#${id}`;
-        a.classList.toggle('active', isMatch);
-        if (isMatch && tocAside && tocAside.contains(a)) {
-          activeDesktopLink = a;
-        }
+        a.classList.toggle('active', a.getAttribute('href') === `#${id}`);
       });
-      if (marker && activeDesktopLink) {
-        marker.style.top = `${activeDesktopLink.offsetTop + 4}px`;
-        marker.style.height = `${Math.max(16, activeDesktopLink.offsetHeight - 8)}px`;
+      if (!marker) return;
+      if (!desktopMetrics.size) measureDesktopToc();
+      const m = desktopMetrics.get(id);
+      if (m) {
+        marker.style.transform = `translate3d(0, ${m.top}px, 0) scaleY(${m.height})`;
         marker.style.opacity = '1';
       }
     }
 
+    allLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        const id = (link.getAttribute('href') || '').slice(1);
+        if (id) setActiveTocId(id);
+        if (mobileToc && mobileToc.contains(link)) {
+          mobileToc.removeAttribute('open');
+        }
+      });
+    });
+
+    if (tocAside) {
+      let resizeRaf = 0;
+      const onTocResize = () => {
+        if (resizeRaf) return;
+        resizeRaf = window.requestAnimationFrame(() => {
+          resizeRaf = 0;
+          measureDesktopToc();
+          if (currentTocId) setActiveTocId(currentTocId);
+        });
+      };
+      window.addEventListener('resize', onTocResize, { passive: true });
+      tocResizeCleanup = () => window.removeEventListener('resize', onTocResize);
+    }
+
     if (headings.length) {
-      window.requestAnimationFrame(() => setActiveTocId(headings[0].id));
+      window.requestAnimationFrame(() => {
+        measureDesktopToc();
+        setActiveTocId(headings[0].id);
+      });
     }
 
     scrollObserver = new IntersectionObserver(
@@ -927,21 +976,56 @@
     });
   }
 
-  async function loadEntry(track, id, opts = {}) {
+  function fetchDocMarkdown(track, id) {
     const resolvedTrack = track === 'dev' ? 'dev' : 'user';
     const resolvedId = resolvedTrack === 'dev'
       ? (VALID_DEV_PATHS.has(id) ? id : 'README.md')
       : (VALID_USER_SLUGS.has(id) ? id : 'quickstart');
-
-    currentTrack = resolvedTrack;
-    currentId = resolvedId;
-
     const lang = getLang();
     const fetchUrl = resolvedTrack === 'dev'
       ? `dev-docs/${resolvedId}`
       : `content/${lang}/${resolvedId}.md`;
     const cacheKey = `${resolvedTrack}:${fetchUrl}`;
 
+    if (mdCache.has(cacheKey)) {
+      return Promise.resolve({ mdText: mdCache.get(cacheKey), fetchUrl, lang });
+    }
+    if (inFlightFetches.has(cacheKey)) {
+      return inFlightFetches.get(cacheKey);
+    }
+
+    const req = fetch(fetchUrl)
+      .then(resp => {
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        return resp.text();
+      })
+      .then(text => {
+        mdCache.set(cacheKey, text);
+        return { mdText: text, fetchUrl, lang };
+      })
+      .finally(() => {
+        inFlightFetches.delete(cacheKey);
+      });
+
+    inFlightFetches.set(cacheKey, req);
+    return req;
+  }
+
+  function prefetchEntry(track, id) {
+    fetchDocMarkdown(track, id).catch(() => {});
+  }
+
+  async function loadEntry(track, id, opts = {}) {
+    const resolvedTrack = track === 'dev' ? 'dev' : 'user';
+    const resolvedId = resolvedTrack === 'dev'
+      ? (VALID_DEV_PATHS.has(id) ? id : 'README.md')
+      : (VALID_USER_SLUGS.has(id) ? id : 'quickstart');
+
+    const loadSeq = ++activeLoadSeq;
+    currentTrack = resolvedTrack;
+    currentId = resolvedId;
+
+    const lang = getLang();
     const bodyEl = document.getElementById('docsArticleBody');
     const catalogEl = document.getElementById('catalog');
     if (!bodyEl) return;
@@ -958,28 +1042,23 @@
       window.history.pushState({ track: resolvedTrack, id: resolvedId }, '', newUrl);
     }
 
-    let mdText = mdCache.get(cacheKey);
-    if (!mdText) {
-      try {
-        const resp = await fetch(fetchUrl);
-        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-        mdText = await resp.text();
-        mdCache.set(cacheKey, mdText);
-      } catch (err) {
-        bodyEl.innerHTML = `<div class="obsidian-callout obsidian-callout-warning"><div class="obsidian-callout-title"><span>Load Error</span></div><div class="obsidian-callout-content"><p>Failed to load <code>${escapeHtml(fetchUrl)}</code>.</p></div></div>`;
-        return;
-      }
-    }
-
-    if (opts.pushState && bodyEl.children.length > 0) {
-      bodyEl.classList.add('is-leaving');
-      await new Promise(r => setTimeout(r, 110));
+    let mdText;
+    try {
+      const res = await fetchDocMarkdown(resolvedTrack, resolvedId);
+      if (loadSeq !== activeLoadSeq) return;
+      mdText = res.mdText;
+    } catch (err) {
+      if (loadSeq !== activeLoadSeq) return;
+      const failUrl = resolvedTrack === 'dev' ? `dev-docs/${resolvedId}` : `content/${lang}/${resolvedId}.md`;
+      bodyEl.innerHTML = `<div class="obsidian-callout obsidian-callout-warning"><div class="obsidian-callout-title"><span>Load Error</span></div><div class="obsidian-callout-content"><p>Failed to load <code>${escapeHtml(failUrl)}</code>.</p></div></div>`;
+      return;
     }
 
     bodyEl.classList.remove('is-leaving', 'is-entering');
     bodyEl.innerHTML = parseMarkdown(mdText, { track: resolvedTrack, id: resolvedId });
-    void bodyEl.offsetWidth;
-    bodyEl.classList.add('is-entering');
+    window.requestAnimationFrame(() => {
+      if (loadSeq === activeLoadSeq) bodyEl.classList.add('is-entering');
+    });
     wireCodeCopyButtons(bodyEl);
     renderPagination(resolvedTrack, resolvedId);
 
@@ -996,6 +1075,8 @@
     const articleRoot = document.getElementById('docsArticleRoot') || bodyEl;
     rebuildToc(articleRoot);
     await renderMermaidDiagrams(bodyEl);
+    if (loadSeq !== activeLoadSeq) return;
+    if (refreshReadingMaxScroll) refreshReadingMaxScroll();
 
     // Update mobile nav toggle label & auto-collapse sidebar after selecting a doc
     const mobileTitleEl = document.getElementById('docsMobileNavTitle');
@@ -1021,10 +1102,12 @@
         const target = document.querySelector(window.location.hash);
         if (target) {
           target.scrollIntoView({ behavior: 'auto', block: 'start' });
+          if (refreshReadingMaxScroll) refreshReadingMaxScroll();
           return;
         }
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
+      if (refreshReadingMaxScroll) refreshReadingMaxScroll();
     }
   }
 
@@ -1160,6 +1243,18 @@
       selectMatch(Number(btn.getAttribute('data-search-idx')));
     });
 
+    resultsEl.addEventListener('pointerover', e => {
+      if (e.pointerType === 'touch') return;
+      const btn = e.target.closest('.docs-search-item[data-search-idx]');
+      if (!btn) return;
+      const idx = Number(btn.getAttribute('data-search-idx'));
+      if (idx === selectedIdx || Number.isNaN(idx)) return;
+      selectedIdx = idx;
+      resultsEl.querySelectorAll('.docs-search-item').forEach((el, i) => {
+        el.classList.toggle('is-selected', i === selectedIdx);
+      });
+    }, { passive: true });
+
     document.addEventListener('keydown', e => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
@@ -1196,6 +1291,21 @@
   }
 
   function initDelegatedDocLinks() {
+    document.addEventListener('pointerover', e => {
+      if (e.pointerType === 'touch') return;
+      const link = e.target.closest('a[data-dev-link], a[data-doc-link], .docs-catalog-card[data-doc-link]');
+      if (!link) return;
+      const devPath = link.getAttribute('data-dev-link');
+      if (devPath && VALID_DEV_PATHS.has(devPath)) {
+        prefetchEntry('dev', devPath);
+        return;
+      }
+      const docSlug = link.getAttribute('data-doc-link');
+      if (docSlug && VALID_USER_SLUGS.has(docSlug)) {
+        prefetchEntry('user', docSlug);
+      }
+    }, { passive: true });
+
     document.addEventListener('click', e => {
       const link = e.target.closest('a[href]');
       if (!link) return;
@@ -1267,19 +1377,39 @@
       document.body.appendChild(bar);
     }
     let ticking = false;
+    let maxScroll = 0;
+
     function update() {
       ticking = false;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (window.scrollY / docHeight) * 100)) : 0;
-      bar.style.width = `${pct.toFixed(1)}%`;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
+
+    function refreshMaxScroll() {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(update);
+      }
+    }
+
+    refreshReadingMaxScroll = refreshMaxScroll;
+
     window.addEventListener('scroll', () => {
       if (!ticking) {
         ticking = true;
         window.requestAnimationFrame(update);
       }
     }, { passive: true });
-    update();
+    window.addEventListener('resize', refreshMaxScroll, { passive: true });
+
+    const bodyEl = document.getElementById('docsArticleBody');
+    if (bodyEl && typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(refreshMaxScroll);
+      ro.observe(bodyEl);
+    }
+
+    refreshMaxScroll();
   }
 
   document.addEventListener('DOMContentLoaded', () => {

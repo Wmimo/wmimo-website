@@ -8,6 +8,10 @@
   padding: 0;
 }
 
+a, button, summary, [role="button"] {
+  touch-action: manipulation;
+}
+
 html {
   font-size: 16px;
   scroll-behavior: smooth;
@@ -96,7 +100,6 @@ body.is-page-hidden .cat-float-inner {
   object-fit: contain;
   pointer-events: none;
   user-select: none;
-  transition: opacity 0.35s ease;
 }
 
 [data-theme="light"] .cat-float-inner img {
@@ -423,11 +426,11 @@ code, pre {
 }
 
 ::view-transition-old(root) {
-  animation: wmimoViewOut 0.22s var(--ease-smooth) both;
+  animation: wmimoViewOut 0.18s var(--ease-smooth) both;
 }
 
 ::view-transition-new(root) {
-  animation: wmimoViewIn 0.32s var(--ease-smooth) both;
+  animation: wmimoViewIn 0.26s var(--ease-smooth) both;
 }
 
 @keyframes wmimoViewOut {
@@ -436,8 +439,8 @@ code, pre {
 }
 
 @keyframes wmimoViewIn {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 /* Circular Theme View Transition (Expand on Light / Contract on Dark) */
@@ -524,10 +527,9 @@ body,
   z-index: 0;
   opacity: 0;
   transition:
-    transform 0.36s var(--ease-smooth),
-    width 0.36s var(--ease-smooth),
-    height 0.36s var(--ease-smooth),
-    opacity 0.2s ease;
+    transform 0.32s var(--ease-smooth),
+    width 0.32s var(--ease-smooth),
+    opacity 0.18s ease;
   will-change: transform, width;
 }
 
@@ -605,10 +607,10 @@ body,
    ========================================================================== */
 .motion-reveal {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity var(--dur-slow) var(--ease-smooth) var(--motion-delay, 0ms),
-    transform var(--dur-slow) var(--ease-smooth) var(--motion-delay, 0ms);
+    opacity 0.52s var(--ease-smooth) var(--motion-delay, 0ms),
+    transform 0.52s var(--ease-smooth) var(--motion-delay, 0ms);
   will-change: opacity, transform;
 }
 
@@ -619,10 +621,10 @@ body,
 
 .reveal-on-scroll {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity var(--dur-slow) var(--ease-smooth) var(--reveal-delay, 0ms),
-    transform var(--dur-slow) var(--ease-smooth) var(--reveal-delay, 0ms);
+    opacity 0.52s var(--ease-smooth) var(--reveal-delay, 0ms),
+    transform 0.52s var(--ease-smooth) var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 

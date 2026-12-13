@@ -147,6 +147,10 @@
   transform: translateY(-1px);
 }
 
+.hero-release-pill:active {
+  transform: scale(0.97);
+}
+
 .hero-release-dot {
   width: 7px;
   height: 7px;
@@ -248,6 +252,10 @@
   transform: translateY(-1.5px);
 }
 
+.hero-badge-link:active {
+  transform: scale(0.97);
+}
+
 .ph-badge-light-wrap,
 .boost-badge-light-wrap { display: none; }
 .ph-badge-dark-wrap,
@@ -301,13 +309,17 @@
   font-weight: 600;
   color: var(--text-secondary);
   text-decoration: none;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .hero-platform-chip:hover {
   border-color: var(--brand-primary);
   color: var(--brand-primary);
   background: var(--bg-card-elevated);
+}
+
+.hero-platform-chip:active {
+  transform: scale(0.97);
 }
 
 .showcase-theme-switch {
@@ -335,11 +347,15 @@
   padding: 5px 14px;
   border-radius: 9999px;
   cursor: pointer;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .sc-mode-btn:hover {
   color: var(--text-primary);
+}
+
+.sc-mode-btn:active {
+  transform: scale(0.97);
 }
 
 .sc-mode-btn.is-active {
@@ -378,7 +394,8 @@
   display: block;
   width: 100%;
   height: auto;
-  transition: opacity 0.42s var(--ease-smooth), transform 0.5s var(--ease-smooth);
+  backface-visibility: hidden;
+  transition: opacity 0.36s var(--ease-smooth), transform 0.42s var(--ease-smooth);
 }
 
 .showcase-img-light {
@@ -428,12 +445,16 @@
   font-size: 0.72rem;
   color: var(--text-muted);
   text-decoration: none;
-  transition: color var(--transition-fast), opacity 0.28s var(--ease-smooth);
+  transition: color var(--transition-fast), opacity 0.28s var(--ease-smooth), transform var(--transition-fast);
   z-index: 3;
 }
 
 .hero-scroll-hint:hover {
   color: var(--brand-primary);
+}
+
+.hero-scroll-hint:active {
+  transform: translateX(-50%) scale(0.97);
 }
 
 .hero-scroll-hint svg {

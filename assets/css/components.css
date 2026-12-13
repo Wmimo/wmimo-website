@@ -27,27 +27,29 @@
   height: 56px;
   padding: 0 11px 0 16px;
   border-radius: 9999px;
-  background: rgba(18, 20, 26, 0.72);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(18, 20, 26, 0.76);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
+  contain: layout style;
+  transform: translateZ(0);
   border: 1px solid rgba(255, 255, 255, 0.10);
   box-shadow:
     0 8px 28px -8px rgba(0, 0, 0, 0.48),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition:
-    background-color 0.26s var(--ease-smooth),
-    border-color 0.26s var(--ease-smooth),
-    box-shadow 0.26s var(--ease-smooth),
-    transform 0.26s var(--ease-smooth);
+    background-color 0.24s var(--ease-smooth),
+    border-color 0.24s var(--ease-smooth),
+    box-shadow 0.24s var(--ease-smooth),
+    transform 0.24s var(--ease-smooth);
 }
 
 .site-header.is-scrolled .header-inner {
-  background: rgba(15, 17, 23, 0.86);
+  background: rgba(15, 17, 23, 0.88);
   border-color: rgba(255, 255, 255, 0.14);
   box-shadow:
     0 14px 36px -10px rgba(0, 0, 0, 0.65),
     inset 0 1px 0 rgba(255, 255, 255, 0.10);
-  transform: translateY(-2px);
+  transform: translate3d(0, -2px, 0);
 }
 
 [data-theme="light"] .header-inner {
@@ -134,8 +136,12 @@
   color: var(--text-secondary);
   border-radius: 9999px;
   white-space: nowrap;
-  transition: color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
   position: relative;
+}
+
+.nav-link:active {
+  transform: scale(0.96);
 }
 
 .nav-link:hover {
@@ -202,13 +208,17 @@
   font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
-  transition: color var(--transition-fast), background-color var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
   font-family: var(--font-mono);
   line-height: 1;
 }
 
 .lang-capsule-btn:hover {
   color: var(--text-primary);
+}
+
+.lang-capsule-btn:active {
+  transform: scale(0.94);
 }
 
 .lang-capsule-btn.active {
@@ -322,9 +332,9 @@
   left: 12px;
   right: 12px;
   max-height: calc(100dvh - 84px);
-  background: rgba(18, 20, 26, 0.92);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  background: rgba(18, 20, 26, 0.94);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
   z-index: 9999;
   padding: 14px;
   flex-direction: column;
@@ -353,12 +363,12 @@ body.mobile-drawer-open {
 
 .mobile-drawer.is-open {
   display: flex;
-  animation: drawerFadeIn 0.16s ease;
+  animation: drawerFadeIn 0.24s var(--ease-smooth) both;
 }
 
 @keyframes drawerFadeIn {
-  from { opacity: 0; transform: translateY(-6px) scale(0.99); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+  from { opacity: 0; transform: translate3d(0, -8px, 0) scale(0.985); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 .mobile-drawer .nav-link {
@@ -563,9 +573,9 @@ body.mobile-drawer-open {
   overflow: hidden;
   background:
     radial-gradient(520px 220px at 14% 0%, rgba(var(--brand-primary-rgb), 0.08), transparent 72%),
-    rgba(18, 20, 26, 0.78);
-  -webkit-backdrop-filter: blur(20px) saturate(170%);
-  backdrop-filter: blur(20px) saturate(170%);
+    rgba(18, 20, 26, 0.80);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid rgba(255, 255, 255, 0.09);
   box-shadow:
     0 20px 50px -24px rgba(0, 0, 0, 0.62),
@@ -623,7 +633,11 @@ body.mobile-drawer-open {
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.08);
   text-decoration: none;
-  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: color var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.footer-pill-badge:active {
+  transform: scale(0.94);
 }
 
 [data-theme="light"] .footer-pill-badge {
@@ -735,6 +749,10 @@ body.mobile-drawer-open {
   transform: translateY(-1px);
 }
 
+.footer-icon-btn:active {
+  transform: scale(0.94);
+}
+
 [data-theme="light"] .footer-icon-btn:hover {
   color: var(--text-primary);
   border-color: rgba(15, 23, 42, 0.14);
@@ -773,17 +791,17 @@ body.mobile-drawer-open {
   display: flex;
   align-items: center;
   gap: 8px;
-  animation: toastIn 0.2s ease;
+  animation: toastIn 0.26s var(--ease-smooth) both;
 }
 
 @keyframes toastIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 @keyframes toastOut {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(8px); }
+  from { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  to { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.96); }
 }
 
 .back-to-top-btn {
@@ -802,19 +820,31 @@ body.mobile-drawer-open {
   cursor: pointer;
   z-index: 90;
   opacity: 0;
+  transform: translate3d(0, 8px, 0) scale(0.92);
   pointer-events: none;
-  transition: opacity var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  transition:
+    opacity var(--transition-fast),
+    transform 0.28s var(--ease-spring),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .back-to-top-btn.is-visible {
   opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
   pointer-events: auto;
 }
 
-.back-to-top-btn:hover {
+.back-to-top-btn.is-visible:hover {
   color: var(--text-primary);
   border-color: var(--border-color-hover);
   background: var(--bg-card-elevated);
+  transform: translate3d(0, -2px, 0);
+}
+
+.back-to-top-btn.is-visible:active {
+  transform: scale(0.93);
 }
 
 /* ==========================================================================

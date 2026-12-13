@@ -16,6 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDocsSidebarFilter();
   initAssetsFilter();
   initDocsTableOfContents();
+  initInstantPrefetch();
 });
 
 
@@ -23,33 +24,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ==========================================================================
-   Cursor Spotlight Engine (rAF-Throttled, Fine-Pointer Only)
+   Cursor Spotlight Engine (Disabled in Flat Engineering Theme)
    ========================================================================== */
 function initSpotlight() {
-  if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
-
-  const spotlightElements = document.querySelectorAll(
-    '.spotlight-card, .feature-card, .platform-card, .screenshot-wrapper, .download-featured-card, .card, .dl-pkg-card, .dl-smart-console, .dl-info-card, .hero-showcase-col, .manifesto-article, .bottom-cta-box'
-  );
-
-  spotlightElements.forEach(el => {
-    el.classList.add('spotlight-card');
-    let rafId = null;
-    let lastX = 0;
-    let lastY = 0;
-
-    el.addEventListener('mousemove', (e) => {
-      lastX = e.clientX;
-      lastY = e.clientY;
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty('--mouse-x', `${(lastX - rect.left).toFixed(1)}px`);
-        el.style.setProperty('--mouse-y', `${(lastY - rect.top).toFixed(1)}px`);
-        rafId = null;
-      });
-    }, { passive: true });
-  });
+  return;
 }
 
 /* ==========================================================================
@@ -59,7 +37,7 @@ function initScrollReveal() {
   const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const targets = document.querySelectorAll(
-    '.feature-card, .platform-card, .stat-item, .hero-content > *, .page-hero > *, .dl-smart-console, .dl-pkg-card, .about-pillar-card, .about-tech-card, .about-way-card, .about-sponsor-card, .manifesto-article, .bottom-cta-box, .docs-article > h2, .docs-article > .callout, .docs-article > .code-block-wrapper, .docs-table-wrapper'
+    '.feature-card, .platform-card, .stat-item, .hero-content > *, .page-hero > *, .dl-smart-console, .about-pillar-card, .about-tech-card, .about-way-card, .about-sponsor-card, .about-faq-card, .bottom-cta-box, .docs-article > h2, .docs-article > .callout, .docs-article > .code-block-wrapper, .docs-table-wrapper'
   );
 
   targets.forEach((el, i) => {
@@ -69,7 +47,7 @@ function initScrollReveal() {
     }
     if (!el.classList.contains('reveal-on-scroll')) {
       el.classList.add('reveal-on-scroll');
-      el.style.setProperty('--reveal-delay', `${(i % 4) * 50}ms`);
+      el.style.setProperty('--reveal-delay', `${(i % 4) * 40}ms`);
     }
   });
 
@@ -83,12 +61,12 @@ function initScrollReveal() {
         observer.unobserve(target);
         setTimeout(() => {
           target.style.willChange = 'auto';
-        }, 700);
+        }, 600);
       }
     });
   }, {
-    threshold: 0.08,
-    rootMargin: '0px 0px -32px 0px'
+    threshold: 0.06,
+    rootMargin: '0px 0px -24px 0px'
   });
 
   document.querySelectorAll('.reveal-on-scroll, .reveal-stagger').forEach(el => {
@@ -101,20 +79,32 @@ function initScrollReveal() {
    ========================================================================== */
 function initMagneticHover() {
   if (window.matchMedia && !window.matchMedia('(pointer: fine)').matches) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   const buttons = document.querySelectorAll('.btn-primary, .theme-toggle-btn');
 
   buttons.forEach(btn => {
     let rafId = null;
+    let resetTimer = null;
+    let rect = null;
     let clientX = 0;
     let clientY = 0;
+
+    btn.addEventListener('mouseenter', () => {
+      if (resetTimer) {
+        clearTimeout(resetTimer);
+        resetTimer = null;
+      }
+      rect = btn.getBoundingClientRect();
+      btn.style.transition = 'transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease';
+    });
 
     btn.addEventListener('mousemove', (e) => {
       clientX = e.clientX;
       clientY = e.clientY;
       if (rafId) return;
       rafId = requestAnimationFrame(() => {
-        const rect = btn.getBoundingClientRect();
+        if (!rect) rect = btn.getBoundingClientRect();
         const x = clientX - (rect.left + rect.width / 2);
         const y = clientY - (rect.top + rect.height / 2);
         btn.style.transform = `translate3d(${(x * 0.14).toFixed(2)}px, ${(y * 0.14).toFixed(2)}px, 0)`;
@@ -123,16 +113,18 @@ function initMagneticHover() {
     }, { passive: true });
 
     btn.addEventListener('mouseleave', () => {
+      rect = null;
       if (rafId) {
         cancelAnimationFrame(rafId);
         rafId = null;
       }
+      btn.style.transition = 'transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, opacity 0.18s ease';
       btn.style.transform = 'translate3d(0, 0, 0)';
-      btn.style.transition = 'transform 0.42s cubic-bezier(0.16, 1, 0.3, 1)';
-    });
-
-    btn.addEventListener('mouseenter', () => {
-      btn.style.transition = 'transform 0.12s ease-out';
+      resetTimer = setTimeout(() => {
+        btn.style.transform = '';
+        btn.style.transition = '';
+        resetTimer = null;
+      }, 380);
     });
   });
 }
@@ -597,25 +589,7 @@ function initAssetsFilter() {
 
 
 function initCommunityScrollReveal() {
-  const cards = document.querySelectorAll('.about-pillar-card, .about-tech-card, .about-way-card, .about-sponsor-card, .about-faq-card');
-  if (!cards.length) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  cards.forEach((card, idx) => {
-    card.classList.add('motion-reveal');
-    card.style.setProperty('--motion-delay', `${(idx % 3) * 65}ms`);
-  });
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        io.unobserve(entry.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -40px 0px', threshold: 0.05 });
-
-  cards.forEach((card) => io.observe(card));
+  // Unified inside initScrollReveal() to prevent double observer conflicts
 }
 
 function initSlidingPills() {
@@ -631,37 +605,51 @@ function initSlidingPills() {
       thumb.setAttribute('aria-hidden', 'true');
       container.prepend(thumb);
 
+      let syncRaf = 0;
+
       function syncThumb(instant) {
         const active = container.querySelector('.is-active, .active');
         if (!active || active.offsetWidth === 0) {
           thumb.style.opacity = '0';
           return;
         }
+        const applyPos = () => {
+          thumb.style.width = `${active.offsetWidth}px`;
+          thumb.style.height = `${active.offsetHeight}px`;
+          thumb.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+          thumb.style.opacity = '1';
+        };
         if (instant) {
-          const prev = thumb.style.transition;
           thumb.style.transition = 'none';
-          thumb.style.width = `${active.offsetWidth}px`;
-          thumb.style.height = `${active.offsetHeight}px`;
-          thumb.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
-          thumb.style.opacity = '1';
-          void thumb.offsetWidth;
-          thumb.style.transition = prev;
+          applyPos();
+          requestAnimationFrame(() => {
+            thumb.style.transition = '';
+          });
         } else {
-          thumb.style.width = `${active.offsetWidth}px`;
-          thumb.style.height = `${active.offsetHeight}px`;
-          thumb.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
-          thumb.style.opacity = '1';
+          applyPos();
         }
       }
 
-      const mo = new MutationObserver(() => syncThumb(false));
-      mo.observe(container, { subtree: true, attributes: true, attributeFilter: ['class'] });
-      window.addEventListener('resize', () => syncThumb(true), { passive: true });
-      window.addEventListener('wmimo-lang-change', () => setTimeout(() => syncThumb(true), 40));
+      function scheduleSync(instant) {
+        if (syncRaf) cancelAnimationFrame(syncRaf);
+        syncRaf = requestAnimationFrame(() => {
+          syncRaf = 0;
+          syncThumb(instant);
+        });
+      }
 
-      // Initial placement after fonts/layout settle
-      requestAnimationFrame(() => syncThumb(true));
-      setTimeout(() => syncThumb(true), 120);
+      const mo = new MutationObserver(() => scheduleSync(false));
+      mo.observe(container, { subtree: true, attributes: true, attributeFilter: ['class'] });
+
+      if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(() => scheduleSync(true));
+        ro.observe(container);
+      }
+
+      window.addEventListener('resize', () => scheduleSync(true), { passive: true });
+      window.addEventListener('wmimo-lang-change', () => scheduleSync(true));
+
+      scheduleSync(true);
     });
   });
 }
@@ -734,16 +722,23 @@ function initGlobalFloatingLogos() {
     x: 0,
     y: 0,
     scale: 1,
+    drawnX: NaN,
+    drawnY: NaN,
+    drawnScale: NaN,
     wasNear: false
   }));
 
   let vw = window.innerWidth || 1280;
   let vh = window.innerHeight || 800;
+  let halfW = vw * 0.5 || 1;
+  let halfH = vh * 0.5 || 1;
 
   // Cache resting geometry once (and on resize) -> ZERO layout reads inside rAF tick!
   function cacheLayout() {
     vw = window.innerWidth || 1280;
     vh = window.innerHeight || 800;
+    halfW = vw * 0.5 || 1;
+    halfH = vh * 0.5 || 1;
     for (let i = 0; i < state.length; i++) {
       const s = state[i];
       const w = s.el.offsetWidth || HEART_UNIFORM_SIZE;
@@ -817,14 +812,14 @@ function initGlobalFloatingLogos() {
     if (heartMode && pointerActive) {
       const targetHX = Math.max(140, Math.min(vw - 140, mouseX));
       const targetHY = Math.max(140, Math.min(vh - 140, mouseY));
-      const followAlpha = 1 - Math.exp(-5.8 * dt);
+      const followAlpha = 1 - Math.exp(-7.0 * dt);
       heartFollowX += (targetHX - heartFollowX) * followAlpha;
       heartFollowY += (targetHY - heartFollowY) * followAlpha;
     }
 
     const beat = heartMode ? 1 + Math.sin(now * 0.0032) * 0.04 : 1;
-    const baseAlphaPos = 1 - Math.exp(-4.6 * dt);
-    const baseAlphaScale = 1 - Math.exp(-5.2 * dt);
+    const baseAlphaPos = 1 - Math.exp(-5.4 * dt);
+    const baseAlphaScale = 1 - Math.exp(-6.0 * dt);
 
     for (let i = 0; i < state.length; i++) {
       const s = state[i];
@@ -858,13 +853,23 @@ function initGlobalFloatingLogos() {
         }
       }
 
-      const alphaPos = heartMode ? (1 - Math.exp(-(3.8 + (i % 5) * 0.42) * dt)) : baseAlphaPos;
+      const alphaPos = heartMode ? (1 - Math.exp(-(4.2 + (i % 5) * 0.42) * dt)) : baseAlphaPos;
       s.x += (tx - s.x) * alphaPos;
       s.y += (ty - s.y) * alphaPos;
       s.scale += (targetScale - s.scale) * baseAlphaScale;
 
-      // Direct compositor fast-path transform (no CSS var cascade)
-      s.el.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0) scale(${s.scale.toFixed(3)})`;
+      // Direct compositor fast-path transform (skip style write when settled)
+      if (
+        Number.isNaN(s.drawnX) ||
+        Math.abs(s.x - s.drawnX) > 0.02 ||
+        Math.abs(s.y - s.drawnY) > 0.02 ||
+        Math.abs(s.scale - s.drawnScale) > 0.0005
+      ) {
+        s.drawnX = s.x;
+        s.drawnY = s.y;
+        s.drawnScale = s.scale;
+        s.el.style.transform = `translate3d(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px, 0) scale(${s.scale.toFixed(3)})`;
+      }
 
       if (isNear !== s.wasNear) {
         s.wasNear = isNear;
@@ -904,10 +909,8 @@ function initGlobalFloatingLogos() {
     pointerActive = true;
     mouseX = e.clientX;
     mouseY = e.clientY;
-    const cx = window.innerWidth / 2 || 1;
-    const cy = window.innerHeight / 2 || 1;
-    normX = (mouseX - cx) / cx;
-    normY = (mouseY - cy) / cy;
+    normX = (mouseX - halfW) / halfW;
+    normY = (mouseY - halfH) / halfH;
 
     if (heartMode) {
       // Allow the formed heart to follow the pointer up to HEART_FOLLOW_LEASH_PX before gently dispersing
@@ -949,15 +952,60 @@ function initGlobalFloatingLogos() {
   });
 }
 
+/* ==========================================================================
+   Instant Hover / Touch Document Prefetcher
+   ========================================================================== */
+function initInstantPrefetch() {
+  if (!document.head) return;
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  if (conn && (conn.saveData || /2g/.test(conn.effectiveType || ''))) return;
+
+  const prefetched = new Set();
+  const MAX_PREFETCH = 8;
+
+  function maybePrefetch(target) {
+    if (prefetched.size >= MAX_PREFETCH) return;
+    const link = target && target.closest ? target.closest('a[href]') : null;
+    if (!link) return;
+    if (link.hasAttribute('download') || link.target === '_blank') return;
+
+    const raw = link.getAttribute('href') || '';
+    if (!raw || raw.startsWith('#') || /^(?:mailto|tel|javascript):/i.test(raw)) return;
+    if (/\.(?:exe|dmg|deb|appimage|apk|ipa|zip|tar\.gz|rpm)(?:[?#].*)?$/i.test(raw)) return;
+
+    let url;
+    try {
+      url = new URL(link.href, window.location.href);
+    } catch (e) {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (url.pathname === window.location.pathname && url.search === window.location.search) return;
+
+    const key = url.pathname + url.search;
+    if (prefetched.has(key)) return;
+    prefetched.add(key);
+
+    const hint = document.createElement('link');
+    hint.rel = 'prefetch';
+    hint.as = 'document';
+    hint.href = url.href;
+    document.head.appendChild(hint);
+  }
+
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'touch') maybePrefetch(e.target);
+  }, { passive: true });
+  document.addEventListener('touchstart', (e) => maybePrefetch(e.target), { passive: true });
+}
+
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
     initGlobalFloatingLogos();
-    initCommunityScrollReveal();
     initSlidingPills();
   });
 } else {
   initGlobalFloatingLogos();
-  initCommunityScrollReveal();
   initSlidingPills();
 }
 

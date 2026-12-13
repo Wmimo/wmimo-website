@@ -3,26 +3,28 @@
    (Vercel / Ghostty Docs Style · 3-Column Layout · 1px Hairline Structure)
    ========================================================================== */
 
-/* Top 2px Reading Progress Bar (Docs Pages) */
+/* Top 2px GPU Reading Progress Bar (Docs Pages) */
 .docs-reading-progress {
   position: fixed;
   top: 60px;
   left: 0;
+  width: 100%;
   height: 2px;
-  width: 0%;
   background: var(--brand-primary);
   z-index: 99;
   pointer-events: none;
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
 }
 
 /* Full-Bleed Docs Header & Shell (Translucent Glass Sticky Bar Docked to Sidebar) */
 .docs-body .site-header {
   padding: 0;
   pointer-events: auto;
-  background: rgba(12, 13, 16, 0.78);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(12, 13, 16, 0.80);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -68,9 +70,9 @@
 .docs-body .site-footer {
   padding: 0;
   border-top: 1px solid var(--border-color);
-  background: rgba(12, 13, 16, 0.82);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  backdrop-filter: blur(20px) saturate(180%);
+  background: rgba(12, 13, 16, 0.84);
+  -webkit-backdrop-filter: blur(14px) saturate(165%);
+  backdrop-filter: blur(14px) saturate(165%);
 }
 
 [data-theme="light"] .docs-body .site-footer {
@@ -120,7 +122,11 @@
   font-family: var(--font-sans);
   font-size: 0.8rem;
   cursor: pointer;
-  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.docs-cmd-trigger:active {
+  transform: scale(0.97);
 }
 
 [data-theme="light"] .docs-cmd-trigger {
@@ -249,7 +255,11 @@
   font-size: 0.78rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.docs-track-btn:active {
+  transform: scale(0.97);
 }
 
 .docs-track-btn:hover {
@@ -356,11 +366,22 @@
 
 .docs-article.is-leaving {
   opacity: 0;
-  transform: translateY(-4px);
+  transform: translate3d(0, -4px, 0);
+}
+
+@keyframes wmimoDocEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
 }
 
 .docs-article.is-entering {
-  animation: wmimoFadeUp 0.44s var(--ease-smooth) both;
+  animation: wmimoDocEnter 0.28s var(--ease-smooth) both;
 }
 
 .docs-article-header {
@@ -990,12 +1011,16 @@ pre.code-content {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   text-decoration: none;
-  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .docs-pag-btn:hover {
   border-color: var(--brand-primary);
   background: var(--bg-card-elevated);
+}
+
+.docs-pag-btn:active {
+  transform: scale(0.97);
 }
 
 .docs-pag-btn .sub {
@@ -1063,12 +1088,15 @@ pre.code-content {
   left: -1px;
   top: 0;
   width: 2px;
-  height: 20px;
+  height: 1px;
   background: var(--brand-primary);
-  border-radius: 2px;
+  border-radius: 1px;
   opacity: 0;
   pointer-events: none;
-  transition: top 0.22s var(--ease-smooth), height 0.22s var(--ease-smooth), opacity 0.2s ease;
+  transform-origin: top center;
+  transform: translate3d(0, 0, 0) scaleY(18);
+  will-change: transform, opacity;
+  transition: transform 0.24s var(--ease-smooth), opacity 0.18s ease;
 }
 
 .docs-toc-list {
@@ -1439,7 +1467,20 @@ pre.code-content {
   position: fixed;
   inset: 0;
   background: rgba(8, 10, 14, 0.72);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   animation: wmimoFadeIn 0.16s ease both;
+}
+
+@keyframes wmimoDialogIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
 }
 
 .docs-search-dialog {
@@ -1454,7 +1495,7 @@ pre.code-content {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  animation: wmimoFadeUp 0.2s var(--ease-smooth) both;
+  animation: wmimoDialogIn 0.22s var(--ease-smooth) both;
 }
 
 .docs-search-input-row {

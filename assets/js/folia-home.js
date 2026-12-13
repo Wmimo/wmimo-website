@@ -48,14 +48,22 @@
     const scrollHint = document.getElementById('heroScrollHint');
     const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let vw = window.innerWidth || 1280;
+    let vh = Math.max(window.innerHeight || 800, 1);
+
+    function refreshViewport() {
+      vw = window.innerWidth || 1280;
+      vh = Math.max(window.innerHeight || 800, 1);
+    }
+
     if (scrollHint) {
       scrollHint.addEventListener('click', (e) => {
         const manifesto = document.getElementById('section-manifesto');
         if (!manifesto) return;
         e.preventDefault();
-        const isDesktopCurtain = window.innerWidth >= 960 && window.innerHeight >= 680;
+        const isDesktopCurtain = vw >= 960 && vh >= 680;
         if (isDesktopCurtain) {
-          window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+          window.scrollTo({ top: vh, behavior: 'smooth' });
         } else {
           manifesto.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
@@ -65,19 +73,50 @@
     if (!heroInner) return;
 
     let ticking = false;
+    let lastProgress = -1;
+    let lastHintHidden = false;
+    let lastHeroHidden = false;
+    let wasDesktopCurtain = null;
+
     function updateHeroDepth() {
       ticking = false;
-      const isDesktopCurtain = !prefersReducedMotion && window.innerWidth >= 960 && window.innerHeight >= 680;
+      const scrollY = window.scrollY;
+      const isDesktopCurtain = !prefersReducedMotion && vw >= 960 && vh >= 680;
+
       if (scrollHint) {
-        scrollHint.classList.toggle('is-hidden', window.scrollY > 40);
+        const hideHint = scrollY > 40;
+        if (hideHint !== lastHintHidden) {
+          lastHintHidden = hideHint;
+          scrollHint.classList.toggle('is-hidden', hideHint);
+        }
       }
+
       if (!isDesktopCurtain) {
-        heroInner.style.transform = '';
-        heroInner.style.opacity = '';
+        if (wasDesktopCurtain !== false) {
+          wasDesktopCurtain = false;
+          lastProgress = -1;
+          heroInner.style.transform = '';
+          heroInner.style.opacity = '';
+          if (lastHeroHidden) {
+            lastHeroHidden = false;
+            heroInner.style.visibility = '';
+          }
+        }
         return;
       }
-      const vh = Math.max(window.innerHeight, 1);
-      const progress = Math.min(Math.max(window.scrollY / vh, 0), 1);
+
+      wasDesktopCurtain = true;
+      const hideHero = scrollY >= vh + 40;
+      if (hideHero !== lastHeroHidden) {
+        lastHeroHidden = hideHero;
+        heroInner.style.visibility = hideHero ? 'hidden' : '';
+      }
+      if (hideHero) return;
+
+      const progress = Math.round(Math.min(Math.max(scrollY / vh, 0), 1) * 1000) / 1000;
+      if (progress === lastProgress) return;
+      lastProgress = progress;
+
       const scale = 1 - progress * 0.055;
       const translateY = -(progress * 28);
       const opacity = 1 - progress * 0.72;
@@ -85,38 +124,26 @@
       heroInner.style.opacity = opacity.toFixed(3);
     }
 
-    function onScrollOrResize() {
+    function onScroll() {
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(updateHeroDepth);
     }
 
-    window.addEventListener('scroll', onScrollOrResize, { passive: true });
-    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    function onResize() {
+      refreshViewport();
+      lastProgress = -1;
+      onScroll();
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     updateHeroDepth();
   }
 
-  /* 3. Scroll Reveal */
+  /* 3. Scroll Reveal (Curtain handles manifesto reveal directly) */
   function initHomepageScrollReveal() {
-    const targets = document.querySelectorAll('.manifesto-article');
-    if (!targets.length) return;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    targets.forEach((el, idx) => {
-      el.classList.add('motion-reveal');
-      el.style.setProperty('--motion-delay', `${Math.min((idx % 3) * 60, 120)}ms`);
-    });
-
-    const io = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: '160px 0px 160px 0px', threshold: 0 });
-
-    targets.forEach(el => io.observe(el));
+    // Curtain sheet transitions the manifesto directly without double-fade lag
   }
 
   function boot() {
