@@ -286,7 +286,7 @@
 /* ---------- 2.3 OS-First Switcher & Architecture Filter Bar ---------- */
 .dl-filter-bar-wrap {
   position: sticky;
-  top: 60px;
+  top: 74px;
   z-index: 40;
   margin: 16px 0 20px;
   padding: 10px 0;
