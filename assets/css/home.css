@@ -25,6 +25,30 @@
   position: relative;
   z-index: 2;
   background: var(--bg-app);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 52px 24px 36px;
+}
+
+[data-theme="light"] .home-body .site-footer {
+  border-top-color: rgba(15, 23, 42, 0.09);
+}
+
+.home-body .footer-shell {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.home-body .footer-card,
+[data-theme="light"] .home-body .footer-card {
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none;
+  box-shadow: none;
 }
 
 .btn-ghost-outline {
@@ -746,5 +770,8 @@
   .manifesto-footer {
     margin-top: 32px;
     padding-top: 24px;
+  }
+  .home-body .site-footer {
+    padding: 36px 20px calc(28px + env(safe-area-inset-bottom, 0px));
   }
 }
