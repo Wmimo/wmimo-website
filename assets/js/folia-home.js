@@ -5,19 +5,19 @@
 (function () {
   'use strict';
 
-  /* 1. Hero Real HD Client Screenshot Showcase */
+  /* 1. Hero Real HD Desktop + Mobile Client Screenshot Showcase */
   function initHeroShowcase() {
     const stage = document.getElementById('appShowcaseStage');
-    const imgDark = document.getElementById('shotImgDark');
-    const imgLight = document.getElementById('shotImgLight');
+    const darkImgs = document.querySelectorAll('.showcase-img-dark');
+    const lightImgs = document.querySelectorAll('.showcase-img-light');
     const modeBtns = document.querySelectorAll('#appShowcaseStage .sc-mode-btn');
-    if (!stage && !imgDark && !imgLight) return;
+    if (!stage && !darkImgs.length && !lightImgs.length) return;
 
     function setShotMode(mode) {
       const target = mode === 'light' ? 'light' : 'dark';
       if (stage) stage.setAttribute('data-active-shot', target);
-      if (imgDark) imgDark.classList.toggle('is-visible', target === 'dark');
-      if (imgLight) imgLight.classList.toggle('is-visible', target === 'light');
+      darkImgs.forEach(img => img.classList.toggle('is-visible', target === 'dark'));
+      lightImgs.forEach(img => img.classList.toggle('is-visible', target === 'light'));
       modeBtns.forEach(btn => btn.classList.toggle('is-active', btn.getAttribute('data-sc-mode') === target));
     }
 
