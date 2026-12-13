@@ -124,8 +124,13 @@
 
       // Footer
       'footer.brand_desc': '基于 Flutter 与 Mihomo 核心打造的现代化跨平台全协议网络代理客户端。',
+      'footer.product_title': '产品',
+      'footer.resources_title': '开源资源',
       'footer.nav_title': '页面导航',
       'footer.support_title': '联系与支持',
+      'footer.releases': '版本发布',
+      'footer.issues': '问题反馈',
+      'footer.source_code': 'GitHub 源码',
       'footer.privacy': '隐私政策',
       'footer.copyright': '© 2026 Wmimo Project. Open source under GPL-3.0 License.',
       'privacy.meta_scope': '适用于 Wmimo 客户端与官方网站',
@@ -1320,8 +1325,13 @@
 
       // Footer
       'footer.brand_desc': 'A modern, cross-platform, full-protocol network proxy client built with Flutter and Mihomo core.',
+      'footer.product_title': 'Product',
+      'footer.resources_title': 'Open Source',
       'footer.nav_title': 'Navigation',
       'footer.support_title': 'Contact & Support',
+      'footer.releases': 'Releases',
+      'footer.issues': 'Issue Tracker',
+      'footer.source_code': 'Source Code',
       'footer.privacy': 'Privacy Policy',
       'footer.copyright': '© 2026 Wmimo Project. Open source under GPL-3.0 License.',
       'privacy.meta_scope': 'Applies to Wmimo Client & Official Website',

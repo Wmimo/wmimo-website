@@ -64,6 +64,41 @@
   border-top: 1px solid var(--border-color);
 }
 
+/* Full-Bleed Flush Docs Footer */
+.docs-body .site-footer {
+  padding: 0;
+  border-top: 1px solid var(--border-color);
+  background: rgba(12, 13, 16, 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
+
+[data-theme="light"] .docs-body .site-footer {
+  background: rgba(255, 255, 255, 0.88);
+}
+
+.docs-body .footer-shell {
+  max-width: none;
+  padding: 0;
+}
+
+.docs-body .footer-card {
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  padding: 40px 36px 28px;
+}
+
+.docs-body .footer-grid,
+.docs-body .footer-bottom {
+  max-width: 1280px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .docs-header-left {
   display: flex;
   align-items: center;
@@ -1625,6 +1660,9 @@ pre.code-content {
   }
   .docs-header-left {
     gap: 10px;
+  }
+  .docs-body .footer-card {
+    padding: 28px 18px calc(24px + env(safe-area-inset-bottom, 0px));
   }
   .docs-layout {
     grid-template-columns: minmax(0, 1fr);
