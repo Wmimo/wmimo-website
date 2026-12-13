@@ -204,7 +204,7 @@
       return 'all';
     }
 
-    let activePlat = getDetectedPlatformKey();
+    let activePlat = 'all';
     let activeArch = 'all';
 
     function setActivePlatform(platKey) {
@@ -247,6 +247,9 @@
     platTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         setActivePlatform(tab.getAttribute('data-plat-target') || 'all');
+        if (stack.getBoundingClientRect().top < 140) {
+          stack.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 
