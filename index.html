@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css?v=2">
   <link rel="stylesheet" href="assets/css/base.css?v=3">
   <link rel="stylesheet" href="assets/css/components.css?v=6">
-  <link rel="stylesheet" href="assets/css/home.css?v=11">
+  <link rel="stylesheet" href="assets/css/home.css?v=12">
 </head>
 <body class="home-body">
 
@@ -120,60 +120,69 @@
          ===================================================================== -->
     <section class="home-hero">
       <div class="container home-hero-inner">
-        <div class="hero-center-stack">
-          <a href="https://github.com/Wmimo/Wmimo/releases/latest" target="_blank" rel="noopener" class="hero-release-pill">
-            <span class="hero-release-dot" aria-hidden="true"></span>
-            <span class="hero-release-ver" data-i18n="home.hero_pill_free">开源免费</span>
-            <span class="hero-pill-sep">·</span>
-            <span data-i18n="home.hero_pill_core">Mihomo 内核</span>
-            <span class="hero-pill-sep">·</span>
-            <span>GPL-3.0</span>
-            <span class="hero-pill-arrow" aria-hidden="true">↗</span>
-          </a>
+        <div class="home-hero-stage">
+          <div class="hero-editorial-head">
+            <div class="hero-split-grid">
+              <div class="hero-headline-col">
+                <a href="https://github.com/Wmimo/Wmimo/releases/latest" target="_blank" rel="noopener" class="hero-release-pill">
+                  <span class="hero-release-dot" aria-hidden="true"></span>
+                  <span class="hero-release-ver" data-i18n="home.hero_pill_free">开源免费</span>
+                  <span class="hero-pill-sep">·</span>
+                  <span data-i18n="home.hero_pill_core">Mihomo 内核</span>
+                  <span class="hero-pill-sep">·</span>
+                  <span>GPL-3.0</span>
+                  <span class="hero-pill-arrow" aria-hidden="true">↗</span>
+                </a>
 
-          <h1 class="home-hero-title">
-            <span data-i18n="home.hero_title_1">极速、优雅、轻量的</span>
-            <span class="hero-title-accent" data-i18n="home.hero_title_2">跨平台网络代理客户端</span>
-          </h1>
+                <h1 class="home-hero-title">
+                  <span data-i18n="home.hero_title_1">极速、优雅、轻量的</span>
+                  <span class="hero-title-accent" data-i18n="home.hero_title_2">跨平台网络代理客户端</span>
+                </h1>
+              </div>
 
-          <p class="home-hero-subtitle" data-i18n="home.hero_subtitle">
-            基于 Flutter 与 Mihomo Meta 核心打造。全协议覆盖、系统级 TUN 网卡接管，零广告干扰，让每一次连接都轻快纯粹。
-          </p>
+              <div class="hero-aside-col">
+                <p class="home-hero-subtitle" data-i18n="home.hero_subtitle">
+                  基于 Flutter 与 Mihomo Meta 核心打造。全协议覆盖、系统级 TUN 网卡接管，零广告干扰，让每一次连接都轻快纯粹。
+                </p>
 
-          <div class="home-hero-actions">
-            <a id="heroDownloadBtn" href="https://github.com/Wmimo/Wmimo/releases/download/v1.4.9.1535/Wmimo-Windows-x64-Setup-v1.4.9.1535.exe" class="btn btn-primary hero-primary-cta">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span data-i18n="home.btn_download_smart">立即下载客户端</span>
-            </a>
-            <a href="download.html" class="btn btn-secondary" data-i18n="home.btn_all_platforms">下载中心 / 全部平台</a>
-            <a href="docs/index.html" class="btn btn-ghost-outline">
-              <span data-i18n="home.btn_read_docs">技术文档</span>
-              <span aria-hidden="true">↗</span>
-            </a>
+                <div class="home-hero-actions">
+                  <a id="heroDownloadBtn" href="https://github.com/Wmimo/Wmimo/releases/download/v1.4.9.1535/Wmimo-Windows-x64-Setup-v1.4.9.1535.exe" class="btn btn-primary hero-primary-cta">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    <span data-i18n="home.btn_download_smart">立即下载客户端</span>
+                  </a>
+                  <a href="download.html" class="btn hero-secondary-pill" data-i18n="home.btn_all_platforms">下载中心 / 全部平台</a>
+                  <a href="docs/index.html" class="hero-docs-link">
+                    <span data-i18n="home.btn_read_docs">技术文档</span>
+                    <span class="hero-docs-arrow" aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-meta-strip">
+              <div id="heroDownloadNote" class="hero-os-detect-note">
+                <span data-i18n="home.os_detect_default">⚡ 自动适配当前系统 · 100% 自由开源</span>
+              </div>
+
+              <div class="hero-badges-wrap">
+                <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-light-wrap" aria-label="Review Wmimo on Product Hunt">
+                  <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=light" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 28px; width: auto;" />
+                </a>
+                <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-dark-wrap" aria-label="Review Wmimo on Product Hunt">
+                  <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=dark" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 28px; width: auto;" />
+                </a>
+                <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-light-wrap" aria-label="Listed on Sell With boost">
+                  <img src="https://sellwithboost.com/badge/listing.svg" alt="Listed on Sell With boost" style="height: 28px; width: auto;" />
+                </a>
+                <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-dark-wrap" aria-label="Listed on Sell With boost">
+                  <img src="https://sellwithboost.com/badge/listing-dark.svg" alt="Listed on Sell With boost" style="height: 28px; width: auto;" />
+                </a>
+              </div>
+            </div>
           </div>
 
-          <div id="heroDownloadNote" class="hero-os-detect-note">
-            <span data-i18n="home.os_detect_default">⚡ 自动适配当前系统 · 100% 自由开源</span>
-          </div>
-
-          <div class="hero-badges-wrap">
-            <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-light-wrap" aria-label="Review Wmimo on Product Hunt">
-              <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=light" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 34px; width: auto;" />
-            </a>
-            <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-dark-wrap" aria-label="Review Wmimo on Product Hunt">
-              <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=dark" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 34px; width: auto;" />
-            </a>
-            <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-light-wrap" aria-label="Listed on Sell With boost">
-              <img src="https://sellwithboost.com/badge/listing.svg" alt="Listed on Sell With boost" style="height: 34px; width: auto;" />
-            </a>
-            <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-dark-wrap" aria-label="Listed on Sell With boost">
-              <img src="https://sellwithboost.com/badge/listing-dark.svg" alt="Listed on Sell With boost" style="height: 34px; width: auto;" />
-            </a>
-          </div>
-        </div>
-
-        <!-- Centered Real HD Client Screenshot Showcase -->
-        <div class="hero-showcase-wrap">
+          <!-- Real HD Client Screenshot Showcase (edge-aligned with Hero head) -->
+          <div class="hero-showcase-wrap">
           <div class="hero-showcase-bar">
             <div class="hero-platform-chips" aria-label="Supported Platforms">
               <a href="download.html#platform-windows" class="hero-platform-chip">
@@ -218,6 +227,7 @@
                 <img id="shotMobileLight" class="showcase-img showcase-img-light" src="assets/images/showcase_mobile_light.jpg" alt="Wmimo Mobile Light Theme" width="453" height="1024" loading="eager" decoding="async">
               </div>
             </div>
+          </div>
           </div>
         </div>
       </div>
