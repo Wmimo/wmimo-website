@@ -790,12 +790,25 @@
     document.querySelectorAll('.docs-mobile-toc').forEach(el => el.remove());
 
     const headings = Array.from(articleEl.querySelectorAll('h2[id], h3[id]')).filter(h => h.offsetParent !== null);
+    const mobileTocToggle = document.getElementById('docsMobileTocToggle');
+    const mobileTocPanel = document.getElementById('docsMobileTocPanel');
+    const mobileTocList = document.getElementById('docsMobileTocList');
+    const mobileTocLabel = document.getElementById('docsMobileTocLabel');
+    const mobileTocCount = document.getElementById('docsMobileTocCount');
+    const mobileSubbarSep = document.getElementById('docsMobileSubbarSep');
+
+    if (mobileTocPanel) mobileTocPanel.hidden = true;
+    if (mobileTocToggle) mobileTocToggle.setAttribute('aria-expanded', 'false');
 
     if (!headings.length) {
       if (tocAside) {
         tocAside.innerHTML = '';
         tocAside.style.visibility = 'hidden';
       }
+      if (mobileTocToggle) mobileTocToggle.hidden = true;
+      if (mobileSubbarSep) mobileSubbarSep.hidden = true;
+      if (mobileTocList) mobileTocList.innerHTML = '';
+      if (mobileTocCount) mobileTocCount.textContent = '0';
       return;
     }
 
@@ -820,23 +833,11 @@
         `</div>`;
     }
 
-    const headerEl = articleEl.querySelector('.docs-article-header');
-    let mobileToc = null;
-    if (headerEl) {
-      mobileToc = document.createElement('details');
-      mobileToc.className = 'docs-mobile-toc';
-      mobileToc.innerHTML =
-        `<summary class="docs-mobile-toc-summary">` +
-          `<span class="docs-mobile-toc-title">` +
-            `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="15" y2="12"/><line x1="3" y1="18" x2="18" y2="18"/></svg>` +
-            `<span>${isEn ? 'On This Page' : '本页目录'}</span>` +
-            `<span class="docs-mobile-toc-count">${headings.length}</span>` +
-          `</span>` +
-          `<svg class="docs-mobile-toc-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>` +
-        `</summary>` +
-        `<nav class="docs-mobile-toc-nav"><ul class="docs-toc-list">${itemsHtml}</ul></nav>`;
-      headerEl.insertAdjacentElement('afterend', mobileToc);
-    }
+    if (mobileTocList) mobileTocList.innerHTML = itemsHtml;
+    if (mobileTocLabel) mobileTocLabel.textContent = isEn ? 'On This Page' : '本页目录';
+    if (mobileTocCount) mobileTocCount.textContent = String(headings.length);
+    if (mobileTocToggle) mobileTocToggle.hidden = false;
+    if (mobileSubbarSep) mobileSubbarSep.hidden = false;
 
     const allLinks = document.querySelectorAll('.docs-toc-link');
     const marker = document.getElementById('docsTocMarker');
@@ -874,8 +875,9 @@
       link.addEventListener('click', () => {
         const id = (link.getAttribute('href') || '').slice(1);
         if (id) setActiveTocId(id);
-        if (mobileToc && mobileToc.contains(link)) {
-          mobileToc.removeAttribute('open');
+        if (mobileTocPanel && mobileTocPanel.contains(link)) {
+          mobileTocPanel.hidden = true;
+          if (mobileTocToggle) mobileTocToggle.setAttribute('aria-expanded', 'false');
         }
       });
     });
@@ -974,6 +976,21 @@
     document.querySelectorAll('.docs-catalog-card[data-doc-link]').forEach(card => {
       card.classList.toggle('active', track === 'user' && card.getAttribute('data-doc-link') === id);
     });
+  }
+
+  function scrollToHashTarget() {
+    if (!window.location.hash) return false;
+    let rawId = window.location.hash.slice(1);
+    try {
+      rawId = decodeURIComponent(rawId);
+    } catch (e) {}
+    const target = document.getElementById(rawId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'auto', block: 'start' });
+      if (refreshReadingMaxScroll) refreshReadingMaxScroll();
+      return true;
+    }
+    return false;
   }
 
   function fetchDocMarkdown(track, id) {
@@ -1092,19 +1109,20 @@
     }
     const sidebarEl = document.getElementById('docsSidebar');
     const toggleBtn = document.getElementById('docsMobileNavToggle');
+    const mobileTocPanel = document.getElementById('docsMobileTocPanel');
+    const mobileTocToggle = document.getElementById('docsMobileTocToggle');
     if (sidebarEl && toggleBtn && opts.pushState) {
       sidebarEl.classList.remove('is-mobile-open');
       toggleBtn.setAttribute('aria-expanded', 'false');
     }
+    if (mobileTocPanel && mobileTocToggle && opts.pushState) {
+      mobileTocPanel.hidden = true;
+      mobileTocToggle.setAttribute('aria-expanded', 'false');
+    }
 
     if (!opts.preserveScroll) {
-      if (window.location.hash) {
-        const target = document.querySelector(window.location.hash);
-        if (target) {
-          target.scrollIntoView({ behavior: 'auto', block: 'start' });
-          if (refreshReadingMaxScroll) refreshReadingMaxScroll();
-          return;
-        }
+      if (scrollToHashTarget()) {
+        return;
       }
       window.scrollTo({ top: 0, behavior: 'auto' });
       if (refreshReadingMaxScroll) refreshReadingMaxScroll();
@@ -1267,15 +1285,64 @@
   }
 
   function initSidebarControls() {
+    const subbarEl = document.getElementById('docsMobileSubbar');
     const mobileToggle = document.getElementById('docsMobileNavToggle');
     const sidebarEl = document.getElementById('docsSidebar');
+    const tocToggle = document.getElementById('docsMobileTocToggle');
+    const tocPanel = document.getElementById('docsMobileTocPanel');
+
+    function closeMobileNav() {
+      if (sidebarEl && mobileToggle) {
+        sidebarEl.classList.remove('is-mobile-open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    function closeMobileToc() {
+      if (tocPanel && tocToggle) {
+        tocPanel.hidden = true;
+        tocToggle.setAttribute('aria-expanded', 'false');
+      }
+    }
 
     if (mobileToggle && sidebarEl) {
-      mobileToggle.addEventListener('click', () => {
+      mobileToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeMobileToc();
         const open = sidebarEl.classList.toggle('is-mobile-open');
         mobileToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
     }
+
+    if (tocToggle && tocPanel) {
+      tocToggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        closeMobileNav();
+        const nextOpen = tocPanel.hidden;
+        tocPanel.hidden = !nextOpen;
+        tocToggle.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      if (sidebarEl && sidebarEl.classList.contains('is-mobile-open')) {
+        if (!sidebarEl.contains(e.target) && !(subbarEl && subbarEl.contains(e.target))) {
+          closeMobileNav();
+        }
+      }
+      if (tocPanel && !tocPanel.hidden) {
+        if (!(subbarEl && subbarEl.contains(e.target))) {
+          closeMobileToc();
+        }
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMobileNav();
+        closeMobileToc();
+      }
+    });
 
     document.querySelectorAll('.docs-track-btn[data-docs-track]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1425,6 +1492,10 @@
 
     window.addEventListener('popstate', () => {
       const route = getRouteFromUrl();
+      if (route.track === currentTrack && route.id === currentId && document.getElementById('docsArticleBody')?.children.length) {
+        scrollToHashTarget();
+        return;
+      }
       loadEntry(route.track, route.id, { pushState: false });
     });
 
