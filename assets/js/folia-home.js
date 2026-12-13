@@ -42,9 +42,63 @@
     mo.observe(document.documentElement, { attributes: true });
   }
 
-  /* 2. Scroll Reveal */
+  /* 2. Full-Screen Sticky Hero Depth + Rising Curtain Choreography */
+  function initHeroCurtainEffect() {
+    const heroInner = document.querySelector('.home-hero-inner');
+    const scrollHint = document.getElementById('heroScrollHint');
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (scrollHint) {
+      scrollHint.addEventListener('click', (e) => {
+        const manifesto = document.getElementById('section-manifesto');
+        if (!manifesto) return;
+        e.preventDefault();
+        const isDesktopCurtain = window.innerWidth >= 960 && window.innerHeight >= 680;
+        if (isDesktopCurtain) {
+          window.scrollTo({ top: window.innerHeight, behavior: 'smooth' });
+        } else {
+          manifesto.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    }
+
+    if (!heroInner) return;
+
+    let ticking = false;
+    function updateHeroDepth() {
+      ticking = false;
+      const isDesktopCurtain = !prefersReducedMotion && window.innerWidth >= 960 && window.innerHeight >= 680;
+      if (scrollHint) {
+        scrollHint.classList.toggle('is-hidden', window.scrollY > 40);
+      }
+      if (!isDesktopCurtain) {
+        heroInner.style.transform = '';
+        heroInner.style.opacity = '';
+        return;
+      }
+      const vh = Math.max(window.innerHeight, 1);
+      const progress = Math.min(Math.max(window.scrollY / vh, 0), 1);
+      const scale = 1 - progress * 0.055;
+      const translateY = -(progress * 28);
+      const opacity = 1 - progress * 0.72;
+      heroInner.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+      heroInner.style.opacity = opacity.toFixed(3);
+    }
+
+    function onScrollOrResize() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateHeroDepth);
+    }
+
+    window.addEventListener('scroll', onScrollOrResize, { passive: true });
+    window.addEventListener('resize', onScrollOrResize, { passive: true });
+    updateHeroDepth();
+  }
+
+  /* 3. Scroll Reveal */
   function initHomepageScrollReveal() {
-    const targets = document.querySelectorAll('.highlight-card, .manifesto-article');
+    const targets = document.querySelectorAll('.manifesto-article');
     if (!targets.length) return;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
@@ -60,13 +114,14 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '80px 0px 80px 0px', threshold: 0 });
+    }, { rootMargin: '160px 0px 160px 0px', threshold: 0 });
 
     targets.forEach(el => io.observe(el));
   }
 
   function boot() {
     initHeroShowcase();
+    initHeroCurtainEffect();
     initHomepageScrollReveal();
   }
 
