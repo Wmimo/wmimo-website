@@ -73,8 +73,8 @@ body::before {
   background-size: cover, cover;
   background-position: center center, 68% center;
   background-repeat: no-repeat, no-repeat;
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 @media (max-width: 768px) {
