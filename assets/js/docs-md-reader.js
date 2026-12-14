@@ -148,7 +148,7 @@
     if (window.WmimoI18n && typeof window.WmimoI18n.getCurrentLang === 'function') {
       return window.WmimoI18n.getCurrentLang();
     }
-    return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'zh';
+    return document.documentElement.getAttribute('data-lang') === 'zh' ? 'zh' : 'en';
   }
 
   function isDarkTheme() {

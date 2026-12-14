@@ -2430,17 +2430,13 @@
    */
   function getCurrentLang() {
     try {
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      if (urlLang === 'zh' || urlLang === 'en') return urlLang;
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored === 'zh' || stored === 'en') return stored;
     } catch (e) {}
 
-    // Auto detect from browser preference
-    if (typeof navigator !== 'undefined' && navigator.language) {
-      if (navigator.language.toLowerCase().startsWith('zh')) {
-        return 'zh';
-      }
-    }
-    return 'zh'; // Default to Simplified Chinese
+    return 'en'; // Default to English
   }
 
   /**
