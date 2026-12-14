@@ -33,7 +33,14 @@
    PART 2: DOWNLOAD CENTER (download.html)
    Airy 2-Column Card Matrix · Smart OS Spotlight · Frosted Filter Dock
    ========================================================================== */
+@supports selector(:has(*)) {
+  html:has(body.dl-body) {
+    overflow-x: clip;
+  }
+}
+
 .dl-body {
+  overflow-x: clip;
   --site-bg-scrim:
     radial-gradient(920px 460px at 50% -40px, rgba(var(--brand-primary-rgb), 0.14), transparent 72%),
     linear-gradient(180deg, rgba(12, 13, 16, 0.76) 0%, rgba(12, 13, 16, 0.86) 55%, rgba(12, 13, 16, 0.91) 100%);
@@ -1492,7 +1499,12 @@
    ========================================================================== */
 @media (max-width: 980px) {
   .dl-filter-bar-wrap {
+    top: 70px;
     border-radius: 16px;
+  }
+  .dl-platforms-stack,
+  .dl-plat-section {
+    scroll-margin-top: 180px;
   }
 }
 
@@ -1544,33 +1556,76 @@
   .page-hero {
     padding: 36px 0 24px;
   }
+  .dl-page-main {
+    padding-bottom: 56px;
+  }
   .dl-hero-section {
-    padding: 34px 0 20px;
+    padding: 20px 0 14px;
   }
   .dl-hero-top {
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }
   .dl-release-Status-bar {
-    font-size: 0.71rem;
-    padding: 5px 12px;
+    max-width: 100%;
+    border-radius: 14px;
+    padding: 6px 12px;
+    margin-bottom: 12px;
+    gap: 2px 6px;
+    font-size: 0.70rem;
+    line-height: 1.45;
+  }
+  .dl-hero-title {
+    font-size: clamp(1.62rem, 6.8vw, 2.05rem);
+    line-height: 1.18;
+    margin-bottom: 10px;
+  }
+  .dl-hero-subtitle {
+    font-size: 0.875rem;
+    line-height: 1.62;
   }
   .dl-filter-bar-wrap {
-    position: static;
-    margin: 12px 0 24px;
-    padding: 10px;
-    border-radius: 14px;
+    position: sticky;
+    top: 66px;
+    z-index: 40;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    margin: 6px 0 20px;
+    padding: 7px 8px;
+    border-radius: 16px;
+    background: rgba(18, 20, 26, 0.95);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border-color: rgba(255, 255, 255, 0.10);
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.62);
+  }
+  [data-theme="light"] .dl-filter-bar-wrap {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(15, 23, 42, 0.10);
+    box-shadow: 0 8px 22px -10px rgba(15, 23, 42, 0.14);
   }
   .dl-filter-bar {
     flex-direction: column;
+    flex-wrap: nowrap;
     align-items: stretch;
-    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    gap: 6px;
   }
   .dl-plat-tabs {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow-x: auto;
+    overflow-y: hidden;
     flex-wrap: nowrap;
     scrollbar-width: none;
-    padding-bottom: 2px;
     -webkit-overflow-scrolling: touch;
+    gap: 3px;
+    padding: 1px 22px 1px 1px;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 20px), transparent 100%);
   }
   .dl-plat-tabs::-webkit-scrollbar {
     display: none;
@@ -1579,55 +1634,220 @@
     flex-shrink: 0;
     min-height: 36px;
     padding: 6px 11px;
+    font-size: 0.8rem;
   }
   .dl-arch-filter {
-    flex-wrap: wrap;
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
     justify-content: flex-start;
-    border-radius: 14px;
-    padding: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 11px;
+    padding: 3px;
     gap: 4px;
   }
+  .dl-arch-filter::-webkit-scrollbar {
+    display: none;
+  }
   .dl-arch-btn {
+    flex-shrink: 0;
     min-height: 32px;
-    padding: 5px 10px;
+    padding: 4px 11px;
+    font-size: 0.72rem;
   }
   .dl-smart-console {
-    padding: 20px;
-    border-radius: 16px;
+    padding: 18px 16px;
+    gap: 16px;
+    border-radius: 18px;
   }
   .dl-smart-left {
-    flex-direction: column;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: 46px minmax(0, 1fr);
+    column-gap: 12px;
+    row-gap: 6px;
+    align-items: start;
+  }
+  .dl-smart-info {
+    display: contents;
   }
   .dl-smart-icon-box {
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+  }
+  .dl-smart-icon-box svg {
+    width: 24px;
+    height: 24px;
+  }
+  .dl-smart-eyebrow {
+    grid-column: 2;
+    grid-row: 1;
+    gap: 6px;
+    margin-bottom: 0;
+  }
+  .dl-smart-eyebrow-badge,
+  .dl-smart-ver-pill {
+    font-size: 0.68rem;
+    padding: 2px 8px;
+  }
+  .dl-smart-title {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 1.06rem;
+    line-height: 1.3;
+    margin: 0;
+  }
+  .dl-smart-desc {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    font-size: 0.83rem;
+    line-height: 1.56;
+    margin: 6px 0 4px;
   }
   .dl-smart-sha-row {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    gap: 8px;
     width: 100%;
+    padding: 5px 6px 5px 10px;
+    border-radius: 10px;
+  }
+  .dl-sha-label {
+    flex-shrink: 0;
+    font-size: 0.69rem;
   }
   .dl-sha-code {
-    word-break: break-all;
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    word-break: normal;
+    font-size: 0.7rem;
+  }
+  .dl-sha-copy-inline {
+    flex-shrink: 0;
+    min-height: 30px;
+    padding: 4px 10px;
+    white-space: nowrap;
+    font-size: 0.7rem;
+  }
+  .dl-smart-actions {
+    gap: 8px;
   }
   .dl-smart-actions .btn {
-    min-height: 44px;
+    min-height: 46px;
+    padding: 11px 16px;
+    font-size: 0.87rem;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.3;
+  }
+  .dl-smart-browse-link {
+    min-height: 36px;
+    padding: 4px 8px;
+    margin-top: 0;
   }
   .dl-platforms-stack {
-    gap: 32px;
+    gap: 28px;
+    scroll-margin-top: 174px;
+  }
+  .dl-plat-section {
+    scroll-margin-top: 174px;
   }
   .dl-plat-header {
     flex-direction: column;
     align-items: flex-start;
+    gap: 10px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+  }
+  .dl-plat-brand {
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+  }
+  .dl-plat-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    margin-top: 2px;
+  }
+  .dl-plat-logo svg {
+    width: 19px;
+    height: 19px;
+  }
+  .dl-plat-title {
+    font-size: 1.05rem;
+  }
+  .dl-sys-req {
+    font-size: 0.67rem;
+    padding: 2px 8px;
+  }
+  .dl-plat-sub {
+    font-size: 0.81rem;
+    line-height: 1.52;
+    margin-top: 4px;
+  }
+  .dl-plat-count-badge {
+    font-size: 0.69rem;
+    padding: 3px 10px;
   }
   .dl-linux-header-right,
   .dl-linux-arch-pills {
     width: 100%;
   }
+  .dl-linux-arch-pills {
+    display: flex;
+    justify-content: stretch;
+  }
   .dl-linux-arch-btn {
     flex: 1;
-    min-height: 34px;
+    min-height: 36px;
+    padding: 6px 8px;
     text-align: center;
+    font-size: 0.72rem;
+  }
+  .dl-pkg-card {
+    padding: 16px;
+    gap: 10px;
+    border-radius: 15px;
+  }
+  .dl-pkg-top {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .dl-pkg-badges {
+    gap: 5px;
+  }
+  .dl-pkg-size {
+    font-size: 0.75rem;
+    line-height: 22px;
+  }
+  .dl-pkg-name {
+    font-size: 0.98rem;
+    line-height: 1.36;
+  }
+  .dl-pkg-desc {
+    font-size: 0.83rem;
+    line-height: 1.58;
+  }
+  .dl-pkg-btn {
+    min-height: 44px;
+    padding: 10px 16px;
+    font-size: 0.86rem;
   }
   .sponsor-addr-row {
     flex-direction: column;
@@ -1646,32 +1866,71 @@
     min-height: 40px;
     justify-content: center;
   }
+}
+
+@media (max-width: 640px) {
   .dl-quick-strip {
-    flex-direction: column;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    gap: 8px;
+    margin-top: 28px;
+    padding: 12px;
+    border-radius: 15px;
   }
   .dl-quick-divider {
     display: none;
   }
+  .dl-quick-link-item {
+    min-height: 44px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--bg-app);
+    border: 1px solid var(--border-subtle);
+    justify-content: center;
+    text-align: center;
+    font-size: 0.77rem;
+    line-height: 1.3;
+  }
+  .dl-quick-link-item svg {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+  }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .dl-pkg-meta-box {
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
+    padding: 9px 10px;
   }
   .dl-pkg-filename {
-    white-space: normal;
-    word-break: break-all;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: normal;
+    font-size: 0.71rem;
   }
   .dl-pkg-sha {
     justify-content: center;
     width: 100%;
     min-height: 36px;
+    padding: 6px 10px;
+    font-size: 0.71rem;
   }
-  .dl-pkg-btn {
-    min-height: 42px;
+}
+
+@media (max-width: 359px) {
+  .dl-quick-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (hover: none) {
+  .dl-pkg-card:hover {
+    transform: none;
   }
 }
 

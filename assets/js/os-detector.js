@@ -187,12 +187,36 @@
     const stack = document.getElementById('dlPlatformsStack');
     if (!stack) return;
 
+    const platTabsWrap = document.querySelector('.dl-plat-tabs');
     const platTabs = document.querySelectorAll('.dl-plat-tab[data-plat-target]');
     const platSections = document.querySelectorAll('.dl-plat-section[data-plat]');
     const archBtns = document.querySelectorAll('.dl-arch-btn[data-arch-filter]');
     const linuxArchBtns = document.querySelectorAll('.dl-linux-arch-btn[data-linux-arch]');
     const linuxGrid = document.getElementById('linuxPkgGrid');
     const browseAllLink = document.querySelector('.dl-smart-browse-link');
+
+    function getStickyScrollThreshold() {
+      return window.innerWidth <= 768 ? 174 : (window.innerWidth <= 980 ? 180 : 152);
+    }
+
+    /** Scroll only the horizontal tab strip to keep the selected OS tab centered. */
+    function centerActivePlatformTab(activeTab, instant) {
+      if (!activeTab || !platTabsWrap) return;
+      if (platTabsWrap.scrollWidth <= platTabsWrap.clientWidth) return;
+      const maxScroll = Math.max(0, platTabsWrap.scrollWidth - platTabsWrap.clientWidth);
+      const targetLeft = Math.min(
+        maxScroll,
+        Math.max(0, activeTab.offsetLeft - (platTabsWrap.clientWidth - activeTab.offsetWidth) / 2)
+      );
+      if (typeof platTabsWrap.scrollTo === 'function') {
+        platTabsWrap.scrollTo({
+          left: targetLeft,
+          behavior: instant ? 'auto' : 'smooth'
+        });
+      } else {
+        platTabsWrap.scrollLeft = targetLeft;
+      }
+    }
 
     function getDetectedPlatformKey() {
       const osName = (detectOS().os || '').toLowerCase();
@@ -222,9 +246,15 @@
       });
     }
 
-    function setActivePlatform(platKey) {
+    function setActivePlatform(platKey, options = {}) {
       activePlat = platKey || 'all';
-      platTabs.forEach(t => t.classList.toggle('is-active', t.getAttribute('data-plat-target') === activePlat));
+      let activeTabEl = null;
+      platTabs.forEach(t => {
+        const isActive = t.getAttribute('data-plat-target') === activePlat;
+        t.classList.toggle('is-active', isActive);
+        if (isActive) activeTabEl = t;
+      });
+      centerActivePlatformTab(activeTabEl, Boolean(options.instant));
       // Reset arch filter when switching platform so no section looks empty
       activeArch = 'all';
       archBtns.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-arch-filter') === 'all'));
@@ -262,7 +292,7 @@
     platTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         setActivePlatform(tab.getAttribute('data-plat-target') || 'all');
-        if (stack.getBoundingClientRect().top < 140) {
+        if (stack.getBoundingClientRect().top < getStickyScrollThreshold()) {
           stack.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
@@ -285,6 +315,9 @@
           lb.classList.toggle('is-active', lb.getAttribute('data-linux-arch') === (activeArch === 'universal' ? 'all' : activeArch));
         });
         applyFilters();
+        if (stack.getBoundingClientRect().top < getStickyScrollThreshold()) {
+          stack.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
       });
     });
 
@@ -314,12 +347,12 @@
     function checkUrlHash() {
       const hash = window.location.hash;
       if (hash === '#all') {
-        setActivePlatform('all');
+        setActivePlatform('all', { instant: true });
         return;
       }
       if (hash && hash.startsWith('#platform-')) {
         const platKey = hash.replace('#platform-', '');
-        setActivePlatform(platKey);
+        setActivePlatform(platKey, { instant: true });
         const targetEl = document.querySelector(hash);
         if (targetEl) {
           setTimeout(() => {
@@ -331,7 +364,7 @@
         return;
       }
       // Default: auto-select detected OS tab
-      setActivePlatform(activePlat);
+      setActivePlatform(activePlat, { instant: true });
     }
     checkUrlHash();
     window.addEventListener('hashchange', checkUrlHash);
