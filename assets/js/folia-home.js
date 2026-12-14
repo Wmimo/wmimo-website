@@ -58,14 +58,14 @@
 
     if (scrollHint) {
       scrollHint.addEventListener('click', (e) => {
-        const manifesto = document.getElementById('section-manifesto');
-        if (!manifesto) return;
+        const targetSection = document.getElementById('section-showcase') || document.getElementById('section-manifesto');
+        if (!targetSection) return;
         e.preventDefault();
         const isDesktopCurtain = vw >= 960 && vh >= 680;
         if (isDesktopCurtain) {
           window.scrollTo({ top: vh, behavior: 'smooth' });
         } else {
-          manifesto.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
       });
     }
@@ -119,7 +119,7 @@
 
       const scale = 1 - progress * 0.055;
       const translateY = -(progress * 28);
-      const opacity = 1 - progress * 0.72;
+      const opacity = Math.max(0, 1 - progress * 1.35);
       heroInner.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
       heroInner.style.opacity = opacity.toFixed(3);
     }
