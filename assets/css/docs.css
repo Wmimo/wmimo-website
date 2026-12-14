@@ -366,14 +366,14 @@ body.docs-body {
 }
 
 /* ==========================================================================
-   Center Article Content (Comfortable 720px Centered Measure)
+   Center Article Content (Adaptive Wide Measure for Technical Docs & Tables)
    ========================================================================== */
 .docs-content {
   width: 100%;
-  max-width: 800px;
+  max-width: 1120px;
   min-width: 0;
   margin: 0 auto;
-  padding: 36px 40px 80px;
+  padding: 36px clamp(28px, 3.2vw, 52px) 80px;
 }
 
 .docs-article {
@@ -645,7 +645,7 @@ body.docs-body {
 
 .obsidian-mermaid-stage svg {
   width: 100%;
-  max-width: 100%;
+  max-width: min(100%, 1080px);
   height: auto !important;
   display: block;
 }
@@ -966,7 +966,7 @@ pre.code-content {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   min-width: 480px;
 }
 
@@ -974,8 +974,10 @@ pre.code-content {
 .docs-table td,
 .table-wrapper th,
 .table-wrapper td {
-  padding: 9px 13px;
+  padding: 10px 14px;
   border-bottom: 1px solid var(--border-color);
+  line-height: 1.58;
+  vertical-align: top;
 }
 
 .docs-table th,
@@ -987,6 +989,7 @@ pre.code-content {
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .docs-table tr:hover td,
@@ -996,7 +999,14 @@ pre.code-content {
 
 .docs-table td code,
 .table-wrapper td code {
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.docs-table td a,
+.table-wrapper td a {
+  overflow-wrap: anywhere;
 }
 
 .docs-table tr:last-child td,
@@ -1329,8 +1339,8 @@ pre.code-content {
 
 .docs-catalog-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-  gap: 10px;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
 }
 
 .docs-catalog-card {
@@ -1760,6 +1770,55 @@ pre.code-content {
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Wide & Ultrawide Desktop Scaling (1600px / 2048px+)
+   ========================================================================== */
+@media (min-width: 1600px) {
+  .docs-layout {
+    grid-template-columns: 280px minmax(0, 1fr) 260px;
+  }
+  .docs-content {
+    max-width: 1280px;
+    padding: 40px 52px 84px;
+  }
+  .docs-article p,
+  .docs-article ul,
+  .docs-article ol {
+    font-size: 0.96rem;
+  }
+  .docs-body .footer-grid,
+  .docs-body .footer-bottom {
+    max-width: 1440px;
+  }
+}
+
+@media (min-width: 2048px) {
+  .docs-layout {
+    grid-template-columns: 300px minmax(0, 1fr) 280px;
+  }
+  .docs-content {
+    max-width: 1600px;
+    padding: 44px 60px 92px;
+  }
+  .docs-article-header h1 {
+    font-size: 2.35rem;
+  }
+  .docs-article p,
+  .docs-article ul,
+  .docs-article ol {
+    font-size: 1rem;
+    line-height: 1.78;
+  }
+  .docs-table,
+  .table-wrapper table {
+    font-size: 0.89rem;
+  }
+  .docs-body .footer-grid,
+  .docs-body .footer-bottom {
+    max-width: 1680px;
+  }
 }
 
 /* ==========================================================================
