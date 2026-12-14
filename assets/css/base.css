@@ -64,6 +64,12 @@ body::before {
   background-image:
     var(--site-bg-scrim),
     url('../images/site_bg.jpg');
+  background-image:
+    var(--site-bg-scrim),
+    image-set(
+      url('../images/site_bg.webp') type('image/webp'),
+      url('../images/site_bg.jpg') type('image/jpeg')
+    );
   background-size: cover, cover;
   background-position: center center, 68% center;
   background-repeat: no-repeat, no-repeat;
