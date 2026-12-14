@@ -2529,11 +2529,19 @@
       }
     });
 
-    // Update capsule language switcher (中 | EN)
+    // Update capsule language switcher (Legacy)
     const capsuleBtns = document.querySelectorAll('.lang-capsule-btn');
     capsuleBtns.forEach(btn => {
       const btnLang = btn.getAttribute('data-lang');
       btn.classList.toggle('active', btnLang === lang);
+    });
+
+    // Update minimalist dropdown language switcher
+    const dropdownItems = document.querySelectorAll('.lang-dropdown-item');
+    dropdownItems.forEach(btn => {
+      const isSelected = btn.getAttribute('data-lang') === lang;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-checked', isSelected ? 'true' : 'false');
     });
   }
 
@@ -2578,7 +2586,7 @@
       });
     });
 
-    // Capsule Language Buttons (中 | EN)
+    // Capsule Language Buttons (Legacy)
     document.querySelectorAll('.lang-capsule-btn').forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
@@ -2588,6 +2596,57 @@
         }
       });
     });
+
+    // Minimalist Dropdown Language Switcher
+    const langDropdowns = Array.from(document.querySelectorAll('.lang-dropdown'));
+    const closeAllLangDropdowns = () => {
+      langDropdowns.forEach(dd => {
+        dd.classList.remove('is-open');
+        const trigger = dd.querySelector('.lang-dropdown-trigger');
+        if (trigger) trigger.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    langDropdowns.forEach(dd => {
+      const trigger = dd.querySelector('.lang-dropdown-trigger');
+      if (trigger) {
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const willOpen = !dd.classList.contains('is-open');
+          closeAllLangDropdowns();
+          if (willOpen) {
+            dd.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      }
+
+      dd.querySelectorAll('.lang-dropdown-item').forEach(item => {
+        item.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const targetLang = item.getAttribute('data-lang');
+          closeAllLangDropdowns();
+          if (targetLang && targetLang !== getCurrentLang()) {
+            setLanguage(targetLang, true);
+          }
+        });
+      });
+    });
+
+    if (langDropdowns.length) {
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.lang-dropdown')) {
+          closeAllLangDropdowns();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllLangDropdowns();
+        }
+      });
+    }
 
     // Mobile Drawer Language Toggle Buttons
     document.querySelectorAll('.mobile-lang-btn').forEach(btn => {
