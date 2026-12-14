@@ -9,8 +9,8 @@
 
   const DEV_DOC_AUTHOR = {
     name: 'Asniya',
-    handle: 'aimy1',
-    url: 'https://github.com/aimy1',
+    handle: 'aisaniya',
+    url: 'https://github.com/aisaniya',
     avatar: '../assets/images/app_icon_128.png',
     roleZh: '核心开发者',
     roleEn: 'Core Developer'
