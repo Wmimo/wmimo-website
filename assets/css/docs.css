@@ -87,15 +87,17 @@ body.docs-body {
 
 /* Full-Bleed Flush Docs Footer */
 .docs-body .site-footer {
+  position: relative;
+  z-index: 3;
+  flex-shrink: 0;
   padding: 0;
   border-top: 1px solid var(--border-color);
-  background: rgba(12, 13, 16, 0.84);
-  -webkit-backdrop-filter: blur(14px) saturate(165%);
-  backdrop-filter: blur(14px) saturate(165%);
-}
-
-[data-theme="light"] .docs-body .site-footer {
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--bg-app);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  isolation: isolate;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
 }
 
 .docs-body .footer-shell {
@@ -194,6 +196,9 @@ body.docs-body {
   max-width: none;
   margin: 0;
   padding: 0;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
 }
 
 .docs-layout {
@@ -201,7 +206,9 @@ body.docs-body {
   grid-template-columns: 264px minmax(0, 1fr) 232px;
   gap: 0;
   padding: 0;
+  flex: 1 0 auto;
   min-height: calc(100vh - 60px);
+  min-height: calc(100svh - 60px);
 }
 
 /* ==========================================================================
@@ -211,7 +218,9 @@ body.docs-body {
   position: sticky;
   top: 60px;
   height: calc(100vh - 60px);
+  height: calc(100svh - 60px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 20px 16px 32px 22px;
   background: var(--bg-card);
   border-right: 1px solid var(--border-color);
@@ -1176,7 +1185,9 @@ pre.code-content {
   position: sticky;
   top: 60px;
   height: calc(100vh - 60px);
+  height: calc(100svh - 60px);
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 36px 20px 28px 12px;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;

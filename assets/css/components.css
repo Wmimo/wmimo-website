@@ -556,6 +556,7 @@ body.mobile-drawer-open {
    ========================================================================== */
 .site-footer {
   margin-top: auto;
+  flex-shrink: 0;
   background: transparent;
   border-top: none;
   padding: 20px 20px 36px;
