@@ -421,6 +421,106 @@ body.docs-body {
   line-height: 1.65;
 }
 
+/* Developer Docs Author Byline (Beneath H1 / Subtitle on dev-docs/*) */
+.docs-dev-author-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.docs-dev-author-link {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px 9px;
+  max-width: 100%;
+  padding: 5px 12px 5px 6px;
+  border-radius: 9999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.docs-dev-author-link:hover {
+  border-color: rgba(var(--brand-primary-rgb), 0.45);
+  background: var(--bg-card-elevated);
+}
+
+.docs-dev-author-link:active {
+  transform: scale(0.98);
+}
+
+.docs-dev-author-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(var(--brand-primary-rgb), 0.36);
+  background: var(--bg-app);
+}
+
+.docs-dev-author-name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.docs-dev-author-role {
+  font-family: var(--font-sans);
+  font-size: 0.71rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--brand-primary);
+  background: var(--badge-bg);
+  border: 1px solid rgba(var(--brand-primary-rgb), 0.24);
+  padding: 2px 8px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.docs-dev-author-sep {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1;
+}
+
+.docs-dev-author-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color var(--transition-fast);
+}
+
+.docs-dev-author-link:hover .docs-dev-author-handle {
+  color: var(--brand-primary);
+}
+
+.docs-dev-author-ext {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  transition: color var(--transition-fast), transform var(--transition-fast);
+}
+
+.docs-dev-author-link:hover .docs-dev-author-ext {
+  color: var(--brand-primary);
+  transform: translate(1px, -1px);
+}
+
 .docs-article h2 {
   font-size: clamp(1.22rem, 2.6vw, 1.42rem);
   font-weight: 700;
@@ -2010,5 +2110,9 @@ pre.code-content {
 @media (max-width: 520px) {
   .docs-catalog-grid {
     grid-template-columns: 1fr;
+  }
+  .docs-dev-author-link {
+    border-radius: 14px;
+    padding: 6px 11px 6px 7px;
   }
 }
