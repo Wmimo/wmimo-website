@@ -223,15 +223,6 @@ function initTheme() {
       showToast(newTheme === 'dark' ? darkMsg : lightMsg);
     });
   });
-
-  // Listen to OS theme changes if user has not explicitly set a preference
-  if (window.matchMedia) {
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
-      if (!localStorage.getItem('wmimo_theme')) {
-        applyTheme(e.matches ? 'dark' : 'light');
-      }
-    });
-  }
 }
 
 function toggleThemeWithTransition(newTheme, triggerBtn, event) {
