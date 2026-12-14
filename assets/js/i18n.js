@@ -9,6 +9,12 @@
   // Comprehensive Bilingual Dictionary
   const translations = {
     zh: {
+      // Page Titles
+      'page.title_home': 'Wmimo - 开源跨平台全协议网络代理客户端',
+      'page.title_download': '下载 Wmimo 客户端 - 全平台官方安装包直链 (v1.4.9.1535)',
+      'page.title_about': '关于与赞助 - Wmimo',
+      'page.title_privacy': '隐私政策 (Privacy Policy) - Wmimo',
+
       // Navigation
       'nav.home': '首页',
       'nav.download': '下载',
@@ -1217,6 +1223,12 @@
     },
 
     en: {
+      // Page Titles
+      'page.title_home': 'Wmimo - Open-Source Cross-Platform Proxy Client',
+      'page.title_download': 'Download Wmimo Client - Official Multi-Platform Releases (v1.4.9.1535)',
+      'page.title_about': 'About & Sponsor - Wmimo',
+      'page.title_privacy': 'Privacy Policy - Wmimo',
+
       // Navigation
       'nav.home': 'Home',
       'nav.download': 'Download',
