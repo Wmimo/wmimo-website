@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="assets/css/tokens.css?v=2">
   <link rel="stylesheet" href="assets/css/base.css?v=3">
   <link rel="stylesheet" href="assets/css/components.css?v=6">
-  <link rel="stylesheet" href="assets/css/home.css?v=12">
+  <link rel="stylesheet" href="assets/css/home.css?v=15">
 </head>
 <body class="home-body">
 
@@ -116,118 +116,112 @@
   <main class="home-main">
 
     <!-- =====================================================================
-         1. FULL-VIEWPORT STICKY HERO + REAL HD WMIMO CLIENT SHOWCASE
+         1. FULL-VIEWPORT STICKY HERO + LEFT COPY / RIGHT LAYERED SHOWCASE
          ===================================================================== -->
     <section class="home-hero">
       <div class="container home-hero-inner">
-        <div class="home-hero-stage">
-          <div class="hero-editorial-head">
-            <div class="hero-split-grid">
-              <div class="hero-headline-col">
-                <a href="https://github.com/Wmimo/Wmimo/releases/latest" target="_blank" rel="noopener" class="hero-release-pill">
-                  <span class="hero-release-dot" aria-hidden="true"></span>
-                  <span class="hero-release-ver" data-i18n="home.hero_pill_free">开源免费</span>
-                  <span class="hero-pill-sep">·</span>
-                  <span data-i18n="home.hero_pill_core">Mihomo 内核</span>
-                  <span class="hero-pill-sep">·</span>
-                  <span>GPL-3.0</span>
-                  <span class="hero-pill-arrow" aria-hidden="true">↗</span>
-                </a>
+        <div class="hero-split-stage">
+          <div class="hero-copy-col">
+            <a href="https://github.com/Wmimo/Wmimo/releases/latest" target="_blank" rel="noopener" class="hero-status-line">
+              <span class="hero-release-dot" aria-hidden="true"></span>
+              <span class="hero-status-strong" data-i18n="home.hero_pill_free">开源免费</span>
+              <span class="hero-pill-sep">·</span>
+              <span data-i18n="home.hero_pill_core">Mihomo 内核</span>
+              <span class="hero-pill-sep">·</span>
+              <span>GPL-3.0</span>
+              <span class="hero-pill-arrow" aria-hidden="true">↗</span>
+            </a>
 
-                <h1 class="home-hero-title">
-                  <span data-i18n="home.hero_title_1">极速、优雅、轻量的</span>
-                  <span class="hero-title-accent" data-i18n="home.hero_title_2">跨平台网络代理客户端</span>
-                </h1>
-              </div>
+            <h1 class="home-hero-title">
+              <span data-i18n="home.hero_title_1">极速、优雅、轻量的</span>
+              <span class="hero-title-accent" data-i18n="home.hero_title_2">跨平台网络代理客户端</span>
+            </h1>
 
-              <div class="hero-aside-col">
-                <p class="home-hero-subtitle" data-i18n="home.hero_subtitle">
-                  基于 Flutter 与 Mihomo Meta 核心打造。全协议覆盖、系统级 TUN 网卡接管，零广告干扰，让每一次连接都轻快纯粹。
-                </p>
+            <p class="home-hero-subtitle" data-i18n="home.hero_subtitle">
+              基于 Flutter 与 Mihomo Meta 核心打造。全协议覆盖、系统级 TUN 网卡接管，零广告干扰，让每一次连接都轻快纯粹。
+            </p>
 
-                <div class="home-hero-actions">
-                  <a id="heroDownloadBtn" href="https://github.com/Wmimo/Wmimo/releases/download/v1.4.9.1535/Wmimo-Windows-x64-Setup-v1.4.9.1535.exe" class="btn btn-primary hero-primary-cta">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span data-i18n="home.btn_download_smart">立即下载客户端</span>
-                  </a>
-                  <a href="download.html" class="btn hero-secondary-pill" data-i18n="home.btn_all_platforms">下载中心 / 全部平台</a>
-                  <a href="docs/index.html" class="hero-docs-link">
-                    <span data-i18n="home.btn_read_docs">技术文档</span>
-                    <span class="hero-docs-arrow" aria-hidden="true">↗</span>
-                  </a>
-                </div>
-              </div>
+            <div class="home-hero-actions">
+              <a id="heroDownloadBtn" href="https://github.com/Wmimo/Wmimo/releases/download/v1.4.9.1535/Wmimo-Windows-x64-Setup-v1.4.9.1535.exe" class="btn btn-primary hero-primary-cta">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="home.btn_download_smart">立即下载客户端</span>
+              </a>
+              <a href="download.html" class="btn hero-secondary-btn" data-i18n="home.btn_all_platforms">下载中心 / 全部平台</a>
+              <a href="docs/index.html" class="hero-docs-link">
+                <span data-i18n="home.btn_read_docs">技术文档</span>
+                <span class="hero-docs-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
 
-            <div class="hero-meta-strip">
-              <div id="heroDownloadNote" class="hero-os-detect-note">
-                <span data-i18n="home.os_detect_default">⚡ 自动适配当前系统 · 100% 自由开源</span>
+            <div id="heroDownloadNote" class="hero-os-detect-note">
+              <span data-i18n="home.os_detect_default">⚡ 自动适配当前系统 · 100% 自由开源</span>
+            </div>
+
+            <div class="hero-aux-block">
+              <div class="hero-platform-list" aria-label="Supported Platforms">
+                <a href="download.html#platform-windows" class="hero-platform-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-13.051-1.802"/></svg>
+                  <span>Windows</span>
+                </a>
+                <a href="download.html#platform-macos" class="hero-platform-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.37c.61-.75 1.04-1.8 0.92-2.87-.93.04-2.02.63-2.66 1.39-.56.65-.99 1.72-.88 2.76 1.02.08 2.05-.53 2.62-1.28z"/></svg>
+                  <span>macOS</span>
+                </a>
+                <a href="download.html#platform-linux" class="hero-platform-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                  <span>Linux</span>
+                </a>
+                <a href="download.html#platform-android" class="hero-platform-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1368 1.0989L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+                  <span>Android</span>
+                </a>
+                <a href="download.html#platform-ios" class="hero-platform-link">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                  <span>iOS</span>
+                </a>
               </div>
 
               <div class="hero-badges-wrap">
                 <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-light-wrap" aria-label="Review Wmimo on Product Hunt">
-                  <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=light" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 28px; width: auto;" />
+                  <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=light" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 24px; width: auto;" />
                 </a>
                 <a href="https://www.producthunt.com/products/wmimo/reviews/new?utm_source=badge-product_review&utm_medium=badge&utm_source=badge-wmimo" target="_blank" rel="noopener noreferrer" class="hero-badge-link ph-badge-dark-wrap" aria-label="Review Wmimo on Product Hunt">
-                  <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=dark" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 28px; width: auto;" />
+                  <img src="https://api.producthunt.com/widgets/embed-image/v1/product_review.svg?product_id=1350598&theme=dark" alt="Wmimo on Product Hunt" width="250" height="54" style="height: 24px; width: auto;" />
                 </a>
                 <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-light-wrap" aria-label="Listed on Sell With boost">
-                  <img src="https://sellwithboost.com/badge/listing.svg" alt="Listed on Sell With boost" style="height: 28px; width: auto;" />
+                  <img src="https://sellwithboost.com/badge/listing.svg" alt="Listed on Sell With boost" style="height: 24px; width: auto;" />
                 </a>
                 <a href="https://sellwithboost.com" target="_blank" rel="noopener noreferrer" class="hero-badge-link boost-badge-dark-wrap" aria-label="Listed on Sell With boost">
-                  <img src="https://sellwithboost.com/badge/listing-dark.svg" alt="Listed on Sell With boost" style="height: 28px; width: auto;" />
+                  <img src="https://sellwithboost.com/badge/listing-dark.svg" alt="Listed on Sell With boost" style="height: 24px; width: auto;" />
                 </a>
               </div>
             </div>
           </div>
 
-          <!-- Real HD Client Screenshot Showcase (edge-aligned with Hero head) -->
-          <div class="hero-showcase-wrap">
-          <div class="hero-showcase-bar">
-            <div class="hero-platform-chips" aria-label="Supported Platforms">
-              <a href="download.html#platform-windows" class="hero-platform-chip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-13.051-1.802"/></svg>
-                <span>Windows</span>
-              </a>
-              <a href="download.html#platform-macos" class="hero-platform-chip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 4.37c.61-.75 1.04-1.8 0.92-2.87-.93.04-2.02.63-2.66 1.39-.56.65-.99 1.72-.88 2.76 1.02.08 2.05-.53 2.62-1.28z"/></svg>
-                <span>macOS</span>
-              </a>
-              <a href="download.html#platform-linux" class="hero-platform-chip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-                <span>Linux</span>
-              </a>
-              <a href="download.html#platform-android" class="hero-platform-chip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.2439 13.8533 7.8508 12 7.8508s-3.5902.3931-5.1368 1.0989L4.8409 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
-                <span>Android</span>
-              </a>
-              <a href="download.html#platform-ios" class="hero-platform-chip">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-                <span>iOS</span>
-              </a>
-            </div>
+          <!-- Layered HD Client Visual Showcase -->
+          <div class="hero-visual-col">
+            <div class="hero-visual-canvas">
+              <div class="hero-showcase-frame showcase-desktop-frame">
+                <div class="showcase-frame-viewport">
+                  <img id="shotImgDark" class="showcase-img showcase-img-dark is-visible" src="assets/images/showcase_dark.jpg" alt="Wmimo Desktop Dark Theme" width="1024" height="511" loading="eager" decoding="async">
+                  <img id="shotImgLight" class="showcase-img showcase-img-light" src="assets/images/showcase_light.jpg" alt="Wmimo Desktop Light Theme" width="1024" height="511" loading="eager" decoding="async">
+                </div>
+              </div>
 
-            <div class="showcase-theme-switch" role="tablist" aria-label="Client Preview Theme" id="appShowcaseStage" data-active-shot="dark">
-              <button type="button" class="sc-mode-btn" data-sc-mode="light" data-i18n="home.sc_mode_light">浅色</button>
-              <button type="button" class="sc-mode-btn is-active" data-sc-mode="dark" data-i18n="home.sc_mode_dark">深色</button>
-            </div>
-          </div>
+              <div class="hero-visual-toolbar">
+                <div class="showcase-theme-switch" role="tablist" aria-label="Client Preview Theme" id="appShowcaseStage" data-active-shot="dark">
+                  <button type="button" class="sc-mode-btn" data-sc-mode="light" data-i18n="home.sc_mode_light">浅色</button>
+                  <button type="button" class="sc-mode-btn is-active" data-sc-mode="dark" data-i18n="home.sc_mode_dark">深色</button>
+                </div>
+              </div>
 
-          <div class="hero-showcase-pair">
-            <div class="hero-showcase-frame showcase-desktop-frame">
-              <div class="showcase-frame-viewport">
-                <img id="shotImgDark" class="showcase-img showcase-img-dark is-visible" src="assets/images/showcase_dark.jpg" alt="Wmimo Desktop Dark Theme" width="1024" height="511" loading="eager" decoding="async">
-                <img id="shotImgLight" class="showcase-img showcase-img-light" src="assets/images/showcase_light.jpg" alt="Wmimo Desktop Light Theme" width="1024" height="511" loading="eager" decoding="async">
+              <div class="hero-showcase-frame showcase-mobile-frame">
+                <div class="showcase-frame-viewport">
+                  <img id="shotMobileDark" class="showcase-img showcase-img-dark is-visible" src="assets/images/showcase_mobile_dark.jpg" alt="Wmimo Mobile Dark Theme" width="453" height="1024" loading="eager" decoding="async">
+                  <img id="shotMobileLight" class="showcase-img showcase-img-light" src="assets/images/showcase_mobile_light.jpg" alt="Wmimo Mobile Light Theme" width="453" height="1024" loading="eager" decoding="async">
+                </div>
               </div>
             </div>
-
-            <div class="hero-showcase-frame showcase-mobile-frame">
-              <div class="showcase-frame-viewport">
-                <img id="shotMobileDark" class="showcase-img showcase-img-dark is-visible" src="assets/images/showcase_mobile_dark.jpg" alt="Wmimo Mobile Dark Theme" width="453" height="1024" loading="eager" decoding="async">
-                <img id="shotMobileLight" class="showcase-img showcase-img-light" src="assets/images/showcase_mobile_light.jpg" alt="Wmimo Mobile Light Theme" width="453" height="1024" loading="eager" decoding="async">
-              </div>
-            </div>
-          </div>
           </div>
         </div>
       </div>
