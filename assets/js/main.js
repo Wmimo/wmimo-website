@@ -1213,3 +1213,70 @@ function initDocsTableOfContents() {
     document.querySelectorAll('[data-i18n="docs.toc_back_to_top"]').forEach(el => el.textContent = newBackTop);
   });
 }
+
+/* ==========================================================================
+   Seasonal Holiday Logo Switcher (synced with Wmimo desktop & mobile apps)
+   ========================================================================== */
+(function initHolidayLogo() {
+  function getEasterSunday(year) {
+    const a = year % 19;
+    const b = Math.floor(year / 100);
+    const c = year % 100;
+    const d = Math.floor(b / 4);
+    const e = b % 4;
+    const f = Math.floor((b + 8) / 25);
+    const g = Math.floor((b - f + 1) / 3);
+    const h = (19 * a + b - d - g + 15) % 30;
+    const i = Math.floor(c / 4);
+    const k = c % 4;
+    const l = (32 + 2 * e + 2 * i - h - k) % 7;
+    const m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const month = Math.floor((h + l - 7 * m + 114) / 31);
+    const day = ((h + l - 7 * m + 114) % 31) + 1;
+    return new Date(year, month - 1, day);
+  }
+
+  function getThanksgivingDay(year) {
+    const nov1 = new Date(year, 10, 1);
+    const offsetToThu = (4 - nov1.getDay() + 7) % 7;
+    return new Date(year, 10, 1 + offsetToThu + 21);
+  }
+
+  function getActiveHolidayId(now) {
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const m = today.getMonth() + 1;
+    const day = today.getDate();
+    const MS_PER_DAY = 86400000;
+
+    if ((m === 12 && day === 31) || (m === 1 && day <= 3)) return 'new_year';
+    if (m === 2 && day >= 13 && day <= 15) return 'valentine';
+    if (m === 3 && day >= 16 && day <= 18) return 'st_patrick';
+    if (Math.abs((today - getEasterSunday(today.getFullYear())) / MS_PER_DAY) <= 1) return 'easter';
+    if (m === 7 && day >= 3 && day <= 5) return 'independence';
+    if ((m === 10 && day >= 29) || (m === 11 && day === 1)) return 'halloween';
+    if (Math.abs((today - getThanksgivingDay(today.getFullYear())) / MS_PER_DAY) <= 1) return 'thanksgiving';
+    if (m === 12 && day >= 23 && day <= 26) return 'christmas';
+    return null;
+  }
+
+  function apply() {
+    const holidayId = getActiveHolidayId(new Date());
+    if (!holidayId) return;
+    const inSubdir = window.location.pathname.includes('/docs/');
+    const prefix = inSubdir ? '../assets/images/holidays/' : 'assets/images/holidays/';
+    const holidaySrc = prefix + holidayId + '.png';
+
+    document.querySelectorAll('.site-logo img').forEach(img => {
+      img.src = holidaySrc;
+    });
+    document.querySelectorAll('link[rel="icon"], link[rel="shortcut icon"]').forEach(link => {
+      link.href = holidaySrc;
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', apply);
+  } else {
+    apply();
+  }
+})();
