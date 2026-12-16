@@ -11,7 +11,7 @@
     zh: {
       // Page Titles
       'page.title_home': 'Wmimo - 开源跨平台全协议网络代理客户端',
-      'page.title_download': '下载 Wmimo 客户端 - 全平台官方安装包直链 (v1.4.9.1535)',
+      'page.title_download': '下载 Wmimo 客户端 - 全平台官方安装包直链 (v1.4.10.1536)',
       'page.title_about': '关于与赞助 - Wmimo',
       'page.title_privacy': '隐私政策 (Privacy Policy) - Wmimo',
 
@@ -63,7 +63,7 @@
       'showcase.feat4': '轻量化设计，18px 更舒适',
 
       // Legacy Hero Section (Keep for fallback)
-      'hero.tag': '🚀 Wmimo v1.4.9.1535 正式发布',
+      'hero.tag': '🚀 Wmimo v1.4.10.1536 正式发布',
       'hero.title_pre': '极速、优雅、强大的',
       'hero.title_grad': '跨平台网络代理客户端',
       'hero.subtitle': '基于 Flutter 与 Mihomo 核心打造。提供全协议网络支持、TUN 虚拟网卡系统级接管、全功能系统托盘与 18px 微卡片设计美学。',
@@ -171,7 +171,7 @@
       // Download Page
       'dl.hero_title': '下载 Wmimo 客户端',
       'dl.hero_subtitle': '为 Windows、macOS、Linux、Android 与 iOS 平台量身打造的官方正式发行版本。轻巧稳定，原生适配。',
-      'dl.badge_latest': '最新正式版 v1.4.9.1535',
+      'dl.badge_latest': '最新正式版 v1.4.10.1536',
       'dl.smart_rec_title': '推荐下载：Wmimo for {os}',
       'dl.smart_rec_meta': '{pkg} · 架构: x64/arm64 · 官方构建产物',
       'dl.smart_rec_btn': '直接下载 {ext}',
@@ -257,10 +257,10 @@
       'dl.pkg_ios_ipa_title': 'iOS / iPadOS Universal 通用安装包 (.ipa)',
       'dl.pkg_ios_ipa_desc': '完美适配 TrollStore（巨魔商店永久免签）、AltStore、SideStore 与爱思助手 / Sideloadly 个人证书自签安装。',
       'dl.notes_title': '✨ 本次版本更新重点',
-      'dl.notes_1': '<strong>移动端控制中心静默启动与锁屏保护</strong>：Android 快捷设置磁贴支持不拉起主界面直接后台启动内核并展示“连接中”状态；Android 与 iOS 锁屏状态下操作开关均需先解锁验证。',
-      'dl.notes_2': '<strong>桌面小组件就地控制不跳主界面</strong>：移除 Android 与 iOS 三款小组件误触跳转主界面的行为，扩大按钮热区并改为原地刷新与 AppIntent 后台控制。',
-      'dl.notes_3': '<strong>实时指标同步与冷启动跳转缓存</strong>：修复进程重启或离线后小组件状态残留，支持手动刷新实时速率、出站模式与当前节点延迟，深链冷启动跳转标签页更稳定。',
-      'dl.notes_4': '<strong>macOS 与 Linux 原生开机自启动</strong>：新增桌面端开机自启动管理器，原生支持 macOS LaunchAgent 与 Linux XDG Autostart，彻底修复开机自启动不生效问题。',
+      'dl.notes_1': '<strong>Android 原生直连 TUN 核心升级</strong>：全面切换为进程内嵌原生 Mihomo 核心直接接管 VpnService TUN 文件描述符（gVisor 用户态协议栈 + VpnService.protect() 套接字防回环），开箱即用解决 Telegram (MTProto)、游戏及各类无视系统代理应用的连接问题。',
+      'dl.notes_2': '<strong>核心 YAML 解析与 JS 覆写修复</strong>：修复 client-fingerprint 注入误判嵌套代理字段导致启动 YAML 解析失败的问题，并严格转义含冒号、通配符与 IPv6 字面量的覆写键名。',
+      'dl.notes_3': '<strong>全新渐变品牌图标全平台重构</strong>：从无缝渐变母版重绘 Android（含自适应图标与 TV Banner）、iOS、macOS、Windows、Linux 及系统托盘全套高清图标。',
+      'dl.notes_4': '<strong>官方 pub.dev 依赖与 Windows 关机清理</strong>：将 flutter_inappwebview 与 window_manager 切换回官方 pub.dev 发行版，并将 Windows 关机清理 (WM_QUERYENDSESSION) 原生集成至 flutter_window.cpp。',
       'dl.cmd_guide_title': '🛠️ 安装与权限快速命令',
       'dl.cmd_mac_label': 'macOS 首次运行如遇 Gatekeeper 拦截（移除隔离属性）：',
       'dl.cmd_linux_label': 'Linux 赋予 AppImage 执行权限并直接启动：',
@@ -1225,7 +1225,7 @@
     en: {
       // Page Titles
       'page.title_home': 'Wmimo - Open-Source Cross-Platform Proxy Client',
-      'page.title_download': 'Download Wmimo Client - Official Multi-Platform Releases (v1.4.9.1535)',
+      'page.title_download': 'Download Wmimo Client - Official Multi-Platform Releases (v1.4.10.1536)',
       'page.title_about': 'About & Sponsor - Wmimo',
       'page.title_privacy': 'Privacy Policy - Wmimo',
 
@@ -1279,7 +1279,7 @@
       'showcase.feat4': 'Lightweight Design, 18px Comfort',
 
       // Legacy Hero Section (Keep for fallback)
-      'hero.tag': '🚀 Wmimo v1.4.9.1535 Released',
+      'hero.tag': '🚀 Wmimo v1.4.10.1536 Released',
       'hero.title_pre': 'Fast, Elegant, Powerful',
       'hero.title_grad': 'Cross-Platform Proxy Client',
       'hero.subtitle': 'Crafted with Flutter & Mihomo Core. Features full-protocol networking, system-level TUN virtual NIC take-over, full-featured system tray, and clean 18px micro-card aesthetics.',
@@ -1385,7 +1385,7 @@
       // Download Page
       'dl.hero_title': 'Download Wmimo Client',
       'dl.hero_subtitle': 'Official production release binaries tailored for Windows, macOS, Linux, Android, and iOS. Lightweight, secure, and native.',
-      'dl.badge_latest': 'Latest Stable Release v1.4.9.1535',
+      'dl.badge_latest': 'Latest Stable Release v1.4.10.1536',
       'dl.smart_rec_title': 'Recommended Download: Wmimo for {os}',
       'dl.smart_rec_meta': '{pkg} · Architecture: x64/arm64 · Official Release',
       'dl.smart_rec_btn': 'Download {ext}',
@@ -1471,10 +1471,10 @@
       'dl.pkg_ios_ipa_title': 'iOS / iPadOS Universal Package (.ipa)',
       'dl.pkg_ios_ipa_desc': 'Works with TrollStore (permanent signing), AltStore, SideStore and Sideloadly personal-certificate sideloading.',
       'dl.notes_title': '✨ What\'s New in This Release',
-      'dl.notes_1': '<strong>Mobile Control Center Silent Launch &amp; Lock Protection</strong>: Android Quick Settings Tile now starts the Mihomo core silently in the background with localized connecting states, and both Android and iOS require unlock before toggling on lock screen.',
-      'dl.notes_2': '<strong>In-Place Widget Controls</strong>: Removed unintended app launches from Android and iOS widgets, expanded button touch targets, and switched iOS widgets to non-opening AppIntents.',
-      'dl.notes_3': '<strong>Live Widget Sync &amp; Cold-Start Tab Queue</strong>: Fixed stale connected states after disconnects or restarts, added live traffic/node/latency refresh, and queued deep-link tab jumps on cold start.',
-      'dl.notes_4': '<strong>macOS &amp; Linux Native Auto-Start</strong>: Added desktop autostart management natively supporting macOS LaunchAgent and Linux XDG Autostart.',
+      'dl.notes_1': '<strong>Android Native Direct TUN Core</strong>: Upgraded Android to an in-process native Mihomo core directly attached to the VpnService TUN fd (gVisor stack + VpnService.protect()), fixing Telegram (MTProto), games, and non-HTTP apps out of the box.',
+      'dl.notes_2': '<strong>YAML Parse &amp; JS Override Safety Fixes</strong>: Fixed client-fingerprint injection misclassifying nested proxy lists and added strict quoting for keys containing colons, wildcards, or IPv6 literals.',
+      'dl.notes_3': '<strong>Refreshed Brand Icons Across All Platforms</strong>: Rebuilt app and system tray icons for Android (including Adaptive Icons &amp; TV Banner), iOS, macOS, Windows, and Linux.',
+      'dl.notes_4': '<strong>Official pub.dev Dependencies &amp; Windows Shutdown Cleanup</strong>: Switched flutter_inappwebview and window_manager back to official pub.dev releases and moved WM_QUERYENDSESSION cleanup into flutter_window.cpp.',
       'dl.cmd_guide_title': '🛠️ Install & Permission Commands',
       'dl.cmd_mac_label': 'If macOS Gatekeeper blocks first launch (remove quarantine flag):',
       'dl.cmd_linux_label': 'Make the AppImage executable and launch it:',
@@ -2276,7 +2276,7 @@
       'home.f4_title': '100% Open Source · Zero Bloat',
       'home.f4_desc': 'GPL-3.0 licensed with zero ads, zero tracking telemetry, and complete transparency for a pure experience.',
       'home.plat_all_link': 'Visit Download Center for all packages and SHA-256 checksums →',
-      'home.hero_badge': 'v1.4.9.1535 Released · Lightweight & Open Source',
+      'home.hero_badge': 'v1.4.10.1536 Released · Lightweight & Open Source',
       'home.hero_pill_free': 'Open Source',
       'home.hero_pill_core': 'Mihomo Core',
       'home.scroll_mission': 'Scroll · Our Mission',
