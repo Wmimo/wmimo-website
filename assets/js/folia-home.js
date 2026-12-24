@@ -5,29 +5,66 @@
 (function () {
   'use strict';
 
-  /* 1. Hero Real HD Desktop + Mobile Client Screenshot Showcase */
+  /* 1. Hero Real HD Multi-Theme & Accent Color Client Showcase */
   function initHeroShowcase() {
+    const sheet = document.getElementById('section-showcase');
     const stage = document.getElementById('appShowcaseStage');
-    const darkImgs = document.querySelectorAll('.showcase-img-dark');
-    const lightImgs = document.querySelectorAll('.showcase-img-light');
+    const shots = document.querySelectorAll('.showcase-shot[data-shot-id]');
     const modeBtns = document.querySelectorAll('#appShowcaseStage .sc-mode-btn');
-    if (!stage && !darkImgs.length && !lightImgs.length) return;
+    const swatchBtns = document.querySelectorAll('#showcasePaletteBar .sc-swatch-btn');
+    if (!shots.length) return;
 
-    function setShotMode(mode) {
-      const target = mode === 'light' ? 'light' : 'dark';
-      if (stage) stage.setAttribute('data-active-shot', target);
-      darkImgs.forEach(img => img.classList.toggle('is-visible', target === 'dark'));
-      lightImgs.forEach(img => img.classList.toggle('is-visible', target === 'light'));
-      modeBtns.forEach(btn => btn.classList.toggle('is-active', btn.getAttribute('data-sc-mode') === target));
+    const lastShotByMode = {
+      dark: 'dark-blue',
+      light: 'light-cyan'
+    };
+
+    function activateShot(shotId) {
+      const targetSwatch = Array.from(swatchBtns).find(b => b.getAttribute('data-shot-id') === shotId) || swatchBtns[0];
+      if (!targetSwatch) return;
+      const mode = targetSwatch.getAttribute('data-shot-mode') === 'light' ? 'light' : 'dark';
+      const accentRgb = targetSwatch.getAttribute('data-accent-rgb');
+      lastShotByMode[mode] = shotId;
+
+      if (stage) stage.setAttribute('data-active-shot', shotId);
+      if (sheet && accentRgb) {
+        sheet.style.setProperty('--showcase-accent-rgb', accentRgb);
+      }
+
+      shots.forEach(img => {
+        img.classList.toggle('is-visible', img.getAttribute('data-shot-id') === shotId);
+      });
+
+      swatchBtns.forEach(btn => {
+        const active = btn.getAttribute('data-shot-id') === shotId;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-checked', active ? 'true' : 'false');
+      });
+
+      modeBtns.forEach(btn => {
+        btn.classList.toggle('is-active', btn.getAttribute('data-sc-mode') === mode);
+      });
+
+      window.dispatchEvent(new Event('resize'));
     }
 
+    swatchBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activateShot(btn.getAttribute('data-shot-id'));
+      });
+    });
+
     modeBtns.forEach(btn => {
-      btn.addEventListener('click', () => setShotMode(btn.getAttribute('data-sc-mode')));
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-sc-mode') === 'light' ? 'light' : 'dark';
+        activateShot(lastShotByMode[mode]);
+      });
     });
 
     function syncTheme() {
       const t = document.documentElement.getAttribute('data-theme');
-      setShotMode(t === 'light' ? 'light' : 'dark');
+      const mode = t === 'light' ? 'light' : 'dark';
+      activateShot(lastShotByMode[mode]);
     }
     syncTheme();
 

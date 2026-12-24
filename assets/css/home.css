@@ -544,7 +544,7 @@
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(760px 260px at 50% 0%, rgba(var(--brand-primary-rgb), 0.085), transparent 72%),
+    radial-gradient(760px 280px at 50% 0%, rgba(var(--showcase-accent-rgb, var(--brand-primary-rgb)), 0.11), transparent 72%),
     var(--bg-app);
   isolation: isolate;
   transform: translate3d(0, 0, 0);
@@ -553,7 +553,7 @@
 
 [data-theme="light"] .home-showcase-sheet {
   background:
-    radial-gradient(760px 260px at 50% 0%, rgba(var(--brand-primary-rgb), 0.06), transparent 72%),
+    radial-gradient(760px 280px at 50% 0%, rgba(var(--showcase-accent-rgb, var(--brand-primary-rgb)), 0.08), transparent 72%),
     var(--bg-app);
 }
 
@@ -563,12 +563,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: clamp(56px, 6.8vh, 76px) 0 clamp(54px, 6.8vh, 68px);
+  padding: clamp(50px, 6vh, 68px) 0 clamp(48px, 6vh, 62px);
 }
 
 .showcase-section-inner {
   width: 100%;
-  max-width: min(1080px, max(680px, calc((100svh - 260px) * 2.446 + 56px)));
+  max-width: min(860px, max(520px, calc((100svh - 260px) * 1.237 + 16px)));
   margin: 0 auto;
 }
 
@@ -577,8 +577,8 @@
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
-  gap: 16px;
-  margin-bottom: clamp(22px, 3vh, 32px);
+  gap: 14px 18px;
+  margin-bottom: clamp(16px, 2.4vh, 26px);
 }
 
 .showcase-eyebrow {
@@ -594,7 +594,7 @@
 
 .showcase-section-title {
   margin: 0;
-  font-size: clamp(1.55rem, 2.7vw, 2.15rem);
+  font-size: clamp(1.38rem, 2.15vw, 1.82rem);
   font-weight: 700;
   line-height: 1.24;
   letter-spacing: -0.02em;
@@ -646,11 +646,64 @@
   background: transparent;
 }
 
-.showcase-stage-pair {
-  display: grid;
-  grid-template-columns: calc((100% - 56px) * 0.819162 + 20px) calc((100% - 56px) * 0.180838 + 20px);
-  gap: 16px;
-  align-items: start;
+.showcase-controls {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.showcase-palette-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+}
+
+.showcase-palette-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--border-color);
+  margin: 0 2px;
+}
+
+.sc-swatch-btn {
+  appearance: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background: var(--swatch, var(--brand-primary));
+  cursor: pointer;
+  transition: transform 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth);
+}
+
+.sc-swatch-btn:hover {
+  transform: scale(1.16);
+}
+
+.sc-swatch-btn:active {
+  transform: scale(0.95);
+}
+
+.sc-swatch-btn.is-active {
+  transform: scale(1.14);
+  border-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 2px rgba(var(--showcase-accent-rgb, var(--brand-primary-rgb)), 0.42);
+}
+
+[data-theme="light"] .sc-swatch-btn.is-active {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 2px rgba(var(--showcase-accent-rgb, var(--brand-primary-rgb)), 0.52);
+}
+
+.showcase-stage-single {
+  width: 100%;
 }
 
 .hero-showcase-frame {
@@ -669,8 +722,7 @@
   box-shadow: 0 22px 54px -18px rgba(15, 23, 42, 0.14);
 }
 
-.showcase-desktop-frame,
-.showcase-mobile-frame {
+.showcase-desktop-frame {
   position: relative;
   width: 100%;
   border-radius: 16px;
@@ -679,6 +731,7 @@
 .showcase-frame-viewport {
   position: relative;
   width: 100%;
+  aspect-ratio: 1090 / 881;
   border-radius: 11px;
   overflow: hidden;
   line-height: 0;
@@ -686,39 +739,24 @@
   background: var(--bg-card);
 }
 
-.showcase-img {
-  display: block;
-  width: 100%;
-  height: auto;
-  backface-visibility: hidden;
-  transition: opacity 0.36s var(--ease-smooth), transform 0.42s var(--ease-smooth);
-}
-
-.showcase-img-light {
+.showcase-shot {
   position: absolute;
   inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   opacity: 0;
   transform: scale(1.008);
   pointer-events: none;
+  backface-visibility: hidden;
+  transition: opacity 0.34s var(--ease-smooth), transform 0.4s var(--ease-smooth);
 }
 
-.showcase-img-light.is-visible {
+.showcase-shot.is-visible {
   opacity: 1;
   transform: scale(1);
   pointer-events: auto;
-}
-
-.showcase-img-dark {
-  opacity: 0;
-  transform: scale(1.008);
-}
-
-.showcase-img-dark.is-visible {
-  opacity: 1;
-  transform: scale(1);
 }
 
 /* Screen 3: Standalone Rising Manifesto Sheet */
@@ -1024,12 +1062,9 @@
 }
 
 @media (max-width: 760px) {
-  .showcase-stage-pair {
-    grid-template-columns: 1fr;
-  }
-  .showcase-mobile-frame {
-    max-width: 240px;
-    margin: 0 auto;
+  .showcase-controls {
+    width: 100%;
+    justify-content: space-between;
   }
 }
 
