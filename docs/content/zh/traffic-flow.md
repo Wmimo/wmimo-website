@@ -1,8 +1,6 @@
 # Android 流量走向完全图解（规则 / 全局 / 直连 × 分应用 × TUN）
 
-在 Android 端同时调节 **出站模式**、**分应用代理** 与 **TUN 开关** 时，App 的实际流量到底走哪条路？本文基于 Wmimo 实际源代码（`WmimoVpnService.kt` + `hev-socks5-tunnel` + Mihomo 内核），用 **一张架构图 + 一张完整对照表** 一次讲清。
-
-![Wmimo Android 两层流量走向架构图](../assets/images/docs/android-traffic-flow.png)
+在 Android 端同时调节 **出站模式**、**分应用代理** 与 **TUN 开关** 时，App 的实际流量到底走哪条路？本文基于 Wmimo 实际源代码（`WmimoVpnService.kt` + `hev-socks5-tunnel` + Mihomo 内核），结合 **9 组实机截图** 逐一拆解。
 
 ---
 
@@ -29,25 +27,34 @@ flowchart LR
 
 ---
 
-## 2. 全部组合流量对照表
+## 2. 全部 9 种实机组合对照
 
-| 出站模式 | 分应用代理 | TUN 开关 | 被勾选的 App 流量 | 未勾选 / 其他 App 流量 |
-| :--- | :--- | :--- | :--- | :--- |
-| 规则 | 禁用 | 启用 | —（全机进内核） | 按规则分流（国内直连 / 国外走策略组） |
-| 全局 | 禁用 | 启用 | —（全机进内核） | 全部走 `GLOBAL` 节点 |
-| 直连 | 禁用 | 启用 | —（全机进内核） | 全部 `DIRECT` 直出 |
-| 规则 | 绕过所选 | 启用 | 走物理网络（完全绕过） | 按规则分流（国内直连 / 国外走策略组） |
-| 全局 | 绕过所选 | 启用 | 走物理网络（完全绕过） | 全部走 `GLOBAL` 节点 |
-| 直连 | 绕过所选 | 启用 | 走物理网络（完全绕过） | 全部 `DIRECT` 直出 |
-| 规则 | 绕过所选 | **禁用** | 走物理网络（完全绕过） | **仍按规则分流**（见下方说明） |
-| 全局 | 绕过所选 | **禁用** | 走物理网络（完全绕过） | **仍全部走 `GLOBAL` 节点**（见下方说明） |
-| 直连 | 绕过所选 | **禁用** | 走物理网络（完全绕过） | **仍全部 `DIRECT` 直出**（见下方说明） |
+### A. 分应用代理：禁用 · TUN：启用（全机进内核）
+
+| 规则 (Rule) | 全局 (Global) | 直连 (Direct) |
+| :---: | :---: | :---: |
+| ![规则 · 分应用禁用 · TUN启用](../assets/images/docs/traffic-flow/01-rule-perapp-off-tun-on.jpg) | ![全局 · 分应用禁用 · TUN启用](../assets/images/docs/traffic-flow/02-global-perapp-off-tun-on.jpg) | ![直连 · 分应用禁用 · TUN启用](../assets/images/docs/traffic-flow/03-direct-perapp-off-tun-on.jpg) |
+| 全机流量按规则分流（国内直连 / 国外走香港） | 全机流量强制走 `GLOBAL` 节点（新加坡） | 全机流量 `DIRECT` 直出 |
+
+### B. 分应用代理：绕过所选 · TUN：启用
+
+| 规则 (Rule) | 全局 (Global) | 直连 (Direct) |
+| :---: | :---: | :---: |
+| ![规则 · 绕过所选 · TUN启用](../assets/images/docs/traffic-flow/04-rule-bypass-tun-on.jpg) | ![全局 · 绕过所选 · TUN启用](../assets/images/docs/traffic-flow/05-global-bypass-tun-on.jpg) | ![直连 · 绕过所选 · TUN启用](../assets/images/docs/traffic-flow/06-direct-bypass-tun-on.jpg) |
+| 勾选 App 彻底绕过；其余按规则分流 | 勾选 App 彻底绕过；其余全部走新加坡 | 勾选 App 彻底绕过；其余全部 `DIRECT` |
+
+### C. 分应用代理：绕过所选 · TUN：禁用
+
+| 规则 (Rule) | 全局 (Global) | 直连 (Direct) |
+| :---: | :---: | :---: |
+| ![规则 · 绕过所选 · TUN禁用](../assets/images/docs/traffic-flow/07-rule-bypass-tun-off.jpg) | ![全局 · 绕过所选 · TUN禁用](../assets/images/docs/traffic-flow/08-global-bypass-tun-off.jpg) | ![直连 · 绕过所选 · TUN禁用](../assets/images/docs/traffic-flow/09-direct-bypass-tun-off.jpg) |
+| 勾选 App 彻底绕过；其余**仍按规则分流** | 勾选 App 彻底绕过；其余**仍全部走新加坡** | 勾选 App 彻底绕过；其余**仍全部 `DIRECT`** |
 
 ---
 
 ## 3. 两个最容易误解的现象
 
-### 为什么关了 `TUN` 开关，顶部还有 `VPN` 图标、流量依然走内核？
+### 为什么关了 `TUN` 开关（组 C），顶部还有 `VPN` 图标、流量依然走内核？
 
 在 Android 上，只要处于「已连接」状态，Wmimo 始终通过系统原生 **`VpnService`（`hev-socks5-tunnel`）** 接管设备流量并转发到 Mihomo 的 `mixed-port`（`7890`）。
 
@@ -57,7 +64,7 @@ flowchart LR
 
 ### 为什么刚切换模式后，「IP 信息」卡片还是显示旧的出口 IP？
 
-「IP 信息」卡片带有自动刷新倒计时（如 `240s`），刚切换模式或节点时显示的是上一次缓存的出口 IP。点击卡片右上角的 **刷新按钮** 即可立即获取最新出口 IP。
+「IP 信息」卡片带有自动刷新倒计时（如截图中 `224s`–`240s`），刚切换模式或节点时显示的是上一次缓存的出口 IP。点击卡片右上角的 **刷新按钮** 即可立即获取最新出口 IP。
 
 ---
 

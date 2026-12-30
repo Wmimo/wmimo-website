@@ -1,8 +1,6 @@
 # Android Traffic Flow Guide (Rule / Global / Direct × Per-App × TUN)
 
-How does traffic actually move on Android when you combine **Outbound Mode**, **Per-App Proxy**, and the **TUN switch**? This guide breaks it down straight from Wmimo's actual source code (`WmimoVpnService.kt` + `hev-socks5-tunnel` + Mihomo core) with a **diagram + full scenario matrix**.
-
-![Wmimo Android Two-Layer Traffic Flow Diagram](../assets/images/docs/android-traffic-flow.png)
+How does traffic actually move on Android when you combine **Outbound Mode**, **Per-App Proxy**, and the **TUN switch**? This guide breaks it down straight from Wmimo's actual source code (`WmimoVpnService.kt` + `hev-socks5-tunnel` + Mihomo core) using **9 real device screenshots**.
 
 ---
 
@@ -29,25 +27,34 @@ flowchart LR
 
 ---
 
-## 2. Full Scenario Matrix
+## 2. All 9 Real-Device Combinations
 
-| Outbound Mode | Per-App Proxy | TUN Switch | Selected Apps | Unselected / Other Apps |
-| :--- | :--- | :--- | :--- | :--- |
-| Rule | Disabled | Enabled | — (all captured) | Split by rules (domestic direct / foreign proxy) |
-| Global | Disabled | Enabled | — (all captured) | All via `GLOBAL` node |
-| Direct | Disabled | Enabled | — (all captured) | All `DIRECT` |
-| Rule | Bypass Selected | Enabled | Physical network (bypassed) | Split by rules (domestic direct / foreign proxy) |
-| Global | Bypass Selected | Enabled | Physical network (bypassed) | All via `GLOBAL` node |
-| Direct | Bypass Selected | Enabled | Physical network (bypassed) | All `DIRECT` |
-| Rule | Bypass Selected | **Disabled** | Physical network (bypassed) | **Still split by rules** (see note below) |
-| Global | Bypass Selected | **Disabled** | Physical network (bypassed) | **Still all via `GLOBAL` node** (see note below) |
-| Direct | Bypass Selected | **Disabled** | Physical network (bypassed) | **Still all `DIRECT`** (see note below) |
+### A. Per-App Proxy: Disabled · TUN: Enabled (All Apps Captured)
+
+| Rule | Global | Direct |
+| :---: | :---: | :---: |
+| ![Rule · Per-App Off · TUN On](../assets/images/docs/traffic-flow/01-rule-perapp-off-tun-on.jpg) | ![Global · Per-App Off · TUN On](../assets/images/docs/traffic-flow/02-global-perapp-off-tun-on.jpg) | ![Direct · Per-App Off · TUN On](../assets/images/docs/traffic-flow/03-direct-perapp-off-tun-on.jpg) |
+| All apps split by rules (domestic direct / foreign HK) | All apps forced via `GLOBAL` (Singapore) | All apps sent `DIRECT` |
+
+### B. Per-App Proxy: Bypass Selected · TUN: Enabled
+
+| Rule | Global | Direct |
+| :---: | :---: | :---: |
+| ![Rule · Bypass · TUN On](../assets/images/docs/traffic-flow/04-rule-bypass-tun-on.jpg) | ![Global · Bypass · TUN On](../assets/images/docs/traffic-flow/05-global-bypass-tun-on.jpg) | ![Direct · Bypass · TUN On](../assets/images/docs/traffic-flow/06-direct-bypass-tun-on.jpg) |
+| Selected apps bypassed; others split by rules | Selected apps bypassed; others via Singapore | Selected apps bypassed; others `DIRECT` |
+
+### C. Per-App Proxy: Bypass Selected · TUN: Disabled
+
+| Rule | Global | Direct |
+| :---: | :---: | :---: |
+| ![Rule · Bypass · TUN Off](../assets/images/docs/traffic-flow/07-rule-bypass-tun-off.jpg) | ![Global · Bypass · TUN Off](../assets/images/docs/traffic-flow/08-global-bypass-tun-off.jpg) | ![Direct · Bypass · TUN Off](../assets/images/docs/traffic-flow/09-direct-bypass-tun-off.jpg) |
+| Selected apps bypassed; others **still split by rules** | Selected apps bypassed; others **still via Singapore** | Selected apps bypassed; others **still `DIRECT`** |
 
 ---
 
 ## 3. Two Common Misconceptions
 
-### Why is the `VPN` icon still shown when `TUN` is disabled?
+### Why is the `VPN` icon still shown when `TUN` is disabled (Group C)?
 
 While connected on Android, Wmimo always uses the native **`VpnService` (`hev-socks5-tunnel`)** to capture traffic and forward it to Mihomo's `mixed-port` (`7890`).
 
@@ -57,7 +64,7 @@ Toggling the **`TUN` switch** on Android only sets `tun.enable` in Mihomo's YAML
 
 ### Why does the IP Info card still show the previous exit IP after switching?
 
-The **IP Info** card caches its last lookup with an auto-refresh countdown (e.g. `240s`). Tap the **refresh button** in the card's top-right corner to check the new exit IP immediately.
+The **IP Info** card caches its last lookup with an auto-refresh countdown (`224s`–`240s` in the screenshots). Tap the **refresh button** in the card's top-right corner to check the new exit IP immediately.
 
 ---
 
