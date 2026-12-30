@@ -41,84 +41,84 @@
       titleZh: '开发总览',
       titleEn: 'Overview',
       items: [
-        { path: 'README.md',      title: '开发文档中心 (dev-docs/)' },
-        { path: 'DEVELOPMENT.md', title: '全栈开发文档总导航' }
+        { path: 'README.md',      title: '开发文档中心 (dev-docs/)', titleEn: 'Dev Docs Hub (dev-docs/)' },
+        { path: 'DEVELOPMENT.md', title: '全栈开发文档总导航',       titleEn: 'Full-Stack Dev Guide' }
       ]
     },
     {
       titleZh: '从零搭建教程 (tutorials/)',
       titleEn: 'Tutorials (8 Steps)',
       items: [
-        { path: 'tutorials/README.md',                        title: '教程总览与路线图' },
-        { path: 'tutorials/01-project-bootstrap.md',          title: '01 · Flutter 工程骨架与依赖' },
-        { path: 'tutorials/02-mihomo-core-integration.md',    title: '02 · Mihomo 核心与 Controller' },
-        { path: 'tutorials/03-vpn-tun-tunnel.md',             title: '03 · VPNService 与 TUN 网卡' },
-        { path: 'tutorials/04-profile-subscription-engine.md',title: '04 · 订阅解析与分流引擎' },
-        { path: 'tutorials/05-ui-shell-and-navigation.md',    title: '05 · 设计令牌与双端导航' },
-        { path: 'tutorials/06-proxy-dashboard-and-tools.md',  title: '06 · 仪表盘、节点与诊断工具' },
-        { path: 'tutorials/07-i18n-backup-and-sync.md',       title: '07 · 多语言与备份同步' },
-        { path: 'tutorials/08-testing-ci-and-release.md',     title: '08 · 测试、CI/CD 与发布' }
+        { path: 'tutorials/README.md',                         title: '教程总览与路线图',                 titleEn: 'Tutorials Roadmap' },
+        { path: 'tutorials/01-project-bootstrap.md',           title: '01 · Flutter 工程骨架与依赖',       titleEn: '01 · Flutter Scaffold & Deps' },
+        { path: 'tutorials/02-mihomo-core-integration.md',     title: '02 · Mihomo 核心与 Controller',    titleEn: '02 · Mihomo Core & Controller' },
+        { path: 'tutorials/03-vpn-tun-tunnel.md',              title: '03 · VPNService 与 TUN 网卡',       titleEn: '03 · VPNService & TUN Tunnel' },
+        { path: 'tutorials/04-profile-subscription-engine.md', title: '04 · 订阅解析与分流引擎',           titleEn: '04 · Profile & Routing Engine' },
+        { path: 'tutorials/05-ui-shell-and-navigation.md',     title: '05 · 设计令牌与双端导航',           titleEn: '05 · Design Tokens & Navigation' },
+        { path: 'tutorials/06-proxy-dashboard-and-tools.md',   title: '06 · 仪表盘、节点与诊断工具',       titleEn: '06 · Dashboard, Nodes & Diagnostics' },
+        { path: 'tutorials/07-i18n-backup-and-sync.md',        title: '07 · 多语言与备份同步',             titleEn: '07 · i18n, Backup & Sync' },
+        { path: 'tutorials/08-testing-ci-and-release.md',      title: '08 · 测试、CI/CD 与发布',           titleEn: '08 · Testing, CI/CD & Release' }
       ]
     },
     {
       titleZh: '底层核心 (modules/core/)',
       titleEn: 'Core Modules',
       items: [
-        { path: 'modules/README.md',                           title: '全模块架构总览' },
-        { path: 'modules/core/app-bootstrap-and-lifecycle.md', title: '应用启动引导与生命周期' },
-        { path: 'modules/core/clash-api-and-config.md',        title: 'Clash API 与配置模型' },
-        { path: 'modules/core/vpn-service-and-libclash.md',    title: 'VPN 服务与 libclash 引擎层' },
-        { path: 'modules/core/core-watchdog.md',               title: '核心看门狗与崩溃自愈' },
-        { path: 'modules/core/rust-workspace.md',              title: 'Rust Workspace 核心库' }
+        { path: 'modules/README.md',                           title: '全模块架构总览',               titleEn: 'Module Architecture Overview' },
+        { path: 'modules/core/app-bootstrap-and-lifecycle.md', title: '应用启动引导与生命周期',       titleEn: 'App Bootstrap & Lifecycle' },
+        { path: 'modules/core/clash-api-and-config.md',        title: 'Clash API 与配置模型',         titleEn: 'Clash API & Config Models' },
+        { path: 'modules/core/vpn-service-and-libclash.md',    title: 'VPN 服务与 libclash 引擎层',   titleEn: 'VPN Service & libclash Engine' },
+        { path: 'modules/core/core-watchdog.md',               title: '核心看门狗与崩溃自愈',         titleEn: 'Core Watchdog & Self-Healing' },
+        { path: 'modules/core/rust-workspace.md',              title: 'Rust Workspace 核心库',        titleEn: 'Rust Workspace Core Crates' }
       ]
     },
     {
       titleZh: '业务引擎 (modules/engine/)',
       titleEn: 'Engine Modules',
       items: [
-        { path: 'modules/engine/profile-manager.md',           title: 'ProfileManager 与订阅解析' },
-        { path: 'modules/engine/profile-patch-and-diversion.md', title: 'ProfilePatch 与分流模板' },
-        { path: 'modules/engine/clash-setting-dns-geo-tun.md', title: 'DNS / Fake-IP / TUN / GEO' },
-        { path: 'modules/engine/chain-proxy-manager.md',       title: '多跳链式代理引擎' },
-        { path: 'modules/engine/setting-backup-and-sync.md',   title: '设置与 WebDAV / iCloud 同步' },
-        { path: 'modules/engine/board-provider.md',            title: '机场面板对接模块' },
-        { path: 'modules/engine/auto-update-and-fdroid.md',    title: '自动更新与 F-Droid 合规' }
+        { path: 'modules/engine/profile-manager.md',           title: 'ProfileManager 与订阅解析',    titleEn: 'ProfileManager & Parsing' },
+        { path: 'modules/engine/profile-patch-and-diversion.md', title: 'ProfilePatch 与分流模板',    titleEn: 'ProfilePatch & Diversion' },
+        { path: 'modules/engine/clash-setting-dns-geo-tun.md', title: 'DNS / Fake-IP / TUN / GEO',    titleEn: 'DNS / Fake-IP / TUN / GEO' },
+        { path: 'modules/engine/chain-proxy-manager.md',       title: '多跳链式代理引擎',             titleEn: 'Chain Proxy Engine' },
+        { path: 'modules/engine/setting-backup-and-sync.md',   title: '设置与 WebDAV / iCloud 同步',  titleEn: 'Settings & WebDAV / iCloud Sync' },
+        { path: 'modules/engine/board-provider.md',            title: '机场面板对接模块',             titleEn: 'Board Provider Integration' },
+        { path: 'modules/engine/auto-update-and-fdroid.md',    title: '自动更新与 F-Droid 合规',      titleEn: 'Auto-Update & F-Droid Compliance' }
       ]
     },
     {
       titleZh: '五大平台原生 (modules/platforms/)',
       titleEn: 'Native Platforms',
       items: [
-        { path: 'modules/platforms/windows-native.md', title: 'Windows 原生实现' },
-        { path: 'modules/platforms/macos-native.md',   title: 'macOS 原生实现' },
-        { path: 'modules/platforms/linux-native.md',   title: 'Linux 原生实现' },
-        { path: 'modules/platforms/android-native.md', title: 'Android 原生实现' },
-        { path: 'modules/platforms/ios-native.md',     title: 'iOS 原生实现' }
+        { path: 'modules/platforms/windows-native.md', title: 'Windows 原生实现', titleEn: 'Windows Native' },
+        { path: 'modules/platforms/macos-native.md',   title: 'macOS 原生实现',   titleEn: 'macOS Native' },
+        { path: 'modules/platforms/linux-native.md',   title: 'Linux 原生实现',   titleEn: 'Linux Native' },
+        { path: 'modules/platforms/android-native.md', title: 'Android 原生实现', titleEn: 'Android Native' },
+        { path: 'modules/platforms/ios-native.md',     title: 'iOS 原生实现',     titleEn: 'iOS Native' }
       ]
     },
     {
       titleZh: '界面与工程基建 (modules/ui/)',
       titleEn: 'UI & Tooling',
       items: [
-        { path: 'modules/ui/theme-navigation-and-onboarding.md', title: '主题、导航与引导流' },
-        { path: 'modules/ui/home-dashboard-and-traffic.md',      title: '首页仪表盘与流量图表' },
-        { path: 'modules/ui/proxy-board-and-nodes.md',           title: '代理面板与节点识别' },
-        { path: 'modules/ui/connections-rules-and-logs.md',      title: '连接、规则与实时日志' },
-        { path: 'modules/ui/speedtest-engine.md',                title: '宽带测速引擎' },
-        { path: 'modules/ui/netcheck-diagnostics.md',            title: '5 级网络链路体检' },
-        { path: 'modules/ui/settings-framework-and-qrcode.md',   title: '设置框架与二维码识别' },
-        { path: 'modules/ui/i18n-donate-and-ci.md',              title: '多语言、测试与 CI/CD' },
-        { path: 'modules/ui/tooling-and-scripts.md',             title: 'tool/ 脚本与发版 Checklist' }
+        { path: 'modules/ui/theme-navigation-and-onboarding.md', title: '主题、导航与引导流',     titleEn: 'Theme, Navigation & Onboarding' },
+        { path: 'modules/ui/home-dashboard-and-traffic.md',      title: '首页仪表盘与流量图表',   titleEn: 'Home Dashboard & Traffic Charts' },
+        { path: 'modules/ui/proxy-board-and-nodes.md',           title: '代理面板与节点识别',     titleEn: 'Proxy Board & Node Parsing' },
+        { path: 'modules/ui/connections-rules-and-logs.md',      title: '连接、规则与实时日志',   titleEn: 'Connections, Rules & Live Logs' },
+        { path: 'modules/ui/speedtest-engine.md',                title: '宽带测速引擎',           titleEn: 'Speedtest Engine' },
+        { path: 'modules/ui/netcheck-diagnostics.md',            title: '5 级网络链路体检',       titleEn: '5-Step Network Diagnostics' },
+        { path: 'modules/ui/settings-framework-and-qrcode.md',   title: '设置框架与二维码识别',   titleEn: 'Settings Framework & QR Scanner' },
+        { path: 'modules/ui/i18n-donate-and-ci.md',              title: '多语言、测试与 CI/CD',   titleEn: 'i18n, Testing & CI/CD' },
+        { path: 'modules/ui/tooling-and-scripts.md',             title: 'tool/ 脚本与发版 Checklist', titleEn: 'tool/ Scripts & Release Checklist' }
       ]
     },
     {
       titleZh: '专题参考',
       titleEn: 'References',
       items: [
-        { path: 'APPLE_DEVELOPMENT.md',       title: 'Apple (macOS & iOS) 签名打包' },
-        { path: 'FDROID_SUBMISSION.md',       title: 'F-Droid 官方主仓上架指南' },
-        { path: 'BENCHMARKS.md',              title: '性能基准与质量验证报告' },
-        { path: 'LICENSES_AND_COMPONENTS.md', title: '核心组件与许可证架构' }
+        { path: 'APPLE_DEVELOPMENT.md',       title: 'Apple (macOS & iOS) 签名打包', titleEn: 'Apple (macOS & iOS) Signing' },
+        { path: 'FDROID_SUBMISSION.md',       title: 'F-Droid 官方主仓上架指南',     titleEn: 'F-Droid Submission Guide' },
+        { path: 'BENCHMARKS.md',              title: '性能基准与质量验证报告',       titleEn: 'Benchmarks & Quality Report' },
+        { path: 'LICENSES_AND_COMPONENTS.md', title: '核心组件与许可证架构',         titleEn: 'Core Components & Licenses' }
       ]
     }
   ];
@@ -778,7 +778,7 @@
     const isEn = getLang() === 'en';
     devNav.innerHTML = DEV_DOCS_GROUPS.map(group => {
       const itemsHtml = group.items.map(item =>
-        `<li class="docs-nav-item"><a href="?dev=${encodeURIComponent(item.path)}" data-dev-link="${escapeHtml(item.path)}">${escapeHtml(item.title)}</a></li>`
+        `<li class="docs-nav-item"><a href="?dev=${encodeURIComponent(item.path)}" data-dev-link="${escapeHtml(item.path)}">${escapeHtml((getLang() === 'en' && item.titleEn) ? item.titleEn : item.title)}</a></li>`
       ).join('');
       return (
         `<div class="docs-nav-group">` +
@@ -963,12 +963,12 @@
       let html = prev
         ? `<a href="?dev=${encodeURIComponent(prev.path)}" class="docs-pag-btn" data-dev-link="${escapeHtml(prev.path)}">` +
             `<span class="sub">${isEn ? '← Previous page' : '← 上一篇'}</span>` +
-            `<span class="title">${escapeHtml(prev.title)}</span></a>`
+            `<span class="title">${escapeHtml((getLang() === 'en' && prev.titleEn) ? prev.titleEn : prev.title)}</span></a>`
         : '<span class="docs-pag-spacer"></span>';
       html += next
         ? `<a href="?dev=${encodeURIComponent(next.path)}" class="docs-pag-btn" style="text-align:right;align-items:flex-end;" data-dev-link="${escapeHtml(next.path)}">` +
             `<span class="sub">${isEn ? 'Next page →' : '下一篇 →'}</span>` +
-            `<span class="title">${escapeHtml(next.title)}</span></a>`
+            `<span class="title">${escapeHtml((getLang() === 'en' && next.titleEn) ? next.titleEn : next.title)}</span></a>`
         : '<span class="docs-pag-spacer"></span>';
       pagEl.innerHTML = html;
       return;
@@ -1144,7 +1144,7 @@
 
     if (resolvedTrack === 'dev') {
       const meta = DEV_DOCS_MANIFEST.find(d => d.path === resolvedId);
-      document.title = meta ? `${meta.title} - Wmimo Dev Docs` : 'Wmimo Dev Docs';
+      document.title = meta ? `${(lang === 'en' && meta.titleEn) ? meta.titleEn : meta.title} - Wmimo Dev Docs` : 'Wmimo Dev Docs';
     } else {
       const meta = USER_DOCS_MANIFEST.find(d => d.slug === resolvedId);
       if (meta) {
@@ -1163,7 +1163,7 @@
     if (mobileTitleEl) {
       if (resolvedTrack === 'dev') {
         const meta = DEV_DOCS_MANIFEST.find(d => d.path === resolvedId);
-        mobileTitleEl.textContent = meta ? `开发文档 · ${meta.title}` : '开发文档目录';
+        mobileTitleEl.textContent = meta ? `${lang === 'en' ? 'Dev Docs' : '开发文档'} · ${(lang === 'en' && meta.titleEn) ? meta.titleEn : meta.title}` : (lang === 'en' ? 'Dev Docs' : '开发文档目录');
       } else {
         const meta = USER_DOCS_MANIFEST.find(d => d.slug === resolvedId);
         const prefix = lang === 'en' ? 'Docs' : '使用文档';
@@ -1225,9 +1225,9 @@
           devItems.push({
             track: 'dev',
             id: d.path,
-            title: d.title,
+            title: (getLang() === 'en' && d.titleEn) ? d.titleEn : d.title,
             sub: `${groupLabel} · ${d.path}`,
-            haystack: `${d.title} ${g.titleZh} ${g.titleEn} ${d.path}`.toLowerCase()
+            haystack: `${d.title} ${d.titleEn || ''} ${g.titleZh} ${g.titleEn} ${d.path}`.toLowerCase()
           });
         });
       });
