@@ -15,16 +15,16 @@ proxy-providers:
     type: http
     url: "https://example.com/api/v1/client/subscribe?token=xxx"
     path: ./profiles/proxies/provider-a.yaml
-    interval: 86400              # 自动更新间隔（秒），86400 为 24 小时
-    proxy: DIRECT                # 拉取订阅时使用的出站代理
-    filter: "(?i)香港|日本|新加坡" # 正则过滤：仅保留匹配国家/地区的节点
-    exclude-filter: "(?i)官网|剩余|流量"
+    interval: 86400              # Auto-update interval (seconds); 86400 = 24h
+    proxy: DIRECT                # Outbound proxy used to fetch subscription
+    filter: "(?i)HK|JP|SG"       # Regex include filter
+    exclude-filter: "(?i)info|expire|traffic"
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
-      interval: 300              # 健康检查测速周期（秒）
+      interval: 300              # Health-check interval (seconds)
       timeout: 5000
-      lazy: true                 # 仅在策略组被使用时触发测速，节省流量与并发
+      lazy: true                 # Only check when group is in use
 
   Local-Nodes:
     type: file
@@ -41,16 +41,16 @@ Rule Providers remove the need to hand-maintain thousands of rules—subscribe d
 
 ```yaml
 rule-providers:
-  # 1. 规则集：OpenAI / ChatGPT / Claude (Domain 格式)
+  # 1. Rule set: OpenAI / ChatGPT / Claude (Domain format)
   ai-services:
     type: http
-    behavior: domain             # 支持 domain / ipcidr / classical
-    format: yaml                 # 支持 yaml / text / mrs (Mihomo 专属二进制加速格式)
+    behavior: domain             # Supports domain / ipcidr / classical
+    format: yaml                 # Supports yaml / text / mrs (Mihomo binary format)
     url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/openai.yaml"
     path: ./rules/openai.yaml
     interval: 86400
 
-  # 2. 规则集：国内直连域名 (Classical 格式)
+  # 2. Rule set: Domestic direct domains (Domain format)
   direct-domains:
     type: http
     behavior: domain
@@ -59,7 +59,7 @@ rule-providers:
     path: ./rules/direct.txt
     interval: 86400
 
-  # 3. 规则集：电报 Telegram IP 段 (IP-CIDR 格式)
+  # 3. Rule set: Telegram IP ranges (IP-CIDR format)
   telegram-cidr:
     type: http
     behavior: ipcidr
@@ -87,10 +87,10 @@ rules:
 Mihomo supports automated background updating of GeoIP and GeoSite databases to keep IP and domain resolution rules up to date:
 
 ```yaml
-# Geo 数据加载与更新配置
-geodata-mode: true               # 启用高性能内存 Geo 索引模式
-geo-auto-update: true            # 开启定时自动更新
-geo-update-interval: 48          # 更新周期（小时）
+# Geo data loading and auto-update settings
+geodata-mode: true               # Enable high-performance Geo data mode
+geo-auto-update: true            # Enable scheduled auto-updates
+geo-update-interval: 48          # Update interval (hours)
 
 geox-url:
   geoip: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"

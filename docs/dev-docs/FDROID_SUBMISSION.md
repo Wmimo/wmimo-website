@@ -30,7 +30,7 @@
 1. **补充实机截图（强烈建议）**：
    - 将 2~4 张 Android 真机或模拟器截图放入 `fastlane/metadata/android/en-US/images/phoneScreenshots/`（例如 `1.png`、`2.png`、`3.png`）。
 2. **打新版本 Tag**：
-   - 在提交所有 F-Droid 改造后发布新的 Git Tag（例如 `v1.4.4.1531`），并同步更新 [com.wmimo.app.yml](../fdroid/com.wmimo.app.yml) 中的 `versionName`、`versionCode`、`commit` 与对应的 `fastlane/metadata/android/*/changelogs/<versionCode>.txt`。
+   - 在提交所有 F-Droid 改造后发布新的 Git Tag（例如 `v1.5.1.1602`），并同步更新 [com.wmimo.app.yml](../fdroid/com.wmimo.app.yml) 中的 `versionName`、`versionCode`、`commit` 与对应的 `fastlane/metadata/android/*/changelogs/<versionCode>.txt`。
 3. **准备内置 Geo 资源说明（供 F-Droid 审核查验）**：
    - `assets/datas/geosite.zip` 与 `assets/datas/geoip.zip` 打包自开源规则集 [`MetaCubeX/meta-rules-dat`](https://github.com/MetaCubeX/meta-rules-dat)；`ASN.mmdb` 为 MaxMind GeoLite2 ASN 免费数据（CC BY-SA 4.0）。如审核对内置数据库二进制有疑问，可在 `prebuild` 阶段启用 `bash tool/prepare_fdroid_source.sh --strip-asn` 或提供在线生成说明。
 

@@ -4,7 +4,7 @@
 
 本教程介绍如何在 Wmimo 中从零搭建 **类型安全多语言（i18n）、崩溃安全配置持久化与跨设备备份同步体系**：
 
-- **Slang 10 语言国际化**：基于 `slang` + `slang_flutter`（`4.18.0`）的默认约定扫描 `lib/i18n/*.i18n.json`，生成按需延迟加载（`deferred as`）的强类型翻译树 `lib/i18n/strings.g.dart`，完整覆盖 `zh-CN`、`zh-TW`、`en`、`ja`、`ko`、`ru`、`es`、`de`、`fa`、`ar` 共 10 种语言（每语种 998 个 key，总计 9,980 条文案）。配套 `AssetsUtils` 按语言加载本地化用户协议与隐私政策文本并内置英文兜底。
+- **Slang 10 语言国际化**：基于 `slang` + `slang_flutter`（`4.18.0`）的默认约定扫描 `lib/i18n/*.i18n.json`，生成按需延迟加载（`deferred as`）的强类型翻译树 `lib/i18n/strings.g.dart`，完整覆盖 `zh-CN`、`zh-TW`、`en`、`ja`、`ko`、`ru`、`es`、`de`、`fa`、`ar` 共 14 种语言（每语种 998 个 key，总计 9,980 条文案）。配套 `AssetsUtils` 按语言加载本地化用户协议与隐私政策文本并内置英文兜底。
 - **双层本地持久化（`LocalStorage` + `SettingManager`）**：
   - `LocalStorage`：轻量 KV 存储（`storage.json`），记录首次引导完成状态与测速历史等简单键值；
   - `SettingManager`：强结构化配置管理器（`setting.json`），采用 **`.tmp` 写入 -> `.bak` 镜像 -> 原子 `rename` 替换** 及多级兜底恢复策略，同时支持 Windows 注册表（`AppRegistryUtils`）主题同步与系统关机同步落盘（`saveSync`）。
@@ -149,7 +149,7 @@ await tmpFile.rename(filePath); // 异常断电时由 readConfigMapWithFallback 
 
 ## 5. 跨平台注意点与常见坑点
 
-1. **10 语种与校验脚本的差异**：`lib/i18n/` 中共包含 10 种语言（含 `de.i18n.json`），而当前 [test/i18n_integrity_test.dart](../../test/i18n_integrity_test.dart) 与 [tool/verify_i18n.dart](../../tool/verify_i18n.dart) 中的硬编码列表校验了除 `de` 外的 9 个语种；新增 key 时务必同时更新全部 10 份 JSON 并运行 `dart run slang`。
+1. **14 语种校验**：`lib/i18n/` 中共包含 14 种语言（`zh-CN`、`zh-TW`、`zh-HK`、`en`、`ja`、`ko`、`ru`、`es`、`de`、`fr`、`pt`、`tr`、`fa`、`ar`）；新增 key 时务必同时更新全部 14 份 JSON 并运行 `dart run slang`。
 2. **Slang 延迟加载与同步访问冲突**：由于 `strings.g.dart` 对除 `en` 外的语言采用 `deferred as` 加载，在初始化代码中切换语言必须 `await LocaleSettings.setLocale(...)` 完成库加载，避免 `buildSync` 触发未加载延迟库异常。
 3. **Windows 便携模式与注册表隔离**：当处于便携模式（`PathUtils.portableMode() == true`）时，`AppRegistryUtils` 会跳过 `did` 与 `installDate` 的注册表写入，避免把便携版状态污染到宿主系统注册表。
 4. **还原中断风险规避**：`BackupHelper.reloadFromZip` 在清理本地 `ProfileManager` 之前增加了缓存沙盒预解压验证，防止下载损坏或不完整压缩包导致原有订阅和设置被误清空。

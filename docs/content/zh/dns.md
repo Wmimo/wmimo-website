@@ -11,7 +11,7 @@
 
 ## 🛠️ 标准双向防污染 DNS 配置示例
 
-```
+```yaml
 dns:
   enable: true
   listen: 0.0.0.0:1053

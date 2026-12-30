@@ -4,9 +4,9 @@ Expose RESTful APIs to inspect live connections, throughput, and routing rules i
 
 ## ⚙️ Enable External Controller
 
-```
-external-controller: 127.0.0.1:9090     # 控制器监听地址
-secret: "your_password_here"            # 访问密钥授权
+```yaml
+external-controller: 127.0.0.1:9090     # Controller listen address
+secret: "your_password_here"            # Secret bearer token
 ```
 
 ## 🖥️ Recommended Web Dashboards

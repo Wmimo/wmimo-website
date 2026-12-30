@@ -11,23 +11,23 @@ Master Mihomo rule syntax for pinpoint outbound traffic dispatching across games
 
 Route directly by desktop executable name (with `.exe` on Windows, or the plain binary name on macOS / Linux) without maintaining complex IP lists:
 
-```
+```yaml
 rules:
-  # 游戏客户端直连或走专属低延迟游戏节点
+  # Route game launchers directly or via a low-latency gaming group
   - PROCESS-NAME,steam.exe,DIRECT
   - PROCESS-NAME,steamwebhelper.exe,DIRECT
   - PROCESS-NAME,epicgameslauncher.exe,DIRECT
 
-  # 通讯与生产力软件按跨平台进程名分流
+  # Cross-platform process routing for messaging & productivity apps
   - PROCESS-NAME,Telegram.exe,TelegramGroup  # Windows
   - PROCESS-NAME,Telegram,TelegramGroup      # macOS / Linux
 
-  # 国内服务与局域网直连
+  # Direct LAN and domestic traffic
   - GEOIP,private,DIRECT,no-resolve
   - GEOSITE,cn,DIRECT
   - GEOIP,CN,DIRECT
 
-  # 最终兜底走默认代理
+  # Catch-all default proxy group
   - MATCH,Proxy
 ```
 

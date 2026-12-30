@@ -116,7 +116,7 @@ stateDiagram-v2
 - **断点**：`constraints.maxWidth >= 760.0`（`_kWideBreakpoint`）。
 - **宽屏模式（`_buildWideShell`）**：最大 `920px` 双栏卡片，左侧 `flex: 9` 展示品牌 Logo、垂直两步指示器（`_buildVerticalStepper`）与上下文提示卡；右侧 `flex: 13` 展示交互舞台（2 列语言网格或条款阅读器）。
 - **紧凑模式（`_buildCompactShell`）**：最大 `520px` 单栏卡片，顶部横向步进条与步骤徽章（`1 / 2`、`2 / 2`），底部固定操作栏。
-- **10 种内建语言**：`zh-CN`、`zh-TW`、`en`、`ja`、`ko`、`ru`、`es`、`de`、`fa`、`ar`。点击任意卡片立即调用 `LocaleSettings.setLocale(item.locale)` 实现引导页实时翻译切换，并按当前所选语言加载对应的协议文本（`AssetsUtils.loadUserAgreement(_selectedLocale)`）。
+- **14 种内建语言**：`zh-CN`、`zh-TW`、`zh-HK`、`en`、`ja`、`ko`、`ru`、`es`、`de`、`fr`、`pt`、`tr`、`fa`、`ar`。点击任意卡片立即调用 `LocaleSettings.setLocale(item.locale)` 实现引导页实时翻译切换，并按当前所选语言加载对应的协议文本（`AssetsUtils.loadUserAgreement(_selectedLocale)`）。
 
 ### 5.2 `UserAgreementScreen` 复用场景
 

@@ -50,7 +50,7 @@ rule-providers:
     path: ./rules/openai.yaml
     interval: 86400
 
-  # 2. 规则集：国内直连域名 (Classical 格式)
+  # 2. 规则集：国内直连域名 (Domain 格式)
   direct-domains:
     type: http
     behavior: domain

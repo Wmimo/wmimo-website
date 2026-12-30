@@ -17,7 +17,7 @@
 > [!NOTE]
 > **为什么需要 Full Cone NAT？** 普通的对称型 NAT（Symmetric NAT / Type D）会为每个连接分配不同的公网端口，导致游戏内无法直连。开启 `endpoint-independent-nat: true` 后，公网映射端口保持恒定，游戏内 NAT 类型可自动提升至 **Open (Type A)**。
 
-```
+```yaml
 tun:
   enable: true
   stack: system

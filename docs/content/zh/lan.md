@@ -4,7 +4,7 @@
 
 ## 🚀 步骤一：开启局域网共享
 
-```
+```yaml
 mixed-port: 7890       # 混合代理端口
 allow-lan: true        # 允许局域网设备接入
 bind-address: "*"      # 监听所有网卡

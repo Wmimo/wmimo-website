@@ -33,7 +33,7 @@ Wmimo uses a zero-block asynchronous architecture that offloads large YAML subsc
 
 ## 2. Internationalization (i18n) Completeness Matrix
 
-Wmimo provides native localization across 9 languages. Language files are validated by automated integrity tests ([`test/i18n_integrity_test.dart`](../test/i18n_integrity_test.dart)) and verification tooling ([`tool/verify_i18n.dart`](../tool/verify_i18n.dart)) to guarantee 0 missing keys and placeholder consistency.
+Wmimo provides native localization across 14 languages. Language files are validated by automated integrity tests ([`test/i18n_integrity_test.dart`](../test/i18n_integrity_test.dart)) and verification tooling ([`tool/verify_i18n.dart`](../tool/verify_i18n.dart)) to guarantee 0 missing keys and placeholder consistency.
 
 ### Completeness Audit
 
@@ -49,7 +49,7 @@ Wmimo provides native localization across 9 languages. Language files are valida
 | `ar` | العربية | `lib/i18n/ar.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
 | `fa` | فارسی | `lib/i18n/fa.i18n.json` | 898 | 0 | 100.0% | **100.0%** |
 
-*Audit result: 9/9 languages achieve 100.0% key coverage parity with 0 missing translation entries.*
+*Audit result: 9/14 languages achieve 100.0% key coverage parity with 0 missing translation entries.*
 
 ---
 

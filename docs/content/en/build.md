@@ -14,18 +14,18 @@ Step-by-step guide for developers to setup build environments and compile Wmimo 
 ## ⚡ Quick Start
 
 ```bash
-# 1. 克隆代码仓库
+# 1. Clone repository
 git clone https://github.com/Wmimo/Wmimo.git
 cd Wmimo
 
-# 2. 安装依赖并生成国际化多语言代码
+# 2. Install dependencies and generate i18n files
 flutter pub get
 dart run slang
 
-# 3. 下载对应平台的 Mihomo 内核文件
+# 3. Download Mihomo cores for all platforms
 dart run tool/download_all_cores.dart
 
-# 4. 本地调试运行
+# 4. Run in debug mode
 flutter run
 ```
 
@@ -34,10 +34,10 @@ flutter run
 Run the corresponding build command for your target operating system:
 
 ```bash
-# Windows Release (生成 x64 安装程序与便携包)
+# Windows Release (x64 installer & portable zip)
 flutter build windows --release
 
-# macOS Release (构建 Universal 通用架构 .app / .dmg)
+# macOS Release (Universal .app / .dmg)
 flutter build macos --release
 
 # Linux Release (package Deb, RPM, AppImage, Arch & Tarball)
@@ -49,6 +49,6 @@ flutter build apk --release --flavor standard --split-per-abi
 flutter build apk --release --flavor standard
 flutter build appbundle --release --flavor standard
 
-# iOS Release (构建无签名通用 IPA，供自签或 TrollStore 使用)
+# iOS Release (unsigned universal IPA for sideloading / TrollStore)
 flutter build ipa --release --no-codesign
 ```

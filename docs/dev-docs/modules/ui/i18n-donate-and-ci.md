@@ -6,7 +6,7 @@
 
 ## 1. 模块定位与边界
 
-- **国际化（`lib/i18n/`）**：采用 `slang` 4.18.0（+ `slang_flutter`）驱动强类型 Dart 翻译代码生成，涵盖 10 种语言（`ar`、`de`、`en`、`es`、`fa`、`ja`、`ko`、`ru`、`zh-CN`、`zh-TW`），每语言 998 个 Key（共计 9,980 条本地化字符串），以 `en` 为基础 locale（`part 'strings_en.g.dart'`），其余 9 种语言采用 `deferred as` 懒加载。
+- **国际化（`lib/i18n/`）**：采用 `slang` 4.18.0（+ `slang_flutter`）驱动强类型 Dart 翻译代码生成，涵盖 14 种语言（`ar`、`de`、`en`、`es`、`fa`、`ja`、`ko`、`ru`、`zh-CN`、`zh-TW`），每语言 998 个 Key（共计 9,980 条本地化字符串），以 `en` 为基础 locale（`part 'strings_en.g.dart'`），其余 14 种语言采用 `deferred as` 懒加载。
 - **捐赠页面（`DonateScreen`）**：支持可配置多渠道（`DonateChannel`）、响应式宽屏双栏（`>= 740px`）/ 紧凑单栏布局、一键复制钱包地址与 2.2 秒状态反馈、点击二维码弹出高清放大弹窗。
 - **自动化测试体系（`test/`）**：共 40 个 `*_test.dart` 文件，覆盖核心配置持久化、代理节点解析、网络诊断、测速引擎、主题/TV/快捷键、引导流、i18n 完整性及桌面小组件等模块。
 - **CI / CD（`.github/workflows/`）**：
@@ -44,10 +44,10 @@
 
 1. **Key 100% 对齐校验**：递归扁平化所有 JSON 键路径，断言与基准语言（`zh-CN`，998 keys）零缺失、数量 100% 一致。
 2. **占位符参数一致性校验**：使用正则 `\{([a-zA-Z0-9_]+)\}` 提取 `en` 文案中的命名插值参数，核验所有语种的占位符集合与英文完全一致，防止运行时或生成期参数不匹配。
-3. **当前实测统计**：10 个 `*.i18n.json` 文件均包含精确的 `998` 个叶子 key（`strings.g.dart` 头部注释记录 `Locales: 10`、`Strings: 9980 (998 per locale)`）。
+3. **当前实测统计**：14 个 `*.i18n.json` 文件均包含精确的 `1,066` 个叶子 key（`Locales: 14`、`1,066 per locale`，零缺失/零差异）。
 
 > [!NOTE]
-> `lib/i18n/` 已包含德语 `de.i18n.json`（共 10 种语言），但 `test/i18n_integrity_test.dart` 与 `tool/verify_i18n.dart` 中的 `const locales` 列表目前仍只列举了 9 种语言（尚未将 `'de'` 加入数组）。扩展校验覆盖时需同步补全 `'de'`。
+> `lib/i18n/` 已包含德语 `de.i18n.json`（共 14 种语言），但 `test/i18n_integrity_test.dart` 与 `tool/verify_i18n.dart` 中的 `const locales` 列表目前仍只列举了 14 种语言（尚未将 `'de'` 加入数组）。扩展校验覆盖时需同步补全 `'de'`。
 
 ---
 

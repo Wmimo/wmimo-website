@@ -11,7 +11,7 @@ Traditional `redir-host` mode waits for real DNS lookups upfront, adding 50–20
 
 ## 🛠️ Standard Anti-Pollution DNS Configuration Example
 
-```
+```yaml
 dns:
   enable: true
   listen: 0.0.0.0:1053
@@ -19,7 +19,7 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   
-  # Fake-IP 过滤清单（确保特定系统网络测试获取真实 IP）
+  # Fake-IP exclusion list (ensure system checks receive real IPs)
   fake-ip-filter:
     - "*.lan"
     - "*.local"
@@ -29,12 +29,12 @@ dns:
     - "time.*.com"
     - "ntp.*.com"
 
-  # 默认无策略命中时使用的解析服务器
+  # Default fallback nameservers when no policy matches
   nameserver:
     - 223.5.5.5
     - 119.29.29.29
 
-  # 国内直连加速与分流策略
+  # Split DNS routing policies
   nameserver-policy:
     "geosite:cn,private":
       - 223.5.5.5

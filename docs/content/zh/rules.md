@@ -11,7 +11,7 @@
 
 无需搜集应用复杂的 CDN 域名或 IP 段，直接按桌面应用进程名称（Windows 含 `.exe` 后缀，macOS 与 Linux 为无后缀可执行文件名）精准分流：
 
-```
+```yaml
 rules:
   # 游戏客户端直连或走专属低延迟游戏节点
   - PROCESS-NAME,steam.exe,DIRECT

@@ -13,7 +13,7 @@
   - `tool/build_apple_core.sh` / `tool/build_mihomo_android.sh` / `tool/prepare_fdroid_source.sh` / `tool/patch_macos_deps.sh`：分别负责 Apple `Libclash.xcframework` 编译、Android F-Droid 纯源码内核编译与合规净化、Xcode 16 / Swift 6 依赖补丁。
 - **工程资产与文档自动化**：
   - `tool/generate_all_icons.dart`：从单张源图自动抠图去黑边并生成 Flutter、Windows、Android（含 Adaptive Icon 与单色状态栏/磁贴剪影）、iOS、macOS、Web/Dashboard 全部图标资产。
-  - `tool/generate_readmes.dart`：基于结构化规格数据同步生成 9 种语言的仓库根目录 `README*.md`。
+  - `tool/generate_readmes.dart`：基于结构化规格数据同步生成 14 种语言的仓库根目录 `README*.md`。
 - **本地化质量扫描**：
   - `tool/verify_i18n.dart`：统计多语言 JSON 键数量与完整度报告。
   - `tool/find_unlocalized.dart`：正则扫描 `lib/` 业务代码中遗漏 `i18n` 的硬编码 UI 文案。
@@ -57,7 +57,7 @@ flowchart TD
     subgraph Dev["本地开发与资产准备"]
         A1["tool/download_all_cores.dart<br/>拉取 Mihomo 内核与 Wintun DLL"]
         A2["tool/generate_all_icons.dart<br/>单源图生成 6 大平台图标"]
-        A3["tool/generate_readmes.dart<br/>同步生成 9 种语言 README"]
+        A3["tool/generate_readmes.dart<br/>同步生成 14 种语言 README"]
         A4["tool/find_unlocalized.dart & verify_i18n.dart<br/>硬编码扫描与翻译完整度报告"]
     end
 
@@ -221,8 +221,8 @@ sequenceDiagram
 1. **`fdroid/com.wmimo.app.yml` 底部版本字段滞后风险**：
    - 在当前仓库的 [com.wmimo.app.yml](../../../fdroid/com.wmimo.app.yml#L16-L46) 中，顶部 `Builds` 条目已更新至 `versionName: 1.4.5`、`versionCode: 1531`、`commit: v1.4.5.1531`，但末尾的 `CurrentVersion: 1.4.4` 与 `CurrentVersionCode: 1530` 尚未同步。发版前务必同时修改顶部 `Builds` 与底部 `CurrentVersion*`。
 2. **`verify_i18n.dart` 与 `generate_readmes.dart` 尚未同步德语（`de`）及最新键数**：
-   - `lib/i18n/` 已包含 10 种语言（各 998 个 key），但 [verify_i18n.dart](../../../tool/verify_i18n.dart#L5) 的 `const locales` 数组仍只列了 9 种语言（缺少 `'de'`），统计输出不会覆盖德语；此外该脚本不校验 `{param}` 插值一致性，完整校验应以 `flutter test test/i18n_integrity_test.dart` 为准（注：`i18n_integrity_test.dart` 同样需手动补入 `'de'`）。
-   - [generate_readmes.dart](../../../tool/generate_readmes.dart) 目前仅生成 9 份 README（不含 `README.de.md`），且 `_ReadmeSpec` 文案中仍写着 `"9 languages × 898 keys"`；每次大版本发布或更新 Mihomo 内核前应先同步脚本内的硬编码字符串再执行生成。
+   - `lib/i18n/` 已包含 14 种语言（各 998 个 key），但 [verify_i18n.dart](../../../tool/verify_i18n.dart#L5) 的 `const locales` 数组仍只列了 14 种语言（缺少 `'de'`），统计输出不会覆盖德语；此外该脚本不校验 `{param}` 插值一致性，完整校验应以 `flutter test test/i18n_integrity_test.dart` 为准（注：`i18n_integrity_test.dart` 同样需手动补入 `'de'`）。
+   - [generate_readmes.dart](../../../tool/generate_readmes.dart) 目前仅生成 9 份 README（不含 `README.de.md`），且 `_ReadmeSpec` 文案中仍写着 `"14 languages × 898 keys"`；每次大版本发布或更新 Mihomo 内核前应先同步脚本内的硬编码字符串再执行生成。
 3. **`package_windows.ps1` 本地脚本仅覆盖 `x64`，`arm64` 打包逻辑在 CI 中**：
    - [package_windows.ps1](../../../tool/package_windows.ps1#L21) 硬编码读取 `build/windows/x64/runner/Release` 并仅传 `/DMyAppArch=x64` 给 `setup.iss`。而 `.github/workflows/release.yml` 的 `build-windows` Job 会将 x64 构建产物复制一份后替换 `bind/windows/core_arm64/{wmimoService.exe,wintun.dll}`，再以 `/DMyAppArch=arm64` 编译 ARM64 安装包与 Zip。如需在本地打 ARM64 包需参照 `release.yml` 逻辑操作。
 4. **`generate_release_notes.py` 的参数与标签前缀约定**：

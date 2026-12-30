@@ -17,10 +17,10 @@ When playing online multiplayer games over TUN mode, your NAT type directly dete
 > [!NOTE]
 > **Why Full Cone NAT is Essential:** Standard Symmetric NAT (Type D) assigns different ports for every outbound connection, breaking P2P multiplayer. Enabling `endpoint-independent-nat: true` keeps public ports constant, elevating your in-game NAT type to **Open (Type A)**.
 
-```
+```yaml
 tun:
   enable: true
   stack: system
-  endpoint-independent-nat: true  # 启用全锥型 NAT 穿透
+  endpoint-independent-nat: true  # Enable Full Cone NAT traversal
   auto-route: true
 ```

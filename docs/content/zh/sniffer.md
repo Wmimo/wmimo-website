@@ -8,7 +8,7 @@
 
 ## 🛠️ 标准嗅探器配置示例
 
-```
+```yaml
 sniffer:
   enable: true
   parse-pure-ip: true           # 对纯 IP 请求执行深度嗅探

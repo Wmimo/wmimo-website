@@ -216,7 +216,7 @@ flowchart TD
 flutter pub get
 flutter analyze lib test third_party/libclash_vpn_service
 
-# 验证多语言完整性（10 种语言 key 对齐检查）
+# 验证多语言完整性（14 种语言 key 对齐检查）
 flutter test test/i18n_integrity_test.dart
 
 # 桌面端本地调试运行（Linux / Windows / macOS 按当前宿主系统启动）

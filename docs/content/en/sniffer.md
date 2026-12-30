@@ -8,10 +8,10 @@ Some desktop and mobile apps connect directly to IP addresses, causing domain ru
 
 ## 🛠️ Standard Sniffer Configuration Example
 
-```
+```yaml
 sniffer:
   enable: true
-  parse-pure-ip: true           # 对纯 IP 请求执行深度嗅探
+  parse-pure-ip: true           # Deep-sniff raw IP connections
   
   sniff:
     HTTP:

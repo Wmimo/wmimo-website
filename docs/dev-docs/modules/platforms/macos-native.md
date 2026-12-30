@@ -70,7 +70,7 @@ sequenceDiagram
 | :--- | :--- |
 | [macos/Runner/AppDelegate.swift](../../../macos/Runner/AppDelegate.swift) | macOS 原生应用代理：关闭窗口保持后台、Dock 点击恢复、注册 `com.wmimo.app/native_helper`（`getAppGroupDirectory`、`hideDockIcon`） |
 | [macos/Runner/MainFlutterWindow.swift](../../../macos/Runner/MainFlutterWindow.swift) | 设置主窗口初始尺寸（`400 x 700`）并注册 Flutter 插件 |
-| [macos/Runner/Info.plist](../../../macos/Runner/Info.plist) | 声明 `clash://` / `wmimo://` URL Schemes、本地网络与 9 种语言本地化 |
+| [macos/Runner/Info.plist](../../../macos/Runner/Info.plist) | 声明 `clash://` / `wmimo://` URL Schemes、本地网络与 14 种语言本地化 |
 | [macos/Runner/Runner.entitlements](../../../macos/Runner/Runner.entitlements) | 关闭 App Sandbox，允许 JIT、未签名可执行内存与网络客户端/服务端访问 |
 | [macos/Runner/Configs/AppInfo.xcconfig](../../../macos/Runner/Configs/AppInfo.xcconfig) | 定义 `PRODUCT_NAME = wmimo` 与 `PRODUCT_BUNDLE_IDENTIFIER = com.wmimo.app` |
 | [desktop_autostart_manager.dart](../../../lib/app/utils/desktop_autostart_manager.dart) | `DesktopAutoStartManager`：生成/校验/删除 `~/Library/LaunchAgents/com.wmimo.app.autostart.plist`、检测 `/AppTranslocation/` |

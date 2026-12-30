@@ -13,26 +13,26 @@ Master Proxy Groups scheduling logic for automatic lowest-latency selection and 
 
 ## 🛠️ Standard Proxy Groups YAML Configuration
 
-```
+```yaml
 proxy-groups:
-  # 延迟最低自动优选组
-  - name: ⚡ 自动优选
+  # Auto-select lowest-latency node
+  - name: ⚡ Auto Best
     type: url-test
     url: https://cp.cloudflare.com/generate_204
-    interval: 300       # 每 5 分钟测试一次
-    tolerance: 50       # 容差 50ms 防止震荡
+    interval: 300       # Test every 5 minutes
+    tolerance: 50       # 50ms tolerance to avoid flapping
     proxies:
-      - 🚀 香港 01
-      - 🚀 日本 01
-      - 🚀 新加坡 01
+      - 🚀 Hong Kong 01
+      - 🚀 Japan 01
+      - 🚀 Singapore 01
 
-  # 主备自动容灾组
-  - name: 🛡️ 故障转移
+  # Automatic failover group
+  - name: 🛡️ Fallback
     type: fallback
     url: https://cp.cloudflare.com/generate_204
     interval: 300
     proxies:
-      - 🚀 香港 01      # 主力节点
-      - 🚀 日本 01      # 第一备用
-      - 🚀 美国 01      # 兜底备用
+      - 🚀 Hong Kong 01 # Primary node
+      - 🚀 Japan 01     # First backup
+      - 🚀 US 01        # Final fallback
 ```

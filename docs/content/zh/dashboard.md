@@ -4,7 +4,7 @@
 
 ## ⚙️ 开启 External Controller
 
-```
+```yaml
 external-controller: 127.0.0.1:9090     # 控制器监听地址
 secret: "your_password_here"            # 访问密钥授权
 ```
