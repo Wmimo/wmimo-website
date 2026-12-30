@@ -97,3 +97,9 @@ geox-url:
   geosite: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
   mmdb: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
 ```
+
+## ⚡ 5. 客户端级订阅增强
+
+- **JS 脚本链与 YAML 覆写**：在客户端「配置覆写」中支持全局多 JS 脚本串联执行（含试运行预览与 `#1`/`#2` 顺序角标），以及 YAML 覆写自动开启 `overwrite-proxy-groups` / `overwrite-rule-providers` / `overwrite-sub-rules`。详见 [JS 脚本与配置覆写](?doc=scripts)。
+- **订阅更新间隔**：支持按天/小时/分钟设置自动更新间隔，或选择「禁用」（**v1.5.1.1602** 已修复设为禁用时的卡死/黑屏问题）。
+- **核心拉取选项**：可在核心基础设置中调整 `global-ua`、`etag-support`、`geodata-loader` 与 `geosite-matcher`。

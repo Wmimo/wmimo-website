@@ -28,8 +28,16 @@ sudo setcap cap_net_admin,cap_net_bind_service=+ep /path/to/wmimo-core
 
 ## 📱 Android Mobile
 
-On Android, TUN runs on the native **VpnService** API. Confirm the system VPN prompt on first connect, with optional per-app split tunneling inside the app.
+On Android, TUN runs on the native **VpnService** API. Confirm the system VPN prompt on first connect, with optional per-app split tunneling inside the app. **App Settings → Launch & Connect** also provides live native controls for **Always-on Connection**, **Auto Connect at Boot**, **Wake Lock**, and **Hide from Recent Tasks**, plus **4 home screen widgets** (see [Widgets & System Integration](?doc=widgets)).
 
 ## 📱 iOS Mobile
 
 iOS relies on the system **NetworkExtension** (`NEPacketTunnelProvider`) framework, specifically tuned within iOS's strict 15MB extension memory limit. Allow the VPN profile dialog on first toggle.
+
+## ⚙️ Advanced TUN Options (v1.5.1.1602)
+
+All of the following fields are exposed under **Core Settings → TUN** and saved on pop:
+
+- **Performance & Routing**: `gso`, `gso-max-size`, `route-address`, `route-exclude-address`
+- **Interface & UID Filtering**: `include-interface`, `exclude-interface`, `include-uid` / `exclude-uid` (Android / Linux)
+- **Native Extension Flags**: `include-all-networks`, `exclude-local-networks`, `exclude-cellular-services`, `exclude-apns`, `exclude-device-communication`, `enforce-routes`, `auto-route-use-sub-ranges-by-default`

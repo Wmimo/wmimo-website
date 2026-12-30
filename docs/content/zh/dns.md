@@ -52,3 +52,12 @@ dns:
 | `fake-ip-range` | 虚拟保留 IP 网段，默认 `198.18.0.1/16`。 |
 | `nameserver-policy` | 基于 GeoSite 标签的分流解析：国内域名走国内 DNS，海外域名走加密 DoH。 |
 | `fake-ip-filter` | 排除列表，保证局域网服务与 NTP 时间服务能够拿到真实物理 IP。 |
+| `fake-ip-filter-mode` | 过滤模式，支持 `blacklist`（黑名单）与 `whitelist`（白名单）。 |
+| `proxy-server-nameserver` | 专用于解析代理节点服务器域名的 DNS 列表（v1.5.1.1602 已可在界面直接编辑）。 |
+| `use-hosts` | DNS 查询是否优先读取 `hosts` 映射。 |
+| `direct-nameserver-follow-policy` | 直连 DNS 是否遵循 `nameserver-policy`。 |
+| `listen` | DNS 监听地址（例如 `0.0.0.0:1053`）。 |
+| `ipv6-timeout` | IPv6 DNS 查询超时时间（毫秒，默认 `300`）。 |
+| `cache-algorithm` | DNS 缓存淘汰算法，支持 `arc` 与 `lru`。 |
+| `overwrite-nameserver-policy` | 是否由客户端覆写 `nameserver-policy`。 |
+| `fallback-filter` | Fallback 过滤策略，可在 **DNS 高级设置** 中配置 `geoip`、`geoip-code`、`ipcidr`、`domain`、`geosite`。 |

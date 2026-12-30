@@ -52,3 +52,12 @@ dns:
 | `fake-ip-range` | Reserved virtual IP CIDR pool, defaults to `198.18.0.1/16`. |
 | `nameserver-policy` | GeoSite-based split resolution: Domestic domains use local DNS, foreign domains use encrypted DoH. |
 | `fake-ip-filter` | Exclusion whitelist ensuring local LAN and NTP time services receive real IPs. |
+| `fake-ip-filter-mode` | Filter mode: `blacklist` or `whitelist`. |
+| `proxy-server-nameserver` | Dedicated DNS list used to resolve proxy server hostnames (editable in UI since v1.5.1.1602). |
+| `use-hosts` | Whether DNS queries consult `hosts` entries. |
+| `direct-nameserver-follow-policy` | Whether direct DNS follows `nameserver-policy`. |
+| `listen` | Local DNS listener address (e.g. `0.0.0.0:1053`). |
+| `ipv6-timeout` | Timeout for IPv6 DNS queries in milliseconds (default `300`). |
+| `cache-algorithm` | DNS cache eviction algorithm: `arc` or `lru`. |
+| `overwrite-nameserver-policy` | Whether Wmimo overwrites `nameserver-policy`. |
+| `fallback-filter` | Fallback filter rules editable under **DNS Advanced** (`geoip`, `geoip-code`, `ipcidr`, `domain`, `geosite`). |

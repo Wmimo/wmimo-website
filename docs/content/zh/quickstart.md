@@ -6,7 +6,12 @@
 
 1. **下载并安装客户端**
 
-   前往 [下载中心](../download.html) 获取适配您操作系统的最新安装包（Windows `.exe` / macOS `.dmg` / Linux `.deb` & `.AppImage` / Android `.apk` / iOS `.ipa`）。
+   前往 [下载中心](../download.html) 获取适配您操作系统的最新安装包（共 23 个发布产物）：
+   - **Windows**：`x64` / `arm64` 安装版 `Setup.exe` 与便携版 `.zip`
+   - **macOS**：`universal` `.dmg` 与便携版 `.zip`
+   - **Linux**：`x64` / `arm64` 的 `.deb`、`.rpm`、`.AppImage`、`.pkg.tar.zst`、`.tar.gz`
+   - **Android**：`arm64-v8a` / `armeabi-v7a` / `x86_64` / `universal` `.apk` 与 Google Play `.aab`
+   - **iOS**：`universal.ipa`（巨魔 / 侧载），以及 `SHA256SUMS.txt` 校验文件
 
 2. **导入订阅配置**
 
@@ -21,4 +26,9 @@
 - **URL 订阅导入**：支持标准的 Clash / Mihomo 订阅链接，支持设置后台定时自动刷新；
 - **二维码扫描**：支持摄像头扫描二维码或从剪贴板图片识别；
 - **本地文件导入**：直接导入本地已有的 `.yaml` 配置文件；
-- **配置补丁 (Profile Patch)**：在不改动原订阅的前提下，追加自定义的分流规则与 DNS 策略。
+- **配置补丁与 JS 脚本链**：在不改动原订阅的前提下，支持 YAML 覆写与全局多 JS 脚本串联执行，详见 [JS 脚本与配置覆写](?doc=scripts)。
+
+## 🌍 界面与多语言支持
+
+- 完整内置 **14 种语言**（1,066 词条零差异）：简体中文、繁体中文（TW/HK）、English、日本語、한국어、Русский、Deutsch、Español、Français、Português、Türkçe、العربية、فارسی。
+- 桌面端与平板宽屏支持 **可折叠 / 自动紧凑侧边栏**，Android 端提供 **4 款原生桌面小组件**，详见 [桌面小组件与系统集成](?doc=widgets)。

@@ -33,3 +33,18 @@ sniffer:
     - "+.push.apple.com"
     - "+.apple.com"
 ```
+
+## 📋 嗅探器界面配置项说明
+
+在 **核心设置 → 嗅探器 (Sniffer)** 中（v1.5.1.1602 已全部补齐并支持返回即保存）：
+
+| 字段 | 说明 |
+| --- | --- |
+| `override-destination` | 是否用嗅探到的域名覆盖目标地址。 |
+| `force-dns-mapping` | 对 DNS 映射结果强制执行嗅探。 |
+| `parse-pure-ip` | 对纯 IP 请求执行深度嗅探。 |
+| `force-domain` | 强制执行嗅探的域名列表。 |
+| `skip-domain` | 跳过嗅探的域名列表（如米家、Apple 推送）。 |
+| `skip-src-address` | 跳过嗅探的源 IP 网段列表。 |
+| `skip-dst-address` | 跳过嗅探的目标 IP 网段列表。 |
+| `port-whitelist` | 仅对指定端口列表启用嗅探。 |

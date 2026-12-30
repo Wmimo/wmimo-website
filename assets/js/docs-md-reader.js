@@ -28,6 +28,8 @@
     { slug: 'lan',           zh: '局域网共享与游戏主机代理',     en: 'LAN Sharing & Console Proxy' },
     { slug: 'dashboard',     zh: '外部控制器与 Web 仪表盘',      en: 'External Controller & Web UI' },
     { slug: 'subscriptions', zh: '订阅管理与远程规则集',         en: 'Subscriptions & Rule Providers' },
+    { slug: 'scripts',       zh: 'JS 脚本与配置覆写',            en: 'JS Scripts & Config Overwrites' },
+    { slug: 'widgets',       zh: '桌面小组件与系统集成',         en: 'Widgets & System Integration' },
     { slug: 'clients',       zh: '客户端生态导航',               en: 'Client Ecosystem Directory' },
     { slug: 'faq',           zh: '常见问题排查 (FAQ)',           en: 'Troubleshooting FAQ' },
     { slug: 'build',         zh: '从源码本地编译',               en: 'Building from Source' },

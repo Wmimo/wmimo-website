@@ -28,8 +28,16 @@ sudo setcap cap_net_admin,cap_net_bind_service=+ep /path/to/wmimo-core
 
 ## 📱 Android 移动端
 
-Android 端由系统级 **VpnService** 原生驱动，首次连接时在弹出的系统 VPN 授权提示中点击「确定」即可，并可在客户端内按应用粒度配置分流。
+Android 端由系统级 **VpnService** 原生驱动，首次连接时在弹出的系统 VPN 授权提示中点击「确定」即可，并可在客户端内按应用粒度配置分流。在 **应用设置 → 启动与连接** 中还支持实时同步的 **始终开启连接**、**开机自动连接**、**唤醒锁（WakeLock）** 与 **从最近任务隐藏**，以及 **4 款桌面小组件**（详见 [桌面小组件与系统集成](?doc=widgets)）。
 
 ## 📱 iOS 移动端
 
 iOS 端基于系统 **NetworkExtension**（`NEPacketTunnelProvider`）框架实现，针对系统严格的 15MB 扩展内存上限做了专门裁剪；首次开启时在系统弹窗中确认「允许添加 VPN 配置」即可接管全机流量。
+
+## ⚙️ 高级 TUN 设置项（v1.5.1.1602）
+
+在 **核心设置 → TUN** 中已补齐以下参数（返回即自动保存）：
+
+- **性能与路由**：`gso`、`gso-max-size`、`route-address`、`route-exclude-address`
+- **网卡与用户过滤**：`include-interface`、`exclude-interface`、`include-uid` / `exclude-uid`（Android / Linux）
+- **原生扩展标志**：`include-all-networks`、`exclude-local-networks`、`exclude-cellular-services`、`exclude-apns`、`exclude-device-communication`、`enforce-routes`、`auto-route-use-sub-ranges-by-default`

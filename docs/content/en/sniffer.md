@@ -33,3 +33,18 @@ sniffer:
     - "+.push.apple.com"
     - "+.apple.com"
 ```
+
+## 📋 Sniffer UI Options
+
+Available under **Core Settings → Sniffer** (all fields completed and saved on pop in v1.5.1.1602):
+
+| Field | Description |
+| --- | --- |
+| `override-destination` | Replace destination address with the sniffed domain. |
+| `force-dns-mapping` | Force sniffing on DNS-mapped connections. |
+| `parse-pure-ip` | Perform deep sniffing on raw IP requests. |
+| `force-domain` | Domains that always undergo sniffing. |
+| `skip-domain` | Domains excluded from sniffing (e.g. IoT, Apple push). |
+| `skip-src-address` | Source IP CIDR ranges to skip. |
+| `skip-dst-address` | Destination IP CIDR ranges to skip. |
+| `port-whitelist` | Only sniff traffic targeting these ports. |

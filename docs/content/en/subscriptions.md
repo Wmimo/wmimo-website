@@ -97,3 +97,9 @@ geox-url:
   geosite: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
   mmdb: "https://testingcf.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/country.mmdb"
 ```
+
+## ⚡ 5. App-Level Subscription Enhancements
+
+- **JS Script Chaining & YAML Overwrites**: Chain multiple global JS scripts with dry-run previews and `#1`/`#2` order badges, plus automatic `overwrite-proxy-groups` / `overwrite-rule-providers` / `overwrite-sub-rules` handling on Android. See [JS Scripts & Config Overwrites](?doc=scripts).
+- **Update Interval**: Configure auto-refresh in days, hours, minutes, or **Disable** (the freeze/black-screen bug on Disable was fixed in **v1.5.1.1602**).
+- **Core Fetch Options**: Customize `global-ua`, `etag-support`, `geodata-loader`, and `geosite-matcher` under Core Basic Settings.
