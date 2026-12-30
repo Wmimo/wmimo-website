@@ -158,7 +158,7 @@
         <div class="docs-track-switcher" role="tablist" aria-label="Documentation Track">
           <button type="button" class="docs-track-btn is-active" data-docs-track="user">
             <span data-i18n="docs.track_user">使用文档</span>
-            <span class="docs-track-count">17</span>
+            <span class="docs-track-count">18</span>
           </button>
           <button type="button" class="docs-track-btn" data-docs-track="dev">
             <span data-i18n="docs.track_dev">开发文档</span>
@@ -178,6 +178,7 @@
           <div class="docs-nav-title" data-i18n="docs.group_core">核心功能与配置</div>
           <ul class="docs-nav-list">
             <li class="docs-nav-item"><a href="?doc=modes" data-doc-link="modes" data-i18n="docs.item_modes">出站与分流模式</a></li>
+            <li class="docs-nav-item"><a href="?doc=traffic-flow" data-doc-link="traffic-flow" data-i18n="docs.item_traffic_flow">Android 流量走向图解</a></li>
             <li class="docs-nav-item"><a href="?doc=tun" data-doc-link="tun" data-i18n="docs.item_tun">TUN 虚拟网卡</a></li>
             <li class="docs-nav-item"><a href="?doc=dns" data-doc-link="dns" data-i18n="docs.item_dns">DNS 与 Fake-IP 防污染</a></li>
             <li class="docs-nav-item"><a href="?doc=rules" data-doc-link="rules" data-i18n="docs.item_rules">高级规则与进程分流</a></li>
@@ -229,7 +230,7 @@
           <!-- Full Documentation Catalog Section (shown on quickstart) -->
           <div class="docs-catalog-section" id="catalog">
             <h2 id="docs-catalog-heading" data-i18n="docs.catalog_heading">📚 知识库完整目录索引</h2>
-            <p class="docs-catalog-subtitle" data-i18n="docs.catalog_sub">全站 17 篇技术实战指南，均以纯 Markdown 源文件维护，覆盖从基础入门到内核调优与跨平台架构的全景知识矩阵。</p>
+            <p class="docs-catalog-subtitle" data-i18n="docs.catalog_sub">全站 18 篇技术实战指南，均以纯 Markdown 源文件维护，覆盖从基础入门到内核调优与跨平台架构的全景知识矩阵。</p>
 
             <div class="docs-catalog-matrix">
               <div class="docs-catalog-group">
@@ -260,6 +261,12 @@
                     <div class="docs-catalog-card-header"><span class="docs-catalog-icon">⚙️</span><span class="docs-catalog-time">3 min</span></div>
                     <h4 data-i18n="docs.item_modes">出站与分流模式</h4>
                     <p data-i18n="docs.card_desc_modes">规则、全局与直连三大出站模式详解及智能延迟测速选路。</p>
+                    <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
+                  </a>
+                  <a href="?doc=traffic-flow" data-doc-link="traffic-flow" class="docs-catalog-card">
+                    <div class="docs-catalog-card-header"><span class="docs-catalog-icon">🔀</span><span class="docs-catalog-time">4 min</span></div>
+                    <h4 data-i18n="docs.item_traffic_flow">Android 流量走向图解</h4>
+                    <p data-i18n="docs.card_desc_traffic_flow">规则/全局/直连 × 分应用代理 × TUN 开关的完整两层流量路径与矩阵对照。</p>
                     <span class="docs-catalog-arrow"><span data-i18n="docs.read_more">阅读 →</span></span>
                   </a>
                   <a href="?doc=tun" data-doc-link="tun" class="docs-catalog-card">
@@ -449,7 +456,7 @@
     <div class="docs-search-dialog">
       <div class="docs-search-input-row">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="text" id="docsGlobalSearchInput" class="docs-search-modal-input" placeholder="搜索使用文档 (17) 与开发文档 (42)..." autocomplete="off" spellcheck="false">
+        <input type="text" id="docsGlobalSearchInput" class="docs-search-modal-input" placeholder="搜索使用文档 (18) 与开发文档 (42)..." autocomplete="off" spellcheck="false">
         <button type="button" class="docs-search-esc-btn" id="docsSearchCloseBtn">ESC</button>
       </div>
       <div class="docs-search-results" id="docsSearchResults" role="listbox"></div>
@@ -461,9 +468,9 @@
     </div>
   </div>
 
-  <script src="../assets/js/i18n.js?v=24"></script>
+  <script src="../assets/js/i18n.js?v=25"></script>
   <script src="../assets/js/main.js?v=6"></script>
   <script src="../assets/js/vendor/mermaid.min.js"></script>
-  <script src="../assets/js/docs-md-reader.js?v=17"></script>
+  <script src="../assets/js/docs-md-reader.js?v=18"></script>
 </body>
 </html>

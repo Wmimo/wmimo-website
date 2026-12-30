@@ -1,6 +1,6 @@
 /**
  * Wmimo Obsidian-Grade Static Markdown Documentation Reader
- * Dual-Track Support: User Docs (17 bilingual .md) + Developer Docs (42 dev-docs/*.md with en/ fallback)
+ * Dual-Track Support: User Docs (18 bilingual .md) + Developer Docs (42 dev-docs/*.md with en/ fallback)
  * Features: Real Mermaid SVG diagrams (auto Dark/Light sync), Obsidian Callouts & Blockquotes,
  * Task Lists, Nested Lists, GFM Tables with alignment, Syntax Highlighting, Auto TOC & Pagination
  */
@@ -19,6 +19,7 @@
   const USER_DOCS_MANIFEST = [
     { slug: 'quickstart',    zh: '快速上手指南',                 en: 'Quick Start Guide' },
     { slug: 'modes',         zh: '出站与分流模式',               en: 'Outbound & Routing Modes' },
+    { slug: 'traffic-flow',  zh: 'Android 流量走向图解',          en: 'Android Traffic Flow Guide' },
     { slug: 'tun',           zh: 'TUN 虚拟网卡',                 en: 'TUN Virtual Network Interface' },
     { slug: 'dns',           zh: 'DNS 与 Fake-IP 防污染',        en: 'DNS & Fake-IP Anti-Pollution' },
     { slug: 'rules',         zh: '高级规则与进程分流',           en: 'Advanced Rules & Process Routing' },
