@@ -1,6 +1,6 @@
 /**
  * Wmimo Obsidian-Grade Static Markdown Documentation Reader
- * Dual-Track Support: User Docs (15 bilingual .md) + Developer Docs (42 dev-docs/*.md)
+ * Dual-Track Support: User Docs (17 bilingual .md) + Developer Docs (42 dev-docs/*.md with en/ fallback)
  * Features: Real Mermaid SVG diagrams (auto Dark/Light sync), Obsidian Callouts & Blockquotes,
  * Task Lists, Nested Lists, GFM Tables with alignment, Syntax Highlighting, Auto TOC & Pagination
  */
@@ -1035,25 +1035,43 @@
       : (VALID_USER_SLUGS.has(id) ? id : 'quickstart');
     const lang = getLang();
     const fetchUrl = resolvedTrack === 'dev'
-      ? `dev-docs/${resolvedId}`
+      ? (lang === 'en' ? `dev-docs/en/${resolvedId}` : `dev-docs/${resolvedId}`)
       : `content/${lang}/${resolvedId}.md`;
-    const cacheKey = `${resolvedTrack}:${fetchUrl}`;
+    const fallbackUrl = (resolvedTrack === 'dev' && lang === 'en')
+      ? `dev-docs/${resolvedId}`
+      : null;
+    const cacheKey = `${resolvedTrack}:${lang}:${resolvedId}`;
 
     if (mdCache.has(cacheKey)) {
-      return Promise.resolve({ mdText: mdCache.get(cacheKey), fetchUrl, lang });
+      const cached = mdCache.get(cacheKey);
+      return Promise.resolve({
+        mdText: cached.text ?? cached,
+        fetchUrl: cached.fetchUrl ?? fetchUrl,
+        lang,
+        isFallback: Boolean(cached.isFallback),
+      });
     }
     if (inFlightFetches.has(cacheKey)) {
       return inFlightFetches.get(cacheKey);
     }
 
-    const req = fetch(fetchUrl)
+    const doFetch = (url, isFallback) => fetch(url)
       .then(resp => {
         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
         return resp.text();
       })
       .then(text => {
-        mdCache.set(cacheKey, text);
-        return { mdText: text, fetchUrl, lang };
+        const entry = { text, fetchUrl: url, lang, isFallback };
+        mdCache.set(cacheKey, entry);
+        return { mdText: text, fetchUrl: url, lang, isFallback };
+      });
+
+    const req = doFetch(fetchUrl, false)
+      .catch(err => {
+        if (fallbackUrl) {
+          return doFetch(fallbackUrl, true);
+        }
+        throw err;
       })
       .finally(() => {
         inFlightFetches.delete(cacheKey);
@@ -1095,10 +1113,12 @@
     }
 
     let mdText;
+    let isFallback = false;
     try {
       const res = await fetchDocMarkdown(resolvedTrack, resolvedId);
       if (loadSeq !== activeLoadSeq) return;
       mdText = res.mdText;
+      isFallback = Boolean(res.isFallback);
     } catch (err) {
       if (loadSeq !== activeLoadSeq) return;
       const failUrl = resolvedTrack === 'dev' ? `dev-docs/${resolvedId}` : `content/${lang}/${resolvedId}.md`;
@@ -1106,8 +1126,12 @@
       return;
     }
 
+    const fallbackBanner = isFallback
+      ? `<div class="obsidian-callout obsidian-callout-note" style="margin-bottom:1.25rem;"><div class="obsidian-callout-title"><span>🌐 Language Fallback</span></div><div class="obsidian-callout-content"><p>This developer guide is not yet translated into English. Showing the Chinese original.</p></div></div>`
+      : '';
+
     bodyEl.classList.remove('is-leaving', 'is-entering');
-    bodyEl.innerHTML = parseMarkdown(mdText, { track: resolvedTrack, id: resolvedId });
+    bodyEl.innerHTML = fallbackBanner + parseMarkdown(mdText, { track: resolvedTrack, id: resolvedId });
     window.requestAnimationFrame(() => {
       if (loadSeq === activeLoadSeq) bodyEl.classList.add('is-entering');
     });

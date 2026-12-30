@@ -6,7 +6,7 @@
 
 - **视觉与动效令牌（Design Tokens）**：由 `ThemeDefine` 统一声明品牌色、中性暗黑面层级、4 级圆角、3 档动效时长与曲线，并由 `Themes`（`ChangeNotifier`）与 `ThemeDataLight` / `ThemeDataDark` 编译为 Material 3 `ThemeData`，同时通过 `NativeThemeHelper` 同步原生窗口/状态栏外观。
 - **自适应双端导航壳层（Responsive Shell）**：`HomeScreen` 以视口宽度 `640.0` 为断点（`MediaQuery.of(context).size.width >= 640`），在桌面/宽屏呈现 **左侧 180px 固定侧边栏 + 右侧工作区（`DesktopWindowCaptionBar` + `AnimatedIndexedStack`）**，在移动端/窄屏呈现 **无边框顶栏 + `AnimatedIndexedStack` + 底部 5 标签导航栏**。每个 Tab 内部挂载独立 `_TabNavigator`（各自拥有 `GlobalKey<NavigatorState>`），实现互不干扰的嵌套路由栈。
-- **首次启动两步引导流（Two-Step Onboarding）**：`HomeScreen.afterFirstLayout` 异步检查 `LocalStorage` 中的 `first_launch_language_selected` 与 `userAgreementAgreedKey`，按需全屏弹出 `WelcomeLanguageScreen`，完成「第 1 步：10 国语言实时切换 -> 第 2 步：对应语种用户协议阅读与同意/退出」闭环。
+- **首次启动两步引导流（Two-Step Onboarding）**：`HomeScreen.afterFirstLayout` 异步检查 `LocalStorage` 中的 `first_launch_language_selected` 与 `userAgreementAgreedKey`，按需全屏弹出 `WelcomeLanguageScreen`，完成「第 1 步：14 种语言实时切换 -> 第 2 步：对应语种用户协议阅读与同意/退出」闭环。
 
 > **架构边界**：`ThemeDefine` 与 `HomeScreen` 仅负责视觉定义、Tab 路由调度、全局生命周期与 VPN 状态展示，不直接执行核心代理启停（通过 `VpnActionHandler` 回调委托给仪表盘）或配置序列化（委托给 `SettingManager` 与 `LocalStorage`）。
 
@@ -191,7 +191,7 @@ await Navigator.push(
 ```
 
 `WelcomeLanguageScreen` 内部以 `_kWideBreakpoint = 760.0` 区分宽屏双栏（左侧品牌 + 垂直双步 Stepper + 隐私摘要卡片，右侧交互舞台）与窄屏紧凑布局（顶部 `1 / 2` 胶囊徽标 + 水平进度条，底部固定操作栏）：
-1. **Step 1（`_currentStep == 0`）**：渲染 10 国语言网格（`zh-CN`、`zh-TW`、`en`、`ja`、`ko`、`ru`、`es`、`de`、`fa`、`ar`），点击卡片立即调用 `LocaleSettings.setLocale(item.locale)` 实现引导界面实时热切换；点击下一步（`Key('onboarding_next_button')`）持久化语言并进入 Step 2。
+1. **Step 1（`_currentStep == 0`）**：渲染 14 种语言网格（`zh-CN`、`zh-TW`、`zh-HK`、`en`、`ja`、`ko`、`ru`、`es`、`de`、`fr`、`pt`、`tr`、`fa`、`ar`），点击卡片立即调用 `LocaleSettings.setLocale(item.locale)` 实现引导界面实时热切换；点击下一步（`Key('onboarding_next_button')`）持久化语言并进入 Step 2。
 2. **Step 2（`_currentStep == 1`）**：调用 `AssetsUtils.loadUserAgreement(_selectedLocale)` 按当前选中语言加载 `assets/txts/user_agreement_*.txt`；提供返回上一步（`Key('onboarding_back_to_language')`）、不同意并退出（`Key('onboarding_disagree_button')`，触发 `ServicesBinding.instance.exitApplication` + `exit(0)`）以及同意并继续（`Key('onboarding_agree_button')`）。
 
 ---
