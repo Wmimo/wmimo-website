@@ -17,3 +17,8 @@ In the **Proxy** sidebar tab, click the benchmark button at the top right to mea
 - **Green Tag (< 80ms)**: Low-latency node;
 - **Yellow Tag (80ms ~ 180ms)**: Moderate-latency node;
 - **Red Tag (> 180ms or Timeout)**: High-latency or unreachable node.
+
+## 🧭 Sidebar Navigation & Core Routing Options
+
+- Desktop and tablet layouts support a **collapsible / auto-compact sidebar** with smooth single-pass transitions.
+- To bind a specific outbound interface or set a policy routing mark, configure `interface-name` and `routing-mark` under **Core Basic Settings**.

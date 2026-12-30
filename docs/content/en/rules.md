@@ -40,3 +40,5 @@ rules:
 | `GEOSITE` | `GEOSITE,bilibili,DIRECT` | Matches against pre-compiled GeoSite domain lists. |
 | `GEOIP` | `GEOIP,CN,DIRECT` | Routes based on target IP geographical country code. |
 | `AND / OR / NOT` | `AND,((GEOIP,CN),(DST-PORT,443)),DIRECT` | Multi-conditional composite boolean logic. |
+
+> **Tip**: Non-empty `rule-providers`, `sub-rules`, and `proxy-groups` sections in YAML overwrites automatically enable the matching `overwrite-*` flags. See [JS Scripts & Config Overwrites](?doc=scripts).

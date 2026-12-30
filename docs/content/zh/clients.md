@@ -28,6 +28,6 @@
 
 - **Windows 用户**：推荐 **Wmimo**（Flutter + Mihomo 核心，内置 Wintun 驱动与完整系统托盘交互）或 [FlClash](https://github.com/chen08209/FlClash/releases)。
 - **macOS 用户**：推荐 **Wmimo**（Apple Silicon 与 Intel 通用二进制，原生支持状态栏控制与 `utun` 接管）或 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases)。
-- **Linux 用户**：推荐 **Wmimo**（提供 Deb、RPM、AppImage、Arch 与 Tarball 多发行版构建产物）。
-- **Android 用户**：推荐 **Wmimo**（原生 VpnService 驱动，支持分应用代理与手机/电视盒适配）或 [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid/releases)。
+- **Linux 用户**：推荐 **Wmimo**（同时提供 `x64` 与 `arm64` 的 Deb、RPM、AppImage、Arch 与 Tarball 构建产物）。
+- **Android 用户**：推荐 **Wmimo**（原生 VpnService 驱动，支持分应用代理、4 款桌面小组件、实时系统连接设置、手机/电视盒适配，并提供分架构 APK 与 `.aab`）或 [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid/releases)。
 - **iOS 用户**：可选择 **Wmimo** 通用 `.ipa`（适配 TrollStore 与第三方自签名，严控扩展内存占用），或使用 App Store 内的 [Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118)、[Surge for iOS](https://apps.apple.com/us/app/surge-5/id1442620678)。

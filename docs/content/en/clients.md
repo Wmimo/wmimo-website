@@ -28,6 +28,6 @@ Comprehensive directory of active and classic Clash/Mihomo clients for cross-pla
 
 - **Windows**: Recommended **Wmimo** (Flutter + Mihomo core with bundled Wintun driver and system tray) or [FlClash](https://github.com/chen08209/FlClash/releases).
 - **macOS**: Recommended **Wmimo** (Universal Apple Silicon & Intel binary with menu bar controls and `utun` support) or [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev/releases).
-- **Linux**: Recommended **Wmimo** (prebuilt Deb, RPM, AppImage, Arch, and Tarball packages).
-- **Android**: Recommended **Wmimo** (native VpnService with per-app proxy and Android TV support) or [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid/releases).
+- **Linux**: Recommended **Wmimo** (prebuilt `x64` & `arm64` Deb, RPM, AppImage, Arch, and Tarball packages).
+- **Android**: Recommended **Wmimo** (native VpnService with per-app proxy, 4 home screen widgets, live native connect/boot/wake-lock settings, Android TV support, split APKs, and `.aab`) or [Clash Meta for Android](https://github.com/MetaCubeX/ClashMetaForAndroid/releases).
 - **iOS**: Choose the universal **Wmimo** `.ipa` (works with TrollStore & sideloading under the 15MB extension ceiling), or App Store clients like [Shadowrocket](https://apps.apple.com/us/app/shadowrocket/id932747118) and [Surge for iOS](https://apps.apple.com/us/app/surge-5/id1442620678).

@@ -4,8 +4,9 @@
 
 ## 🛠️ 环境要求
 
-- **Flutter SDK**: `>= 3.35.0`
+- **Flutter SDK**: `>= 3.35.0`（CI 当前锁定 `3.47.9`）
 - **Dart SDK**: `>= 3.12.2`
+- **Go**: `1.26`（仅构建 macOS / iOS 核心时必需）
 - **Windows**: Visual Studio 2022 C++ 桌面开发工作负载
 - **macOS / iOS**: Xcode 15+ 与 CocoaPods 工具链（仅限在 macOS 主机编译）
 - **Linux**: `gtk3`, `clang`, `cmake`, `ninja-build`
@@ -41,10 +42,12 @@ flutter build macos --release
 
 # Linux Release (一键打包 Deb, RPM, AppImage, Arch 与 Tarball)
 flutter build linux --release
-bash tool/package_linux.sh v1.4.16.1542
+bash tool/package_linux.sh v1.5.1.1602
 
-# Android Release (生成 APK 安装包)
-flutter build apk --release
+# Android Release (分架构 / 通用 APK 与 Google Play AAB)
+flutter build apk --release --flavor standard --split-per-abi
+flutter build apk --release --flavor standard
+flutter build appbundle --release --flavor standard
 
 # iOS Release (构建无签名通用 IPA，供自签或 TrollStore 使用)
 flutter build ipa --release --no-codesign

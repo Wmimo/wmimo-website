@@ -40,3 +40,5 @@ rules:
 | `GEOSITE` | `GEOSITE,bilibili,DIRECT` | 基于 GeoSite 预打包域名列表。 |
 | `GEOIP` | `GEOIP,CN,DIRECT` | 根据目标 IP 地理归属分流。 |
 | `AND / OR / NOT` | `AND,((GEOIP,CN),(DST-PORT,443)),DIRECT` | 多条件复合逻辑运算。 |
+
+> **提示**：在 YAML 配置覆写中定义了非空的 `rule-providers`、`sub-rules` 或 `proxy-groups` 时，Wmimo 会自动开启对应的 `overwrite-*` 标志，无需手动补写。详见 [JS 脚本与配置覆写](?doc=scripts)。
