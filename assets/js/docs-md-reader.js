@@ -1061,6 +1061,10 @@
         return resp.text();
       })
       .then(text => {
+        const trimmed = text.trimStart().toLowerCase();
+        if (trimmed.startsWith('<!doctype html') || trimmed.startsWith('<html')) {
+          throw new Error('HTML fallback returned instead of Markdown');
+        }
         const entry = { text, fetchUrl: url, lang, isFallback };
         mdCache.set(cacheKey, entry);
         return { mdText: text, fetchUrl: url, lang, isFallback };
