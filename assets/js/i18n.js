@@ -135,6 +135,7 @@
       'footer.nav_title': '页面导航',
       'footer.support_title': '联系与支持',
       'footer.releases': '版本发布',
+      'footer.tg_releases': '发布频道 (Telegram)',
       'footer.issues': '问题反馈',
       'footer.source_code': 'GitHub 源码',
       'footer.privacy': '隐私政策',
@@ -276,6 +277,7 @@
       'dl.cmd_mac_label': 'macOS 首次运行如遇 Gatekeeper 拦截（移除隔离属性）：',
       'dl.cmd_linux_label': 'Linux 赋予 AppImage 执行权限并直接启动：',
       'dl.btn_copy': '复制',
+      'dl.quick_tg_releases': 'Telegram 发布频道',
 
       // Community & Sponsor Page (About & Open Source Support)
       'community.hero_badge': '关于 Wmimo 与开源支持',
@@ -1366,6 +1368,7 @@
       'footer.nav_title': 'Navigation',
       'footer.support_title': 'Contact & Support',
       'footer.releases': 'Releases',
+      'footer.tg_releases': 'Release Channel (Telegram)',
       'footer.issues': 'Issue Tracker',
       'footer.source_code': 'Source Code',
       'footer.privacy': 'Privacy Policy',
@@ -1507,6 +1510,7 @@
       'dl.cmd_mac_label': 'If macOS Gatekeeper blocks first launch (remove quarantine flag):',
       'dl.cmd_linux_label': 'Make the AppImage executable and launch it:',
       'dl.btn_copy': 'Copy',
+      'dl.quick_tg_releases': 'Telegram Release Channel',
 
       // Community & Sponsor Page (About & Open Source Support)
       'community.hero_badge': 'About Wmimo & Open Source',

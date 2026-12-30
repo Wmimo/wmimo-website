@@ -1892,6 +1892,9 @@
     font-size: 0.77rem;
     line-height: 1.3;
   }
+  .dl-quick-link-item:last-child {
+    grid-column: 1 / -1;
+  }
   .dl-quick-link-item svg {
     flex-shrink: 0;
     width: 15px;
