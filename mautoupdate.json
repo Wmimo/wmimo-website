@@ -535,9 +535,9 @@
   },
   {
     "platform": "macos",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-macOS-universal-v1.5.1.1602.dmg",
-    "sha256": "9438f44c3c1281fa244d9d907e1f3887655a6ae13d93544f596c3ce5b11de1fc",
+    "version": "1.5.2.1603",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.2.1603/Wmimo-macOS-universal-v1.5.2.1603.dmg",
+    "sha256": "39d8025c795a68941c39109d5580426100d99f07d9723f272983a1ce80ca1acb",
     "abis": [
       "arm64",
       "x86_64",
