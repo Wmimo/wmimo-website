@@ -1,9 +1,9 @@
 [
   {
     "platform": "windows",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Windows-arm64-Setup-v1.5.1.1602.exe",
-    "sha256": "772ea485a71a4d67c57dcaf637857d56cd7f04a93ae85aa042c9204263e40153",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Windows-arm64-Setup-v1.5.4.1605.exe",
+    "sha256": "1a21f64409c77e2ad24f71b4b5ffe01e8681c3963b016c78b16e242b313a23e5",
     "abis": [
       "arm64",
       "aarch64"
@@ -17,9 +17,9 @@
   },
   {
     "platform": "windows",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Windows-x64-Setup-v1.5.1.1602.exe",
-    "sha256": "4f9913d904fc05743886ef70bc6c9b7878f52b63a90f4227fea633c120aea1cf",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Windows-x64-Setup-v1.5.4.1605.exe",
+    "sha256": "864347bfa556f16ff656296a954a8fae41911519ae62f3fea36b80450a5dbd27",
     "abis": [
       "x86_64",
       "x64",
@@ -34,9 +34,9 @@
   },
   {
     "platform": "android",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Android-arm64-v8a-v1.5.1.1602.apk",
-    "sha256": "2dd84fda7a1fee0b8c2bbd147360198cafdbe8bb115025e35dc7ee49136912d6",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Android-arm64-v8a-v1.5.4.1605.apk",
+    "sha256": "d5a0bb2f88ae0b452b8a29ec0b54bb62ded47937d816c2666bba3a367312789f",
     "abis": [
       "arm64-v8a"
     ],
@@ -49,9 +49,9 @@
   },
   {
     "platform": "android",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Android-armeabi-v7a-v1.5.1.1602.apk",
-    "sha256": "a25369ae818230ffa0cc97ef2dc1195279edb4c8308ca402d58e9a2efb819896",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Android-armeabi-v7a-v1.5.4.1605.apk",
+    "sha256": "5dd78579372d4b0562c7aafa3cf1278da314ead7dc7a40282fd8f49a55d83db6",
     "abis": [
       "armeabi-v7a"
     ],
@@ -64,9 +64,9 @@
   },
   {
     "platform": "android",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Android-x86_64-v1.5.1.1602.apk",
-    "sha256": "d973bc99f4a6cda3529efc9faba19a64cb536f2d9dbb70d7ffc7479beed157de",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Android-x86_64-v1.5.4.1605.apk",
+    "sha256": "f1c1fd2acea879ec7d51e5e86afb54fe941919265fee88b665853eff1c3e9a9b",
     "abis": [
       "x86_64"
     ],
@@ -79,9 +79,9 @@
   },
   {
     "platform": "android",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Android-universal-v1.5.1.1602.apk",
-    "sha256": "e184e0e81c28ca16c5575379d13ce8109e397cad1071da0d29bb3e00d5745597",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Android-universal-v1.5.4.1605.apk",
+    "sha256": "28c5d51869881f1e7b84f58778de794de0d9ca5b08eca6f1f0d40e849f5f76f7",
     "abis": [
       "*"
     ],
@@ -94,9 +94,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-arm64-v1.5.1.1602.deb",
-    "sha256": "0102815fc5170e2781c0fccd0a41ef908cf4be28eeef934a616945b00f101162",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.deb",
+    "sha256": "babb78947039a42c0bb076dc00064dcb1f5ff09dbb13fdb87cf5504cc03cba13",
     "abis": [
       "arm64",
       "aarch64"
@@ -110,9 +110,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-x64-v1.5.1.1602.deb",
-    "sha256": "6b2cf7f58d5683be6a4cd25470c4af2d31de461d37f4a93d1be10f2ee50b9417",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.deb",
+    "sha256": "c728e39a6212cfaabf7a0d79869fc5cc12371b0d72524b3a34302c8f48d4d515",
     "abis": [
       "x86_64",
       "x64",
@@ -127,9 +127,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-arm64-v1.5.1.1602.rpm",
-    "sha256": "964e5459bb1144b0d6d806cfb81434b9562af488b324fd5c889e8849e2ac74d5",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.rpm",
+    "sha256": "d7bed8684a6f3b73a83b903bd1d7d1f5b8c824f433909d1dad20fcdda5d0c55c",
     "abis": [
       "arm64",
       "aarch64"
@@ -143,9 +143,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-x64-v1.5.1.1602.rpm",
-    "sha256": "a5233259fa2987ab04344ff6c0bcf33c735d69abe33559f1f925af3da224eb15",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.rpm",
+    "sha256": "75bff70c3163bb6fd8de0109aa875393ee569e63183531f3a3fd94d2cc8138e0",
     "abis": [
       "x86_64",
       "x64",
@@ -160,9 +160,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-arm64-v1.5.1.1602.AppImage",
-    "sha256": "1b21160be9c3c477296b3e88ae96e35bc7fef2d431168a83d14cd1d1bb9ae9f7",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.AppImage",
+    "sha256": "70c501883fa3e57d988fc3163daf90323e9ad99659f45eb7b8b7ea9608019e32",
     "abis": [
       "arm64",
       "aarch64"
@@ -176,9 +176,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-x64-v1.5.1.1602.AppImage",
-    "sha256": "916b9867b2dfdc6225600dbfc0dd67c516afbcf5bb05c4e20da57aa6b6225975",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.AppImage",
+    "sha256": "fa91d0f107ac03a755ab4ace08ff6fa73a42ad3455e300ef6a7d8c07bb09567b",
     "abis": [
       "x86_64",
       "x64",
@@ -193,9 +193,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-arm64-v1.5.1.1602.pkg.tar.zst",
-    "sha256": "6e8c800a9aeced1f035fe749f184b6c0a8c8bcb7f5e54b9dfd3a749cf7923b4f",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.pkg.tar.zst",
+    "sha256": "04b4d12df6c06e07b8d152f66b67aa707b7186e1d2d0913c6c70f3deacffd31b",
     "abis": [
       "arm64",
       "aarch64"
@@ -209,9 +209,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-x64-v1.5.1.1602.pkg.tar.zst",
-    "sha256": "a3b5f651fe8c2303fa31dd4681078332daf31f42f9f12c53f6cbc22653e36e58",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.pkg.tar.zst",
+    "sha256": "ffd1911a6b474817bbed7b5a6380c9359d97511060b35e06537bccdf7d1756d6",
     "abis": [
       "x86_64",
       "x64",
@@ -226,9 +226,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-arm64-v1.5.1.1602.deb",
-    "sha256": "0102815fc5170e2781c0fccd0a41ef908cf4be28eeef934a616945b00f101162",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.deb",
+    "sha256": "babb78947039a42c0bb076dc00064dcb1f5ff09dbb13fdb87cf5504cc03cba13",
     "abis": [
       "arm64",
       "aarch64"
@@ -242,9 +242,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.1.1602",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.1.1602/Wmimo-Linux-x64-v1.5.1.1602.deb",
-    "sha256": "6b2cf7f58d5683be6a4cd25470c4af2d31de461d37f4a93d1be10f2ee50b9417",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.deb",
+    "sha256": "c728e39a6212cfaabf7a0d79869fc5cc12371b0d72524b3a34302c8f48d4d515",
     "abis": [
       "x86_64",
       "x64",
@@ -277,9 +277,9 @@
   },
   {
     "platform": "windows",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Windows-arm64-Setup-v1.5.3.1604.exe",
-    "sha256": "aadbf80363f4a5c0863bc2cf248bd90db4810c4a712e2fbeccefe0a95662cb63",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Windows-arm64-Setup-v1.5.4.1605.exe",
+    "sha256": "1a21f64409c77e2ad24f71b4b5ffe01e8681c3963b016c78b16e242b313a23e5",
     "abis": [
       "arm64",
       "aarch64"
@@ -293,9 +293,9 @@
   },
   {
     "platform": "windows",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Windows-x64-Setup-v1.5.3.1604.exe",
-    "sha256": "234d9573ba4ff3531ec3b1786810dcf4b4bee2c3ca147673c300bf131065cb38",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Windows-x64-Setup-v1.5.4.1605.exe",
+    "sha256": "864347bfa556f16ff656296a954a8fae41911519ae62f3fea36b80450a5dbd27",
     "abis": [
       "x86_64",
       "x64",
@@ -310,9 +310,9 @@
   },
   {
     "platform": "android",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Android-arm64-v8a-v1.5.3.1604.apk",
-    "sha256": "61cb781aa66c0116a2bf8abf094cd095a227ff76d10374cdb883be79d81a2312",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Android-arm64-v8a-v1.5.4.1605.apk",
+    "sha256": "d5a0bb2f88ae0b452b8a29ec0b54bb62ded47937d816c2666bba3a367312789f",
     "abis": [
       "arm64-v8a"
     ],
@@ -325,9 +325,9 @@
   },
   {
     "platform": "android",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Android-armeabi-v7a-v1.5.3.1604.apk",
-    "sha256": "0b8daffbd0c8c477ab107441ae28b70f0417fe213682720b50b5d7c11c0a6532",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Android-armeabi-v7a-v1.5.4.1605.apk",
+    "sha256": "5dd78579372d4b0562c7aafa3cf1278da314ead7dc7a40282fd8f49a55d83db6",
     "abis": [
       "armeabi-v7a"
     ],
@@ -340,9 +340,9 @@
   },
   {
     "platform": "android",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Android-x86_64-v1.5.3.1604.apk",
-    "sha256": "c7f3c281ec5c81c5e4e2126bfc0ea153a28e9eaaf1c739659e9352953c377026",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Android-x86_64-v1.5.4.1605.apk",
+    "sha256": "f1c1fd2acea879ec7d51e5e86afb54fe941919265fee88b665853eff1c3e9a9b",
     "abis": [
       "x86_64"
     ],
@@ -355,9 +355,9 @@
   },
   {
     "platform": "android",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Android-universal-v1.5.3.1604.apk",
-    "sha256": "26e05b6d14c2d12bb3db98e2e72e9c290da203ab9e4d6bf2c64776f2d4b61a7b",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Android-universal-v1.5.4.1605.apk",
+    "sha256": "28c5d51869881f1e7b84f58778de794de0d9ca5b08eca6f1f0d40e849f5f76f7",
     "abis": [
       "*"
     ],
@@ -370,9 +370,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-arm64-v1.5.3.1604.deb",
-    "sha256": "ed73f662a68237329205dedc60ff7e541c9b76fb9ef7feb313f3ebc05f12c015",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.deb",
+    "sha256": "babb78947039a42c0bb076dc00064dcb1f5ff09dbb13fdb87cf5504cc03cba13",
     "abis": [
       "arm64",
       "aarch64"
@@ -386,9 +386,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-x64-v1.5.3.1604.deb",
-    "sha256": "b7b67414a62e77ceed15ce11720b52d55023085ec3902d796f2f7a27821a9a37",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.deb",
+    "sha256": "c728e39a6212cfaabf7a0d79869fc5cc12371b0d72524b3a34302c8f48d4d515",
     "abis": [
       "x86_64",
       "x64",
@@ -403,9 +403,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-arm64-v1.5.3.1604.rpm",
-    "sha256": "e4ecc068e585204f4bf18edbc62d023409dc1bac1348b5c79fa738154ce09c5a",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.rpm",
+    "sha256": "d7bed8684a6f3b73a83b903bd1d7d1f5b8c824f433909d1dad20fcdda5d0c55c",
     "abis": [
       "arm64",
       "aarch64"
@@ -419,9 +419,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-x64-v1.5.3.1604.rpm",
-    "sha256": "ee71f89d8ab3f122ec6370910115d3c9f514bf6c0f64dfbe28acc3bc517e828f",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.rpm",
+    "sha256": "75bff70c3163bb6fd8de0109aa875393ee569e63183531f3a3fd94d2cc8138e0",
     "abis": [
       "x86_64",
       "x64",
@@ -436,9 +436,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-arm64-v1.5.3.1604.AppImage",
-    "sha256": "f097cbea972be763ec61473faf9d55330cd964f33a957ce890b62c31eaafa55e",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.AppImage",
+    "sha256": "70c501883fa3e57d988fc3163daf90323e9ad99659f45eb7b8b7ea9608019e32",
     "abis": [
       "arm64",
       "aarch64"
@@ -452,9 +452,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-x64-v1.5.3.1604.AppImage",
-    "sha256": "3fd3991fae39d178de85ec80b8a128699359eabc04564f42618170c59224d6ed",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.AppImage",
+    "sha256": "fa91d0f107ac03a755ab4ace08ff6fa73a42ad3455e300ef6a7d8c07bb09567b",
     "abis": [
       "x86_64",
       "x64",
@@ -469,9 +469,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-arm64-v1.5.3.1604.pkg.tar.zst",
-    "sha256": "e6de47748aa0d6bc3df2fd2bc6a8e8f48920534dbc465fbff8c871e0486708a4",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.pkg.tar.zst",
+    "sha256": "04b4d12df6c06e07b8d152f66b67aa707b7186e1d2d0913c6c70f3deacffd31b",
     "abis": [
       "arm64",
       "aarch64"
@@ -485,9 +485,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-x64-v1.5.3.1604.pkg.tar.zst",
-    "sha256": "12697c2762351bc66373b71c9fb0defbfba359f4909658df952193816cd3759e",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.pkg.tar.zst",
+    "sha256": "ffd1911a6b474817bbed7b5a6380c9359d97511060b35e06537bccdf7d1756d6",
     "abis": [
       "x86_64",
       "x64",
@@ -502,9 +502,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-arm64-v1.5.3.1604.deb",
-    "sha256": "ed73f662a68237329205dedc60ff7e541c9b76fb9ef7feb313f3ebc05f12c015",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-arm64-v1.5.4.1605.deb",
+    "sha256": "babb78947039a42c0bb076dc00064dcb1f5ff09dbb13fdb87cf5504cc03cba13",
     "abis": [
       "arm64",
       "aarch64"
@@ -518,9 +518,9 @@
   },
   {
     "platform": "linux",
-    "version": "1.5.3.1604",
-    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.3.1604/Wmimo-Linux-x64-v1.5.3.1604.deb",
-    "sha256": "b7b67414a62e77ceed15ce11720b52d55023085ec3902d796f2f7a27821a9a37",
+    "version": "1.5.4.1605",
+    "url": "https://github.com/Wmimo/Wmimo/releases/download/v1.5.4.1605/Wmimo-Linux-x64-v1.5.4.1605.deb",
+    "sha256": "c728e39a6212cfaabf7a0d79869fc5cc12371b0d72524b3a34302c8f48d4d515",
     "abis": [
       "x86_64",
       "x64",

@@ -1,14 +1,16 @@
 /**
  * Smart OS Detection, Direct Release Asset Engine & Download Center Controller for Wmimo
- * Version: v1.5.1.1602
+ * Version: v1.5.4.1605
  * Supports dynamic i18n re-rendering, platform/arch filtering, and one-click SHA-256 copy
  */
 
 (function() {
   'use strict';
 
-  const RELEASE_TAG = 'v1.5.1.1602';
+  const RELEASE_TAG = 'v1.5.4.1605';
   const BASE_URL = `https://github.com/Wmimo/Wmimo/releases/download/${RELEASE_TAG}`;
+  const MACOS_RELEASE_TAG = 'v1.5.1.1602';
+  const MACOS_BASE_URL = `https://github.com/Wmimo/Wmimo/releases/download/${MACOS_RELEASE_TAG}`;
 
   // Standard Official SVG Brand Logos
   const SVG_ICONS = {
@@ -40,8 +42,8 @@
         file: `Wmimo-Android-arm64-v8a-${RELEASE_TAG}.apk`,
         url: `${BASE_URL}/Wmimo-Android-arm64-v8a-${RELEASE_TAG}.apk`,
         ext: '.apk',
-        size: '48.43 MB',
-        sha: '2dd84fda7a1fee0b8c2bbd147360198cafdbe8bb115025e35dc7ee49136912d6',
+        size: '48.52 MB',
+        sha: 'd5a0bb2f88ae0b452b8a29ec0b54bb62ded47937d816c2666bba3a367312789f',
         altUrl: `${BASE_URL}/Wmimo-Android-universal-${RELEASE_TAG}.apk`,
         altZh: '获取全架构通用版 (Universal APK)',
         altEn: 'Download Universal APK'
@@ -59,8 +61,8 @@
         file: `Wmimo-iOS-universal-${RELEASE_TAG}.ipa`,
         url: `${BASE_URL}/Wmimo-iOS-universal-${RELEASE_TAG}.ipa`,
         ext: '.ipa',
-        size: '39.56 MB',
-        sha: 'fe1c65bac910edfa3cf717d4a6f8b99269916b3641ba0d471b50cd0689621f2d',
+        size: '39.67 MB',
+        sha: '6abf88f6df1bcd215ee29e5f618b6cd12adf5311ace8a541f29a01d86ba885f7',
         altUrl: '#platform-ios',
         altZh: '查看 iOS 安装说明',
         altEn: 'View iOS Details'
@@ -75,12 +77,12 @@
         pkgEn: 'Universal DMG (Apple Silicon & Intel)',
         descZh: 'macOS 12.0+ · Universal 双架构原生 · 支持状态栏速率与 utun 网卡',
         descEn: 'macOS 12.0+ · Universal Binary (M1–M4 & Intel) · Native utun Adapter',
-        file: `Wmimo-macOS-universal-${RELEASE_TAG}.dmg`,
-        url: `${BASE_URL}/Wmimo-macOS-universal-${RELEASE_TAG}.dmg`,
+        file: `Wmimo-macOS-universal-${MACOS_RELEASE_TAG}.dmg`,
+        url: `${MACOS_BASE_URL}/Wmimo-macOS-universal-${MACOS_RELEASE_TAG}.dmg`,
         ext: '.dmg',
         size: '95.47 MB',
         sha: '9438f44c3c1281fa244d9d907e1f3887655a6ae13d93544f596c3ce5b11de1fc',
-        altUrl: `${BASE_URL}/Wmimo-macOS-universal-${RELEASE_TAG}.zip`,
+        altUrl: `${MACOS_BASE_URL}/Wmimo-macOS-universal-${MACOS_RELEASE_TAG}.zip`,
         altZh: '获取免挂载归档包 (.zip)',
         altEn: 'Download App Archive (.zip)'
       };
@@ -97,8 +99,8 @@
         file: `Wmimo-Linux-x64-${RELEASE_TAG}.deb`,
         url: `${BASE_URL}/Wmimo-Linux-x64-${RELEASE_TAG}.deb`,
         ext: '.deb',
-        size: '40.95 MB',
-        sha: '6b2cf7f58d5683be6a4cd25470c4af2d31de461d37f4a93d1be10f2ee50b9417',
+        size: '41.02 MB',
+        sha: 'c728e39a6212cfaabf7a0d79869fc5cc12371b0d72524b3a34302c8f48d4d515',
         altUrl: `${BASE_URL}/Wmimo-Linux-x64-${RELEASE_TAG}.AppImage`,
         altZh: '获取通用单文件版 (.AppImage)',
         altEn: 'Download Portable (.AppImage)'
@@ -116,8 +118,8 @@
       file: `Wmimo-Windows-x64-Setup-${RELEASE_TAG}.exe`,
         url: `${BASE_URL}/Wmimo-Windows-x64-Setup-${RELEASE_TAG}.exe`,
         ext: '.exe',
-        size: '41.21 MB',
-        sha: '4f9913d904fc05743886ef70bc6c9b7878f52b63a90f4227fea633c120aea1cf',
+        size: '41.27 MB',
+        sha: '864347bfa556f16ff656296a954a8fae41911519ae62f3fea36b80450a5dbd27',
       altUrl: `${BASE_URL}/Wmimo-Windows-x64-${RELEASE_TAG}.zip`,
       altZh: '获取便携免安装版 (.zip)',
       altEn: 'Download Portable (.zip)'
