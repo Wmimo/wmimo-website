@@ -175,7 +175,7 @@
 
 本仓库遵循 [GNU General Public License v3.0](https://www.gnu.org/licenses/gpl-3.0.html)。
 
-Copyleft © 2026 Wmimo Project.
+Copyleft © 2027 Wmimo Project.
 
 <div align="center">
   <strong>Wmimo — 让开源更彻底。</strong>
