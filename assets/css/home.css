@@ -447,20 +447,24 @@
 .ph-badge-light-wrap,
 .boost-badge-light-wrap,
 .launched-badge-light-wrap,
-.amaze-badge-light-wrap { display: none; }
+.amaze-badge-light-wrap,
+.benchmark-badge-light-wrap { display: none; }
 .ph-badge-dark-wrap,
 .boost-badge-dark-wrap,
 .launched-badge-dark-wrap,
-.amaze-badge-dark-wrap { display: inline-flex; }
+.amaze-badge-dark-wrap,
+.benchmark-badge-dark-wrap { display: inline-flex; }
 
 [data-theme="light"] .ph-badge-light-wrap,
 [data-theme="light"] .boost-badge-light-wrap,
 [data-theme="light"] .launched-badge-light-wrap,
-[data-theme="light"] .amaze-badge-light-wrap { display: inline-flex; }
+[data-theme="light"] .amaze-badge-light-wrap,
+[data-theme="light"] .benchmark-badge-light-wrap { display: inline-flex; }
 [data-theme="light"] .ph-badge-dark-wrap,
 [data-theme="light"] .boost-badge-dark-wrap,
 [data-theme="light"] .launched-badge-dark-wrap,
-[data-theme="light"] .amaze-badge-dark-wrap { display: none; }
+[data-theme="light"] .amaze-badge-dark-wrap,
+[data-theme="light"] .benchmark-badge-dark-wrap { display: none; }
 
 .launched-badge {
   height: 24px;
@@ -521,6 +525,64 @@
   color: #878C79;
   letter-spacing: 0.02em;
   white-space: nowrap;
+}
+
+.benchmark-badge {
+  height: 24px;
+  padding: 0 7px 0 4px;
+  gap: 5px;
+  border-radius: 5px;
+  border: 1.5px solid #201e1d;
+  font-family: Archivo, system-ui, -apple-system, sans-serif;
+  font-weight: 800;
+  font-size: 9.5px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+.benchmark-badge-dark-wrap {
+  background: #201e1d;
+  color: #f3f2f2;
+  border-color: rgba(243, 242, 242, 0.2);
+}
+
+.benchmark-badge-light-wrap {
+  background: #f3f2f2;
+  color: #201e1d;
+  border-color: #201e1d;
+}
+
+.benchmark-badge-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  font-size: 9.5px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.benchmark-badge-dark-wrap .benchmark-badge-mark {
+  background: #f3f2f2;
+  color: #201e1d;
+}
+
+.benchmark-badge-light-wrap .benchmark-badge-mark {
+  background: #201e1d;
+  color: #f3f2f2;
+}
+
+.benchmark-badge-dark-wrap .benchmark-badge-accent {
+  color: #ff563c;
+}
+
+.benchmark-badge-light-wrap .benchmark-badge-accent {
+  color: #ec3013;
 }
 
 /* Bottom Scroll Hint Cue (Frosted Pill for Crisp Contrast Over Artwork) */
