@@ -445,14 +445,79 @@
 }
 
 .ph-badge-light-wrap,
-.boost-badge-light-wrap { display: none; }
+.boost-badge-light-wrap,
+.launched-badge-light-wrap { display: none; }
 .ph-badge-dark-wrap,
-.boost-badge-dark-wrap { display: inline-flex; }
+.boost-badge-dark-wrap,
+.launched-badge-dark-wrap { display: inline-flex; }
 
 [data-theme="light"] .ph-badge-light-wrap,
-[data-theme="light"] .boost-badge-light-wrap { display: inline-flex; }
+[data-theme="light"] .boost-badge-light-wrap,
+[data-theme="light"] .launched-badge-light-wrap { display: inline-flex; }
 [data-theme="light"] .ph-badge-dark-wrap,
-[data-theme="light"] .boost-badge-dark-wrap { display: none; }
+[data-theme="light"] .boost-badge-dark-wrap,
+[data-theme="light"] .launched-badge-dark-wrap { display: none; }
+
+.launched-badge {
+  height: 24px;
+  padding: 0 7px 0 5px;
+  gap: 5px;
+  border-radius: 6px;
+  border: 1px solid #D4D7C9;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+}
+
+.launched-badge-dark-wrap {
+  background: #15170F;
+  border-color: rgba(212, 215, 201, 0.35);
+}
+
+.launched-badge-light-wrap {
+  background: #FFFFFF;
+  border-color: #D4D7C9;
+}
+
+.launched-badge-icon {
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
+  background: #C6F94E;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.launched-badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+}
+
+.launched-badge-title {
+  font-weight: 700;
+  font-size: 9px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.launched-badge-dark-wrap .launched-badge-title {
+  color: #F5F6F0;
+}
+
+.launched-badge-light-wrap .launched-badge-title {
+  color: #15170F;
+}
+
+.launched-badge-sub {
+  font-size: 7px;
+  font-weight: 600;
+  color: #878C79;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
 
 /* Bottom Scroll Hint Cue (Frosted Pill for Crisp Contrast Over Artwork) */
 @keyframes heroScrollBob {
