@@ -446,17 +446,21 @@
 
 .ph-badge-light-wrap,
 .boost-badge-light-wrap,
-.launched-badge-light-wrap { display: none; }
+.launched-badge-light-wrap,
+.amaze-badge-light-wrap { display: none; }
 .ph-badge-dark-wrap,
 .boost-badge-dark-wrap,
-.launched-badge-dark-wrap { display: inline-flex; }
+.launched-badge-dark-wrap,
+.amaze-badge-dark-wrap { display: inline-flex; }
 
 [data-theme="light"] .ph-badge-light-wrap,
 [data-theme="light"] .boost-badge-light-wrap,
-[data-theme="light"] .launched-badge-light-wrap { display: inline-flex; }
+[data-theme="light"] .launched-badge-light-wrap,
+[data-theme="light"] .amaze-badge-light-wrap { display: inline-flex; }
 [data-theme="light"] .ph-badge-dark-wrap,
 [data-theme="light"] .boost-badge-dark-wrap,
-[data-theme="light"] .launched-badge-dark-wrap { display: none; }
+[data-theme="light"] .launched-badge-dark-wrap,
+[data-theme="light"] .amaze-badge-dark-wrap { display: none; }
 
 .launched-badge {
   height: 24px;
